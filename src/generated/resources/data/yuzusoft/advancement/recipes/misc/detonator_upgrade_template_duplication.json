@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_detonator_upgrade_template": {
+      "conditions": {
+        "items": [
+          {
+            "items": "yuzusoft:detonator_upgrade_template"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "yuzusoft:detonator_upgrade_template_duplication"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_detonator_upgrade_template"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yuzusoft:detonator_upgrade_template_duplication"
+    ]
+  }
+}

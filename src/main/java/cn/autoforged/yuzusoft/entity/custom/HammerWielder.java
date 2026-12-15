@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -51,6 +52,8 @@ public class HammerWielder extends Monster {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        // 憧子在 16 格内时主动远离（优先级最高，逃离会打断攻击/游荡）。
+        this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, TogakushiToukoEntity.class, 16.0F, 1.2D, 1.4D));
         this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0, false));
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -69,6 +72,16 @@ public class HammerWielder extends Monster {
         }
         return result;
     }
+
+    /** 紬本人免疫眩晕：锤子与琴声都定不住她。 */
+    @Override
+    public boolean canBeAffected(MobEffectInstance effect) {
+        if (effect.is(ModEffects.STUN)) {
+            return false;
+        }
+        return super.canBeAffected(effect);
+    }
+
     @Override
     public float getVoicePitch(){
         return this.isBaby() ? (this.random.nextFloat() - this.random.nextFloat()) * 0.0F + 1.5F

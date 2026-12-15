@@ -4,6 +4,7 @@ import cn.autoforged.yuzusoft.CycloneSwordMod;
 import cn.autoforged.yuzusoft.entity.custom.EvilNanamiEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -17,6 +18,8 @@ public class EvilNanamiRenderer
 
     public EvilNanamiRenderer(EntityRendererProvider.Context context) {
         super(context, new VillageGuardianModel<>(context.bakeLayer(VillageGuardianModel.LAYER_LOCATION)), 0.7F);
+        // 融合体：把 HEAD 槽里的头颅物品画在头上
+        this.addLayer(new CustomHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
     }
 
     @Override

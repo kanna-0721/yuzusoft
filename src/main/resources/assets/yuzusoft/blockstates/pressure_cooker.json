@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north,lit=false,primed=false": { "model": "yuzusoft:block/pressure_cooker" },
+    "facing=east,lit=false,primed=false": { "model": "yuzusoft:block/pressure_cooker", "y": 90 },
+    "facing=south,lit=false,primed=false": { "model": "yuzusoft:block/pressure_cooker", "y": 180 },
+    "facing=west,lit=false,primed=false": { "model": "yuzusoft:block/pressure_cooker", "y": 270 },
+    "facing=north,lit=true,primed=false": { "model": "yuzusoft:block/pressure_cooker_on" },
+    "facing=east,lit=true,primed=false": { "model": "yuzusoft:block/pressure_cooker_on", "y": 90 },
+    "facing=south,lit=true,primed=false": { "model": "yuzusoft:block/pressure_cooker_on", "y": 180 },
+    "facing=west,lit=true,primed=false": { "model": "yuzusoft:block/pressure_cooker_on", "y": 270 },
+    "facing=north,lit=false,primed=true": { "model": "yuzusoft:block/pressure_cooker_primed" },
+    "facing=east,lit=false,primed=true": { "model": "yuzusoft:block/pressure_cooker_primed", "y": 90 },
+    "facing=south,lit=false,primed=true": { "model": "yuzusoft:block/pressure_cooker_primed", "y": 180 },
+    "facing=west,lit=false,primed=true": { "model": "yuzusoft:block/pressure_cooker_primed", "y": 270 },
+    "facing=north,lit=true,primed=true": { "model": "yuzusoft:block/pressure_cooker_primed" },
+    "facing=east,lit=true,primed=true": { "model": "yuzusoft:block/pressure_cooker_primed", "y": 90 },
+    "facing=south,lit=true,primed=true": { "model": "yuzusoft:block/pressure_cooker_primed", "y": 180 },
+    "facing=west,lit=true,primed=true": { "model": "yuzusoft:block/pressure_cooker_primed", "y": 270 }
+  }
+}

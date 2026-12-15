@@ -53,8 +53,10 @@ public class Effect0721BadOmen extends MobEffect {
                     if (raid != null) {
                         // 标记为 0721 袭击（RaidMixin 据此替换怪物/英雄效果/血条名）
                         ((RaidAccessor) raid).yz0721$setRaid(true);
-                        // 袭击等级 = 效果等级 + 1（0721不祥之瓶固定 0 级 → 1 级袭击），上限 5
-                        raid.setRaidOmenLevel(Mth.clamp(amplifier + 1, 0, raid.getMaxRaidOmenLevel()));
+                        // 在已有等级上累加（0721 不祥之瓶 0 级 → +1 级袭击），上限 5；
+                        // 直接赋值会把村庄里已有袭击的等级降下来
+                        raid.setRaidOmenLevel(Mth.clamp(
+                                raid.getRaidOmenLevel() + amplifier + 1, 0, raid.getMaxRaidOmenLevel()));
                         if (!raid.hasFirstWaveSpawned()) {
                             player.awardStat(Stats.RAID_TRIGGER);
                             CriteriaTriggers.RAID_OMEN.trigger(player);

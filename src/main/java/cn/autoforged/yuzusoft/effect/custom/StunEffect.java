@@ -33,6 +33,9 @@ public class StunEffect extends MobEffect {
             entity.setDeltaMovement(0.0, delta.y, 0.0);
             if (entity instanceof Mob mob) {
                 mob.setTarget(null);
+                // 同时清掉「被谁打过」的记录，否则 HurtByTargetGoal 会在本 tick 重新锁定攻击者。
+                mob.setLastHurtByMob(null);
+                mob.setLastHurtByPlayer(null);
                 mob.setAggressive(false);
                 mob.getNavigation().stop();
             }

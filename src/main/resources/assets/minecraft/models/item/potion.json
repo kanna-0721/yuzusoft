@@ -1,0 +1,21 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "item/potion_overlay",
+    "layer1": "item/potion"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "yuzusoft:wine": 0.5
+      },
+      "model": "yuzusoft:item/low_wine_potion"
+    },
+    {
+      "predicate": {
+        "yuzusoft:wine": 1.0
+      },
+      "model": "yuzusoft:item/strong_wine_potion"
+    }
+  ]
+}

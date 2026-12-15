@@ -3,6 +3,9 @@ package cn.autoforged.yuzusoft.entity.community;
 import cn.autoforged.yuzusoft.component.ModAttachments;
 import cn.autoforged.yuzusoft.entity.ModEntities;
 import cn.autoforged.yuzusoft.head.MobHeadRegistry;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +22,34 @@ import net.minecraft.world.entity.player.Player;
  */
 public class Group0721Helper {
 
+    /** 「由 0721 袭击 / 0721 试炼刷出」的持久标记，仅此类生物免疫同位转化。 */
+    public static final String SPAWNED_BY_0721_TAG = "yuzusoft:spawned_by_0721";
+
     private Group0721Helper() {
+    }
+
+    /** 给刚生成的实体打上 0721 刷出标记。 */
+    public static void markSpawnedBy0721(Entity entity) {
+        entity.getPersistentData().putBoolean(SPAWNED_BY_0721_TAG, true);
+    }
+
+    /** 该实体是否由 0721 袭击或 0721 试炼刷出（自然生成的不算）。 */
+    public static boolean isSpawnedBy0721(Entity entity) {
+        return entity.getPersistentData().getBoolean(SPAWNED_BY_0721_TAG);
+    }
+
+    /**
+     * 在刷怪笼的实体 NBT 里打上同一标记。
+     *
+     * <p>NeoForge 会把根标签下的 {@code NeoForgeData} 子标签读入
+     * {@link Entity#getPersistentData()}，实体加载后即可用
+     * {@link #isSpawnedBy0721(Entity)} 判定。
+     */
+    public static void markSpawnTagSpawnedBy0721(CompoundTag entityTag) {
+        CompoundTag data = entityTag.contains("NeoForgeData", Tag.TAG_COMPOUND)
+                ? entityTag.getCompound("NeoForgeData") : new CompoundTag();
+        data.putBoolean(SPAWNED_BY_0721_TAG, true);
+        entityTag.put("NeoForgeData", data);
     }
 
     /** 判断某个活体是否属于 0721 族群（含顶着 0721 系头颅的融合生物）。 */

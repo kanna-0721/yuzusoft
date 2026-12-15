@@ -1,0 +1,16 @@
+{
+  "type": "yuzusoft:detonator_smithing",
+  "addition": {
+    "item": "yuzusoft:detonator"
+  },
+  "base": {
+    "item": "minecraft:diamond_helmet"
+  },
+  "result": {
+    "count": 1,
+    "id": "yuzusoft:detonator_helmet"
+  },
+  "template": {
+    "item": "yuzusoft:detonator_upgrade_template"
+  }
+}

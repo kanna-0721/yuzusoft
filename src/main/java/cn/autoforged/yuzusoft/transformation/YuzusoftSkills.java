@@ -13,6 +13,7 @@ import cn.autoforged.yuzusoft.entity.custom.WaterBallEntity;
 import cn.autoforged.yuzusoft.entity.custom.WaterOrbEntity;
 import cn.autoforged.yuzusoft.item.ModItems;
 import cn.autoforged.yuzusoft.util.NoteUtil;
+import cn.autoforged.yuzusoft.util.SummonPlacement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -225,9 +226,13 @@ public final class YuzusoftSkills {
         ServerLevel level = player.serverLevel();
         GuardianEntity guardian = ModEntities.GUARDIAN.get().create(level);
         if (guardian == null) return;
-        guardian.moveTo(player.getX() + 1.0D, player.getY(), player.getZ() + 1.0D,
-                player.getYRot(), 0.0F);
+        // 玩家坐在矿车/船里时 getY() 是骑乘挂点，先找安全落点
+        if (!SummonPlacement.placeNear(level, player, guardian, 1.0D, 2.0D)) {
+            guardian.moveTo(player.getX() + 1.0D, player.getY(), player.getZ() + 1.0D,
+                    player.getYRot(), 0.0F);
+        }
         guardian.setPersistenceRequired();
+        guardian.rollSummonedMurasameSword();
         level.addFreshEntity(guardian);
         level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 1.0D, player.getZ(),
                 24, 0.6D, 0.8D, 0.6D, 0.05D);

@@ -53,7 +53,8 @@ public class Omen0721BottleRecipe extends CustomRecipe {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (stack.is(Items.OMINOUS_BOTTLE)) {
-                int amplifier = stack.getOrDefault(DataComponents.OMINOUS_BOTTLE_AMPLIFIER, 1);
+                // 原版不祥之瓶默认放大器为 0（对应 I 级），缺失组件时同样按 0 处理
+                int amplifier = stack.getOrDefault(DataComponents.OMINOUS_BOTTLE_AMPLIFIER, 0);
                 value = amplifier + 1; // 输入放大器 a → 0721 等级 a+1
                 break;
             }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "yuzusoft:cafe_oven",
+    "yuzusoft:coffee_machine",
+    "yuzusoft:murasame_beacon",
+    "yuzusoft:pressure_cooker"
+  ]
+}

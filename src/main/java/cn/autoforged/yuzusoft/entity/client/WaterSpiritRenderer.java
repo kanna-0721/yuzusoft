@@ -5,6 +5,7 @@ import cn.autoforged.yuzusoft.config.WaterSpiritConfig;
 import cn.autoforged.yuzusoft.entity.custom.WaterSpiritEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -20,6 +21,8 @@ public class WaterSpiritRenderer extends MobRenderer<WaterSpiritEntity, WaterSpi
 
     public WaterSpiritRenderer(EntityRendererProvider.Context context) {
         super(context, new WaterSpiritModel(context.bakeLayer(WaterSpiritModel.LAYER)), 0.5F);
+        // 融合体：把 HEAD 槽里的头颅物品画在头上（MobRenderer 不自带该层）
+        this.addLayer(new CustomHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
     }
 
     @Override

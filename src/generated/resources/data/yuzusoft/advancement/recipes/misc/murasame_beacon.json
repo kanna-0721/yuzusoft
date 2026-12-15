@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_murasame_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "yuzusoft:murasame_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "yuzusoft:murasame_beacon"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_murasame_star"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "yuzusoft:murasame_beacon"
+    ]
+  }
+}

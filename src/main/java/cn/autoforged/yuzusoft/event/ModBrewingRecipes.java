@@ -48,5 +48,33 @@ public class ModBrewingRecipes {
                 Items.REDSTONE,
                 ModPotions.LONG_BLAST_PROTECTION_POTION
         );
+
+        // 同位转化 I：粗制 + 青金石
+        builder.addMix(
+                Potions.AWKWARD,
+                Items.LAPIS_LAZULI,
+                ModPotions.ISOTOPE_TRANSFORMATION_POTION
+        );
+
+        // 同位转化 II：同位转化 I + 红石
+        builder.addMix(
+                ModPotions.ISOTOPE_TRANSFORMATION_POTION,
+                Items.REDSTONE,
+                ModPotions.ISOTOPE_TRANSFORMATION_II_POTION
+        );
+
+        // 低度酒：普通水瓶 + 小麦（不需要粗制的药水）
+        builder.addMix(
+                Potions.WATER,
+                Items.WHEAT,
+                ModPotions.LOW_WINE
+        );
+
+        // 高度酒：低度酒 + 萤石粉
+        builder.addMix(
+                ModPotions.LOW_WINE,
+                Items.GLOWSTONE_DUST,
+                ModPotions.STRONG_WINE
+        );
     }
 }

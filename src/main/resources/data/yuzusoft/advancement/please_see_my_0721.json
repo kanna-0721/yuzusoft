@@ -1,0 +1,33 @@
+{
+  "parent": "yuzusoft:yuzusoft_fan",
+  "display": {
+    "icon": {
+      "id": "yuzusoft:detonator"
+    },
+    "title": {
+      "translate": "advancements.yuzusoft.please_see_my_0721.title"
+    },
+    "description": {
+      "translate": "advancements.yuzusoft.please_see_my_0721.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill_nene_with_detonator": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:ayachi_nene"
+        },
+        "killing_blow": {
+          "direct_entity": {
+            "type": "yuzusoft:detonator_projectile"
+          }
+        }
+      }
+    }
+  }
+}

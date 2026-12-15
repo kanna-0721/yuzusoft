@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:cocoa_beans" }
+  ],
+  "result": { "id": "yuzusoft:coffee_beans", "count": 2 }
+}

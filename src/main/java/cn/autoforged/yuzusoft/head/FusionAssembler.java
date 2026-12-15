@@ -55,7 +55,8 @@ import java.util.UUID;
  * 组装规则（对应需求）：
  * <ul>
  *   <li><b>外观</b>：直接用身体的 EntityType 生成实体，再把头颅物品放进 HEAD 槽——
- *       原版 {@code CustomHeadLayer} 会把它画在头顶，效果等同于「把头颅安放在该生物头上」；</li>
+ *       原版 {@code CustomHeadLayer} 会把它画在头顶，效果等同于「把头颅安放在该生物头上」。
+ *       该层并非所有 {@code MobRenderer} 子类都自带，本工程已在缺失的躯体渲染器上补齐；</li>
  *   <li><b>移动</b>：移速来自身体（属性基础值随身体 NBT 还原），身体原有 AI 全部清空，
  *       只注入通用的移动/环顾 goal；</li>
  *   <li><b>头部特性</b>：攻击力与阵营（是否主动攻击玩家）取头部生物，招牌远程能力取自
@@ -96,6 +97,9 @@ public final class FusionAssembler {
 
         // 身体完整 NBT：属性基础值（含移速）、魅惑契约等状态一并还原
         body.load(bodyTag);
+        // 记住拼装前的身体 NBT：之后剪掉融合体的头时，无头躯体要用它还原，
+        // 否则会把融合名称、静音标记和头身平均属性带进「无头躯体」载荷
+        body.setData(ModAttachments.FUSION_SOURCE_BODY.get(), bodyTag.copy());
         // 原实体已死亡，换新 UUID，避免与原记录冲突导致 addFreshEntity 被拒
         body.setUUID(UUID.randomUUID());
         body.moveTo(pos.x, pos.y, pos.z, body.getYRot(), 0.0F);
@@ -114,7 +118,8 @@ public final class FusionAssembler {
         applyAttributes(body, headEntity);
         body.setHealth(body.getMaxHealth());
 
-        // 头颅装进 HEAD 槽：原版 CustomHeadLayer 画在头顶；死亡时由 HeadDropHandler 保证掉落返还
+        // 头颅装进 HEAD 槽：原版 CustomHeadLayer 画在头顶（缺失该层的渲染器已在 ModClientEvents 注册时补齐）；
+        // 客户端渲染前会隐藏身体原头部，避免原头部与头颅叠在一起。死亡时由 HeadDropHandler 保证掉落返还
         body.setItemSlot(EquipmentSlot.HEAD, headStack);
         // 标记为融合生物：交互层（如芳乃头交易）据此区分「融合体」与「普通生物戴头颅」
         body.setData(ModAttachments.FUSION_BODY.get(), Boolean.TRUE);

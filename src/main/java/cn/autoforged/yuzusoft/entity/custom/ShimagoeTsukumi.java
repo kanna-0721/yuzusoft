@@ -163,15 +163,28 @@ public class ShimagoeTsukumi extends Monster {
         }
     }
 
-    /** 玩家与其他生物都吃琴声；自己、limelight 同族、旁观者与掉落物不吃。 */
+    /** 玩家与其他生物都吃琴声；自己、其他月望、limelight 同族、旁观者与掉落物不吃。 */
     private boolean canBeHitByPiano(Entity entity) {
         if (entity == this || !entity.isAlive() || !(entity instanceof LivingEntity living)) {
+            return false;
+        }
+        // 月望免疫钢琴伤害：别的月望奏琴也不会伤到她
+        if (living instanceof ShimagoeTsukumi) {
             return false;
         }
         if (LimelightHelper.isLimelight(living)) {
             return false;
         }
         return !(entity instanceof Player player && player.isSpectator());
+    }
+
+    /** 月望免疫眩晕：琴声与锤子都定不住她。 */
+    @Override
+    public boolean canBeAffected(MobEffectInstance effect) {
+        if (effect.is(ModEffects.STUN)) {
+            return false;
+        }
+        return super.canBeAffected(effect);
     }
 
     private static int chebyshev(BlockPos a, BlockPos b) {

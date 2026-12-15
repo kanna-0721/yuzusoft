@@ -83,9 +83,10 @@ public final class DecapitatedBodyRenderHelper {
      * <p>
      * 覆盖三条路径，原版四种有头生物与 yuzusoft 自定义生物都能命中：
      * <ol>
-     *   <li>{@link HeadedModel}（僵尸/骷髅/猪灵等人形、牛/猫等四足）；</li>
-     *   <li>{@link HumanoidModel}——补上 {@code hat} 覆盖层，避免留下漂浮的帽子层；</li>
-     *   <li>{@link HierarchicalModel}（yuzusoft 自定义模型，头部部件名统一为 {@code head}）；</li>
+     *   <li>{@link HumanoidModel}——{@code head} + {@code hat} 覆盖层；</li>
+     *   <li>{@link HierarchicalModel}（yuzusoft 自定义模型，头部部件名统一为 {@code head}，
+     *       若 root 还有 {@code hat} 兄弟部件也一并收集）；</li>
+     *   <li>{@link HeadedModel}（牛/猫等非 hierarchical 四足）；</li>
      *   <li>{@link CreeperModel}——苦力怕模型既不是 hierarchical 也没实现 HeadedModel，
      *       但它的 {@code root()} 是公开的，可从中取 {@code head}。</li>
      * </ol>
@@ -101,14 +102,22 @@ public final class DecapitatedBodyRenderHelper {
             parts.add(humanoid.hat);
             return parts;
         }
-        if (model instanceof HeadedModel headed) {
-            return List.of(headed.getHead());
-        }
         if (model instanceof HierarchicalModel<?> hierarchical) {
             ModelPart root = hierarchical.root();
             ModelPart head = root.hasChild("head") ? root.getChild("head")
                     : hierarchical.getAnyDescendantWithName("head").orElse(null);
-            return head == null ? List.of() : List.of(head);
+            List<ModelPart> parts = new ArrayList<>(2);
+            if (head != null) {
+                parts.add(head);
+            }
+            // 头发/帽子覆盖层是 root 的兄弟部件（如天音、七海、里子模型），一并隐藏
+            if (root.hasChild("hat")) {
+                parts.add(root.getChild("hat"));
+            }
+            return parts;
+        }
+        if (model instanceof HeadedModel headed) {
+            return List.of(headed.getHead());
         }
         if (model instanceof CreeperModel<?> creeper) {
             ModelPart root = creeper.root();

@@ -13,6 +13,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -46,6 +47,8 @@ public class DetonatorThrowingMonsterEntity extends Monster implements RangedAtt
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
+        // 憧子在 16 格内时主动远离（优先级最高，逃离会打断攻击/游荡）。
+        this.goalSelector.addGoal(0, new AvoidEntityGoal<>(this, TogakushiToukoEntity.class, 16.0F, 1.2D, 1.4D));
         this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.0, 30, 60, 15.0f));
         this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0f));

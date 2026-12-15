@@ -1,4 +1,39 @@
 {
+    "shamisen_play": {
+        "subtitle": "subtitles.yuzusoft.shamisen_play",
+        "sounds": [
+            { "name": "yuzusoft:shamisen_play", "stream": true }
+        ]
+    },
+    "entity.maniwa_roka.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.maniwa_roka.ambient",
+        "sounds": [
+            "yuzusoft:entity/maniwa_roka/ambient1",
+            "yuzusoft:entity/maniwa_roka/ambient2",
+            "yuzusoft:entity/maniwa_roka/ambient3",
+            "yuzusoft:entity/maniwa_roka/ambient4"
+        ]
+    },
+    "entity.maniwa_roka.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.maniwa_roka.hurt",
+        "sounds": [
+            "yuzusoft:entity/maniwa_roka/hurt1",
+            "yuzusoft:entity/maniwa_roka/hurt2"
+        ]
+    },
+    "entity.maniwa_roka.death": {
+        "subtitle": "subtitles.yuzusoft.entity.maniwa_roka.death",
+        "sounds": [
+            "yuzusoft:entity/maniwa_roka/death"
+        ]
+    },
+    "entity.maniwa_roka.trade": {
+        "subtitle": "subtitles.yuzusoft.entity.maniwa_roka.trade",
+        "sounds": [
+            "yuzusoft:entity/maniwa_roka/trade1",
+            "yuzusoft:entity/maniwa_roka/trade2"
+        ]
+    },
     "guardian_ambient": {
         "subtitle": "subtitles.yuzusoft.guardian_ambient",
         "sounds": [
@@ -135,6 +170,12 @@
         "sounds": [
             "yuzusoft:entity/frost_guardian/death1",
             "yuzusoft:entity/frost_guardian/death2"
+        ]
+    },
+    "entity.frost_guardian.heal": {
+        "subtitle": "subtitles.yuzusoft.entity.frost_guardian.heal",
+        "sounds": [
+            "yuzusoft:entity/frost_guardian/heal"
         ]
     },
     "entity.floating_sentinel.ambient": {
@@ -644,6 +685,294 @@
         "sounds": [
             "yuzusoft:mob/shimagoe_tsukumi/death1",
             "yuzusoft:mob/shimagoe_tsukumi/death2"
+        ]
+    },
+    "xiaoxi_theme": {
+        "subtitle": "subtitles.yuzusoft.xiaoxi_theme",
+        "sounds": [
+            { "name": "yuzusoft:xiaoxi_theme", "stream": true }
+        ]
+    },
+    "xiaoxi_idle": {
+        "subtitle": "subtitles.yuzusoft.xiaoxi_idle",
+        "sounds": [
+            "yuzusoft:xiaoxi_idle1",
+            "yuzusoft:xiaoxi_idle2",
+            "yuzusoft:xiaoxi_idle3",
+            "yuzusoft:xiaoxi_idle4"
+        ]
+    },
+    "xiaoxi_angry": {
+        "subtitle": "subtitles.yuzusoft.xiaoxi_angry",
+        "sounds": [
+            "yuzusoft:xiaoxi_angry1",
+            "yuzusoft:xiaoxi_angry2",
+            "yuzusoft:xiaoxi_angry3",
+            "yuzusoft:xiaoxi_angry4"
+        ]
+    },
+    "xiaoxi_hurt": {
+        "subtitle": "subtitles.yuzusoft.xiaoxi_hurt",
+        "sounds": [
+            "yuzusoft:xiaoxi_hurt1",
+            "yuzusoft:xiaoxi_hurt2"
+        ]
+    },
+    "xiaoxi_death": {
+        "subtitle": "subtitles.yuzusoft.xiaoxi_death",
+        "sounds": [
+            "yuzusoft:xiaoxi_death"
+        ]
+    },
+    "natsume.idle": {
+        "subtitle": "subtitles.yuzusoft.natsume.idle",
+        "sounds": [
+            "yuzusoft:natsume_idle1",
+            "yuzusoft:natsume_idle2",
+            "yuzusoft:natsume_idle3"
+        ]
+    },
+    "natsume.hurt": {
+        "subtitle": "subtitles.yuzusoft.natsume.hurt",
+        "sounds": [
+            "yuzusoft:natsume_hurt1",
+            "yuzusoft:natsume_hurt2"
+        ]
+    },
+    "natsume.death": {
+        "subtitle": "subtitles.yuzusoft.natsume.death",
+        "sounds": [
+            { "name": "yuzusoft:natsume_hurt2", "pitch": 0.8 },
+            { "name": "yuzusoft:natsume_hurt1", "pitch": 0.75 }
+        ]
+    },
+    "natsume.angry": {
+        "subtitle": "subtitles.yuzusoft.natsume.angry",
+        "sounds": [
+            "yuzusoft:natsume_angry1",
+            "yuzusoft:natsume_angry2",
+            "yuzusoft:natsume_angry3"
+        ]
+    },
+    "natsume.trade_success": {
+        "subtitle": "subtitles.yuzusoft.natsume.trade_success",
+        "sounds": [
+            "yuzusoft:natsume_trade_success"
+        ]
+    },
+    "natsume.trade_fail": {
+        "subtitle": "subtitles.yuzusoft.natsume.trade_fail",
+        "sounds": [
+            "yuzusoft:natsume_trade_fail1",
+            "yuzusoft:natsume_trade_fail2",
+            "yuzusoft:natsume_trade_fail3"
+        ]
+    },
+    "music_disc.cafe": {
+        "subtitle": "subtitles.yuzusoft.music_disc.cafe",
+        "sounds": [
+            {
+                "name": "yuzusoft:music_disc_cafe",
+                "stream": true
+            }
+        ]
+    },
+    "entity.elina.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.elina.ambient",
+        "sounds": [
+            "yuzusoft:entity/elina/ambient1",
+            "yuzusoft:entity/elina/ambient2",
+            "yuzusoft:entity/elina/ambient3",
+            "yuzusoft:entity/elina/ambient4"
+        ]
+    },
+    "entity.elina.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.elina.hurt",
+        "sounds": [
+            "yuzusoft:entity/elina/hurt1",
+            "yuzusoft:entity/elina/hurt2",
+            "yuzusoft:entity/elina/hurt3"
+        ]
+    },
+    "entity.elina.death": {
+        "subtitle": "subtitles.yuzusoft.entity.elina.death",
+        "sounds": [
+            "yuzusoft:entity/elina/death"
+        ]
+    },
+    "entity.elina.laugh": {
+        "subtitle": "subtitles.yuzusoft.entity.elina.laugh",
+        "sounds": [
+            "yuzusoft:entity/elina/laugh"
+        ]
+    },
+    "kiss_pop": {
+        "subtitle": "subtitles.yuzusoft.kiss_pop",
+        "sounds": [
+            "yuzusoft:kiss_pop"
+        ]
+    },
+    "drum_beat": {
+        "subtitle": "subtitles.yuzusoft.drum_beat",
+        "sounds": [
+            { "name": "yuzusoft:entity/drummer/beat1", "volume": 1.0 },
+            { "name": "yuzusoft:entity/drummer/beat2", "volume": 0.9 }
+        ]
+    },
+    "entity.drummer.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.drummer.ambient",
+        "sounds": [
+            "yuzusoft:entity/drummer/beat1",
+            "yuzusoft:entity/drummer/beat2"
+        ]
+    },
+    "entity.drummer.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.drummer.hurt",
+        "sounds": [
+            { "name": "yuzusoft:entity/drummer/beat1", "pitch": 1.2 },
+            { "name": "yuzusoft:entity/drummer/beat2", "pitch": 1.15 }
+        ]
+    },
+    "entity.drummer.death": {
+        "subtitle": "subtitles.yuzusoft.entity.drummer.death",
+        "sounds": [
+            { "name": "yuzusoft:entity/drummer/beat1", "volume": 1.1, "pitch": 0.8 },
+            { "name": "yuzusoft:entity/drummer/beat2", "volume": 1.1, "pitch": 0.85 }
+        ]
+    },
+    "entity.togakushi_touko.idle": {
+        "subtitle": "subtitles.yuzusoft.entity.togakushi_touko.idle",
+        "sounds": [
+            "yuzusoft:entity/togakushi_touko/idle1",
+            "yuzusoft:entity/togakushi_touko/idle2",
+            "yuzusoft:entity/togakushi_touko/idle3"
+        ]
+    },
+    "entity.togakushi_touko.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.togakushi_touko.hurt",
+        "sounds": [
+            "yuzusoft:entity/togakushi_touko/hurt1",
+            "yuzusoft:entity/togakushi_touko/hurt2"
+        ]
+    },
+    "entity.togakushi_touko.death": {
+        "subtitle": "subtitles.yuzusoft.entity.togakushi_touko.death",
+        "sounds": [
+            "yuzusoft:entity/togakushi_touko/death"
+        ]
+    },
+    "entity.togakushi_touko.heal": {
+        "subtitle": "subtitles.yuzusoft.entity.togakushi_touko.heal",
+        "sounds": [
+            "yuzusoft:entity/togakushi_touko/heal"
+        ]
+    },
+    "entity.hoshikawa_kaguya.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.hoshikawa_kaguya.ambient",
+        "sounds": [
+            "yuzusoft:entity/hoshikawa_kaguya/ambient1",
+            "yuzusoft:entity/hoshikawa_kaguya/ambient2"
+        ]
+    },
+    "entity.hoshikawa_kaguya.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.hoshikawa_kaguya.hurt",
+        "sounds": [
+            "yuzusoft:entity/hoshikawa_kaguya/hurt1",
+            "yuzusoft:entity/hoshikawa_kaguya/hurt2"
+        ]
+    },
+    "entity.hoshikawa_kaguya.death": {
+        "subtitle": "subtitles.yuzusoft.entity.hoshikawa_kaguya.death",
+        "sounds": [
+            "yuzusoft:entity/hoshikawa_kaguya/death"
+        ]
+    },
+    "entity.kariya_wakana.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.kariya_wakana.ambient",
+        "sounds": [
+            "yuzusoft:entity/kariya_wakana/ambient1",
+            "yuzusoft:entity/kariya_wakana/ambient2",
+            "yuzusoft:entity/kariya_wakana/ambient3"
+        ]
+    },
+    "entity.kariya_wakana.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.kariya_wakana.hurt",
+        "sounds": [
+            "yuzusoft:entity/kariya_wakana/hurt1",
+            "yuzusoft:entity/kariya_wakana/hurt2"
+        ]
+    },
+    "entity.kariya_wakana.death": {
+        "subtitle": "subtitles.yuzusoft.entity.kariya_wakana.death",
+        "sounds": [
+            "yuzusoft:entity/kariya_wakana/death"
+        ]
+    },
+    "entity.takadate_orie.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.takadate_orie.ambient",
+        "sounds": [
+            "yuzusoft:entity/takadate_orie/ambient1",
+            "yuzusoft:entity/takadate_orie/ambient2",
+            "yuzusoft:entity/takadate_orie/ambient3",
+            "yuzusoft:entity/takadate_orie/ambient4"
+        ]
+    },
+    "entity.takadate_orie.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.takadate_orie.hurt",
+        "sounds": [
+            "yuzusoft:entity/takadate_orie/hurt1",
+            "yuzusoft:entity/takadate_orie/hurt2",
+            "yuzusoft:entity/takadate_orie/hurt3"
+        ]
+    },
+    "entity.takadate_orie.death": {
+        "subtitle": "subtitles.yuzusoft.entity.takadate_orie.death",
+        "sounds": [
+            "yuzusoft:entity/takadate_orie/death"
+        ]
+    },
+    "entity.kurama_koharu.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.kurama_koharu.ambient",
+        "sounds": [
+            "yuzusoft:entity/kurama_koharu/ambient1",
+            "yuzusoft:entity/kurama_koharu/ambient2",
+            "yuzusoft:entity/kurama_koharu/ambient3"
+        ]
+    },
+    "entity.kurama_koharu.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.kurama_koharu.hurt",
+        "sounds": [
+            "yuzusoft:entity/kurama_koharu/hurt1",
+            "yuzusoft:entity/kurama_koharu/hurt2",
+            "yuzusoft:entity/kurama_koharu/hurt3"
+        ]
+    },
+    "entity.kurama_koharu.death": {
+        "subtitle": "subtitles.yuzusoft.entity.kurama_koharu.death",
+        "sounds": [
+            "yuzusoft:entity/kurama_koharu/death"
+        ]
+    },
+    "entity.kurama_genjuro.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.kurama_genjuro.ambient",
+        "sounds": [
+            "yuzusoft:entity/kurama_genjuro/ambient1",
+            "yuzusoft:entity/kurama_genjuro/ambient2",
+            "yuzusoft:entity/kurama_genjuro/ambient3"
+        ]
+    },
+    "entity.kurama_genjuro.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.kurama_genjuro.hurt",
+        "sounds": [
+            "yuzusoft:entity/kurama_genjuro/hurt1",
+            "yuzusoft:entity/kurama_genjuro/hurt2",
+            "yuzusoft:entity/kurama_genjuro/hurt3"
+        ]
+    },
+    "entity.kurama_genjuro.death": {
+        "subtitle": "subtitles.yuzusoft.entity.kurama_genjuro.death",
+        "sounds": [
+            "yuzusoft:entity/kurama_genjuro/death"
         ]
     }
 }

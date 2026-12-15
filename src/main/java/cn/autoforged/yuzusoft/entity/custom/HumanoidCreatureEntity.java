@@ -3,7 +3,9 @@ package cn.autoforged.yuzusoft.entity.custom;
 import cn.autoforged.yuzusoft.entity.ModEntities;
 import cn.autoforged.yuzusoft.entity.ai.AllyHurtTargetGoal;
 import cn.autoforged.yuzusoft.sound.ModSounds;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
@@ -27,6 +29,13 @@ import java.util.List;
 
 public class HumanoidCreatureEntity extends TamableAnimal {
 
+    /** 天音基础攻击力（维滋在此基础上翻倍）。 */
+    public static final double BASE_ATTACK_DAMAGE = 8.0D;
+    /** 天音基础护甲值（维滋归零）。 */
+    public static final double BASE_ARMOR = 20.0D;
+    /** 维滋形态切换时消耗的玩家血量（创造模式不消耗）。 */
+    public static final float SWITCH_HEALTH_COST = 4.0F;
+
     public HumanoidCreatureEntity(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
         this.setTame(false, false);
@@ -36,9 +45,9 @@ public class HumanoidCreatureEntity extends TamableAnimal {
         return TamableAnimal.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 40.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.35)
-                .add(Attributes.ATTACK_DAMAGE, 8.0)
+                .add(Attributes.ATTACK_DAMAGE, BASE_ATTACK_DAMAGE)
                 .add(Attributes.FOLLOW_RANGE, 16.0)
-                .add(Attributes.ARMOR, 20.0D);
+                .add(Attributes.ARMOR, BASE_ARMOR);
     }
 
     @Override
@@ -114,6 +123,14 @@ public class HumanoidCreatureEntity extends TamableAnimal {
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
+        // 潜行右键站立的谷风天音：切换为维滋形态（未坐下、未乘船时）
+        if (player.isShiftKeyDown() && !this.isOrderedToSit() && !(this.getVehicle() instanceof Boat)) {
+            if (this.level().isClientSide()) {
+                return InteractionResult.sidedSuccess(true);
+            }
+            return this.switchToWeizi(player);
+        }
+
         if (level().isClientSide()) {
             boolean ownedOrTamed = isOwnedBy(player) || isTame();
             return ownedOrTamed ? InteractionResult.CONSUME : InteractionResult.PASS;
@@ -149,6 +166,9 @@ public class HumanoidCreatureEntity extends TamableAnimal {
                 setOrderedToSit(true);
                 level().broadcastEntityEvent(this, (byte) 7);
                 playSound(ModSounds.HUMANOID_CREATURE_TAME_SUCCESS.get(), 1.0f, 1.0f);
+                if (player instanceof ServerPlayer serverPlayer) {
+                    CriteriaTriggers.TAME_ANIMAL.trigger(serverPlayer, this);
+                }
             } else {
                 level().broadcastEntityEvent(this, (byte) 6);
                 playSound(ModSounds.HUMANOID_CREATURE_TAME_FAIL.get(), 1.0f, 1.0f);
@@ -157,6 +177,51 @@ public class HumanoidCreatureEntity extends TamableAnimal {
         }
 
         return super.mobInteract(player, hand);
+    }
+
+    /**
+     * 由天音切换为维滋：保留位置、朝向、主人、驯服状态、血量与自定义名称；
+     * 非创造模式消耗 {@link #SWITCH_HEALTH_COST} 点血量。
+     */
+    private InteractionResult switchToWeizi(Player player) {
+        // 血量不足以支付代价时拒绝切换，避免直接把玩家切换致死
+        if (!player.getAbilities().instabuild && player.getHealth() <= SWITCH_HEALTH_COST) {
+            return InteractionResult.FAIL;
+        }
+
+        WeiziEntity weizi = ModEntities.WEIZI.get().create(this.level());
+        if (weizi == null) {
+            return InteractionResult.FAIL;
+        }
+
+        weizi.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+        weizi.setOwnerUUID(this.getOwnerUUID());
+        weizi.setTame(this.isTame(), true);
+        weizi.setHealth(Math.min(this.getHealth(), weizi.getMaxHealth()));
+        if (this.hasCustomName()) {
+            weizi.setCustomName(this.getCustomName());
+        }
+        copyEquipmentTo(weizi);
+        weizi.setPersistenceRequired();
+
+        if (!player.getAbilities().instabuild) {
+            player.hurt(this.damageSources().generic(), SWITCH_HEALTH_COST);
+        }
+
+        this.level().addFreshEntity(weizi);
+        this.discard();
+        return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * 把当前装备栏与装备掉率复制到切换后的新形态，避免切形态时装备丢失。
+     * 经 mob_armor 编辑过的槽位掉率为 1.0，也会一并保留。
+     */
+    protected void copyEquipmentTo(Mob target) {
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            target.setItemSlot(slot, this.getItemBySlot(slot).copy());
+            target.setDropChance(slot, this.getEquipmentDropChance(slot));
+        }
     }
 
     @Override

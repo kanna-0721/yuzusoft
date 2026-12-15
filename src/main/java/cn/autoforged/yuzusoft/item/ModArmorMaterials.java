@@ -39,5 +39,24 @@ public class ModArmorMaterials {
                     1.0F,  // toughness
                     0.05F  // knockback resistance
             ));
+
+    /** 起爆器护甲材质：防御 = 钻石 +2，耐久/韧性沿用钻石，附魔能力对齐下界合金。 */
+    public static final Holder<ArmorMaterial> DETONATOR = ARMOR_MATERIALS.register("detonator",
+            () -> new ArmorMaterial(
+                    Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+                        map.put(ArmorItem.Type.BOOTS, 5);
+                        map.put(ArmorItem.Type.LEGGINGS, 8);
+                        map.put(ArmorItem.Type.CHESTPLATE, 10);
+                        map.put(ArmorItem.Type.HELMET, 5);
+                        map.put(ArmorItem.Type.BODY, 13);
+                    }),
+                    15, // enchantability（下界合金）
+                    SoundEvents.ARMOR_EQUIP_DIAMOND,
+                    () -> Ingredient.of(ModItems.DETONATOR.get()),
+                    List.of(new ArmorMaterial.Layer(
+                            ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "detonator"))),
+                    2.0F, // toughness
+                    0.0F  // knockback resistance
+            ));
 }
 

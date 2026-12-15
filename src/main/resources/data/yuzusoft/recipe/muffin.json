@@ -1,0 +1,7 @@
+{
+  "type": "yuzusoft:oven",
+  "ingredient": { "item": "minecraft:bread" },
+  "result": { "id": "yuzusoft:muffin", "count": 1 },
+  "experience": 0.2,
+  "cookingtime": 20
+}

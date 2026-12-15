@@ -2,6 +2,7 @@ package cn.autoforged.yuzusoft.entity.client;
 import cn.autoforged.yuzusoft.CycloneSwordMod;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.model.HeadedModel;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -13,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
-public class VillageGuardianModel<T extends LivingEntity> extends HierarchicalModel<T> {
+public class VillageGuardianModel<T extends LivingEntity> extends HierarchicalModel<T> implements HeadedModel {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "arihara_nanami"), "main");
     private final ModelPart root;
@@ -45,6 +46,13 @@ public class VillageGuardianModel<T extends LivingEntity> extends HierarchicalMo
         this.leftPants  = root.getChild("left_pants");
         this.rightPants = root.getChild("right_pants");
     }
+
+    /** 融合体 / 无头躯体的头部替换与隐藏共用（原版 {@code CustomHeadLayer} 需要）。 */
+    @Override
+    public ModelPart getHead() {
+        return this.head;
+    }
+
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = PlayerModel.createMesh(CubeDeformation.NONE, true);
         return LayerDefinition.create(mesh, 64, 64);
@@ -68,11 +76,23 @@ public class VillageGuardianModel<T extends LivingEntity> extends HierarchicalMo
         this.head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
         this.head.xRot = headPitch * Mth.DEG_TO_RAD;
 
-        float walkSpeed = 0.6f;
-        this.rightArm.xRot = Mth.cos(limbSwing * walkSpeed) * 1.4f * limbSwingAmount;
-        this.leftArm.xRot  = Mth.cos(limbSwing * walkSpeed + Mth.PI) * 1.4f * limbSwingAmount;
-        this.rightLeg.xRot = Mth.cos(limbSwing * walkSpeed + Mth.PI) * 1.4f * limbSwingAmount;
-        this.leftLeg.xRot  = Mth.cos(limbSwing * walkSpeed) * 1.4f * limbSwingAmount;
+        if (this.riding) {
+            // 骑乘（矿车/船）：复刻原版 HumanoidModel 的骑乘坐姿，双腿前伸可见
+            this.rightArm.xRot = (float) (-Math.PI / 5);
+            this.leftArm.xRot  = (float) (-Math.PI / 5);
+            this.rightLeg.xRot = -1.4137167f;
+            this.rightLeg.yRot = (float) (Math.PI / 10);
+            this.rightLeg.zRot = 0.07853982f;
+            this.leftLeg.xRot  = -1.4137167f;
+            this.leftLeg.yRot  = (float) (-Math.PI / 10);
+            this.leftLeg.zRot  = -0.07853982f;
+        } else {
+            float walkSpeed = 0.6f;
+            this.rightArm.xRot = Mth.cos(limbSwing * walkSpeed) * 1.4f * limbSwingAmount;
+            this.leftArm.xRot  = Mth.cos(limbSwing * walkSpeed + Mth.PI) * 1.4f * limbSwingAmount;
+            this.rightLeg.xRot = Mth.cos(limbSwing * walkSpeed + Mth.PI) * 1.4f * limbSwingAmount;
+            this.leftLeg.xRot  = Mth.cos(limbSwing * walkSpeed) * 1.4f * limbSwingAmount;
+        }
 
         // 外套层跟随内层（放最后，baby/成年都生效）
         this.hat.copyFrom(this.head);

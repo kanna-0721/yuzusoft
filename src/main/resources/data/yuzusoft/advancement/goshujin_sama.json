@@ -1,0 +1,30 @@
+{
+  "parent": "yuzusoft:yuzusoft_fan",
+  "display": {
+    "icon": {
+      "id": "yuzusoft:cyclone_sword"
+    },
+    "title": {
+      "translate": "advancements.yuzusoft.goshujin_sama.title"
+    },
+    "description": {
+      "translate": "advancements.yuzusoft.goshujin_sama.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain_murasame_maru": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "yuzusoft:cyclone_sword"
+          }
+        ]
+      }
+    }
+  }
+}

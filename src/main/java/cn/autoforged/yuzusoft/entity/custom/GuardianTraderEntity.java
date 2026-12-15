@@ -2,7 +2,9 @@ package cn.autoforged.yuzusoft.entity.custom;
 
 import cn.autoforged.yuzusoft.entity.ModEntities;
 import cn.autoforged.yuzusoft.item.ModItems;
+import cn.autoforged.yuzusoft.potion.ModPotions;
 import cn.autoforged.yuzusoft.sound.ModSounds;
+import cn.autoforged.yuzusoft.util.SummonPlacement;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -29,11 +31,13 @@ import net.minecraft.world.entity.npc.Npc;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
@@ -64,6 +68,15 @@ public class GuardianTraderEntity extends PathfinderMob implements Npc, Merchant
                 .add(Attributes.FOLLOW_RANGE, 24.0);
     }
 
+    /** 坐在芳乃/丛雨骆驼组合上时，近战攻击距离额外 +1 格。 */
+    @Override
+    protected AABB getAttackBoundingBox() {
+        AABB box = super.getAttackBoundingBox();
+        return this.getVehicle() instanceof GuardianCamelEntity
+                ? box.inflate(1.0D, 1.0D, 1.0D)
+                : box;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -86,6 +99,16 @@ public class GuardianTraderEntity extends PathfinderMob implements Npc, Merchant
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Hoglin.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Shulker.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Phantom.class, true));
+    }
+
+    /** 永远不把幼年和人、丛雨当作目标：即使被误伤或被外部逻辑指定。 */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target instanceof TomotakeKazutoEntity || target instanceof GuardianEntity) {
+            super.setTarget(null);
+            return;
+        }
+        super.setTarget(target);
     }
 
     public boolean isAngry() {
@@ -135,7 +158,15 @@ public class GuardianTraderEntity extends PathfinderMob implements Npc, Merchant
                     && !this.level().isClientSide) {
                 GuardianEntity guardian = ModEntities.GUARDIAN.get().create(this.level());
                 if (guardian != null) {
-                    guardian.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+                    // 芳乃坐在矿车/船里时 getY() 是骑乘挂点（可能低于地面），不能直接照抄
+                    if (this.level() instanceof ServerLevel serverLevel) {
+                        if (!SummonPlacement.placeNear(serverLevel, this, guardian, 1.0D, 3.0D)) {
+                            guardian.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+                        }
+                    } else {
+                        guardian.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
+                    }
+                    guardian.rollSummonedMurasameSword();
                     this.level().addFreshEntity(guardian);
                 }
                 this.golemSpawnCooldown = GOLEM_SPAWN_COOLDOWN;
@@ -219,6 +250,16 @@ public class GuardianTraderEntity extends PathfinderMob implements Npc, Merchant
                 new ItemCost(Items.EMERALD, 4),
                 new ItemStack(ModItems.GUARDIAN_SPAWN_EGG.get(), 1),
                 16, 0, 0.0f));
+        // 4 绿宝石 → 1 低度酒（次数 16）
+        offers.add(new MerchantOffer(
+                new ItemCost(Items.EMERALD, 4),
+                PotionContents.createItemStack(Items.POTION, ModPotions.LOW_WINE),
+                16, 0, 0.0f));
+        // 8 绿宝石 → 1 高度酒（次数 8）
+        offers.add(new MerchantOffer(
+                new ItemCost(Items.EMERALD, 8),
+                PotionContents.createItemStack(Items.POTION, ModPotions.STRONG_WINE),
+                8, 0, 0.0f));
         return offers;
     }
 

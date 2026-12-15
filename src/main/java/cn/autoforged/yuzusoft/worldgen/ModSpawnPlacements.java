@@ -90,8 +90,13 @@ public class ModSpawnPlacements {
                 && level.getBlockState(pos.above()).isAir();
     }
 
-    /** 露天可站立地表：能直视天空，且满足 isStandableSpot。 */
+    /** 露天可站立地表：能直视天空，且满足 isStandableSpot。茉地维度没有天空光照，跳过 canSeeSky。 */
     private static boolean isExposedGroundSpot(ServerLevelAccessor level, BlockPos pos) {
-        return level.canSeeSky(pos) && isStandableSpot(level, pos);
+        return (isMoliDimension(level) || level.canSeeSky(pos)) && isStandableSpot(level, pos);
+    }
+
+    /** 是否位于茉地维度（yuzusoft:moli）。 */
+    private static boolean isMoliDimension(ServerLevelAccessor level) {
+        return level instanceof ServerLevel serverLevel && serverLevel.dimension() == MoliDimension.LEVEL;
     }
 }

@@ -2,7 +2,7 @@
   "parent": "yuzusoft:yuzusoft_fan",
   "display": {
     "icon": {
-      "id": "yuzusoft:evil_nanami_spawn_egg"
+      "id": "yuzusoft:murasame_head"
     },
     "title": {
       "translate": "advancements.yuzusoft.senior_yuzusoft_fan.title"
@@ -16,6 +16,46 @@
     "hidden": false
   },
   "criteria": {
+    "kill_murasame": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:murasame"
+        }
+      }
+    },
+    "kill_ghost_murasame": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:ghost_murasame"
+        }
+      }
+    },
+    "kill_diaoning": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:diaoning"
+        }
+      }
+    },
+    "kill_diaoling": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:diaoling"
+        }
+      }
+    },
+    "kill_tomotake_yoshino": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:tomotake_yoshino"
+        }
+      }
+    },
     "kill_hitachi_mako": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
@@ -29,6 +69,14 @@
       "conditions": {
         "entity": {
           "type": "yuzusoft:ayachi_nene"
+        }
+      }
+    },
+    "kill_inaba_meguru": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:inaba_meguru"
         }
       }
     },
@@ -48,6 +96,14 @@
         }
       }
     },
+    "kill_arihara_nanami": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:arihara_nanami"
+        }
+      }
+    },
     "kill_akizuki_kanna": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
@@ -56,11 +112,35 @@
         }
       }
     },
+    "kill_tomotake_kazuto": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:tomotake_kazuto"
+        }
+      }
+    },
+    "kill_takamine_mitsuyu": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:takamine_mitsuyu"
+        }
+      }
+    },
     "kill_harumi_ena": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
         "entity": {
           "type": "yuzusoft:harumi_ena"
+        }
+      }
+    },
+    "kill_futamihara_ririko": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:futamihara_ririko"
         }
       }
     },
@@ -88,6 +168,38 @@
         }
       }
     },
+    "kill_mikado_takanori": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:mikado_takanori"
+        }
+      }
+    },
+    "kill_shirayuki_noa": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:shirayuki_noa"
+        }
+      }
+    },
+    "kill_tanikaze_amane": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:tanikaze_amane"
+        }
+      }
+    },
+    "kill_weizi": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:weizi"
+        }
+      }
+    },
     "kill_shioyama_suzune": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
@@ -96,11 +208,91 @@
         }
       }
     },
+    "kill_kohibari_kurumi": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:kohibari_kurumi"
+        }
+      }
+    },
     "kill_evil_nanami": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
         "entity": {
           "type": "yuzusoft:evil_nanami"
+        }
+      }
+    },
+    "kill_nijouin_hazuki": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:nijouin_hazuki"
+        }
+      }
+    },
+    "kill_shimagoe_tsukumi": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:shimagoe_tsukumi"
+        }
+      }
+    },
+    "kill_xiaoxi": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:xiaoxi"
+        }
+      }
+    },
+    "kill_togakushi_touko": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:togakushi_touko"
+        }
+      }
+    },
+    "kill_drummer": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:drummer"
+        }
+      }
+    },
+    "kill_hoshikawa_kaguya": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:hoshikawa_kaguya"
+        }
+      }
+    },
+    "kill_moli_shadow_dragon": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:moli_shadow_dragon"
+        }
+      }
+    },
+    "kill_natsume": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:natsume"
+        }
+      }
+    },
+    "kill_elina": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:elina"
         }
       }
     }

@@ -32,7 +32,12 @@ public enum MobSkullType implements SkullBlock.Type {
     KOHIBARI_KURUMI("kohibari_kurumi"),
     EVIL_NANAMI("evil_nanami"),
     NIJOUIN_HAZUKI("nijouin_hazuki"),
-    SHIMAGOE_TSUKUMI("shimagoe_tsukumi");
+    SHIMAGOE_TSUKUMI("shimagoe_tsukumi"),
+    XIAOXI("xiaoxi"),
+    DRUMMER("drummer"),
+    NATSUME("natsume"),
+    ELINA("elina"),
+    TOGAKUSHI_TOUKO("togakushi_touko");
 
     private final String id;
 

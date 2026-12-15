@@ -5,6 +5,6 @@
     "type": "yuzusoft:shiiba_tsumugi",
     "maxCount": 1,
     "minCount": 1,
-    "weight": 50
+    "weight": 40
   }
 }

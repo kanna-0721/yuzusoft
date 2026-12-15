@@ -34,17 +34,17 @@ public class ModDataComponents {
                             .persistent(CompoundTag.CODEC)
                             .networkSynchronized(ByteBufCodecs.COMPOUND_TAG));
 
-    /** 生物肉（并入自 knife 工程）的来源实体与营养值。 */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<MobMeatData>> MOB_MEAT =
-            DATA_COMPONENTS.registerComponentType("mob_meat",
+    /** 三味线是否正在演奏（右键开关）。 */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> SHAMISEN_PLAYING =
+            DATA_COMPONENTS.registerComponentType("shamisen_playing",
                     builder -> builder
-                            .persistent(MobMeatData.CODEC)
-                            .networkSynchronized(MobMeatData.STREAM_CODEC));
+                            .persistent(Codec.BOOL)
+                            .networkSynchronized(ByteBufCodecs.BOOL));
 
-    /** 生锈菜刀恢复完成时的游戏 tick 时刻（服务端 gameTime + 1200）。 */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> RUST_UNTIL =
-            DATA_COMPONENTS.registerComponentType("rust_until",
+    /** 三味线本次演奏已持续的 tick 数，用于音乐播完后自动收尾。 */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SHAMISEN_PLAY_TICKS =
+            DATA_COMPONENTS.registerComponentType("shamisen_play_ticks",
                     builder -> builder
-                            .persistent(Codec.LONG)
-                            .networkSynchronized(ByteBufCodecs.VAR_LONG));
+                            .persistent(Codec.INT)
+                            .networkSynchronized(ByteBufCodecs.VAR_INT));
 }

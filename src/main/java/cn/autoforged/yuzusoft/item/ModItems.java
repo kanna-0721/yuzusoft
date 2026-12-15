@@ -5,9 +5,13 @@ import cn.autoforged.yuzusoft.block.ModBlocks;
 import cn.autoforged.yuzusoft.block.custom.MobSkullType;
 import cn.autoforged.yuzusoft.entity.ModEntities;
 import cn.autoforged.yuzusoft.item.custom.*;
+import cn.autoforged.yuzusoft.perfume.PerfumeItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -32,14 +36,53 @@ public class ModItems {
     public static final DeferredItem<CycloneSwordItem> CYCLONE_SWORD = registerItem("cyclone_sword",
             () -> new CycloneSwordItem());;
 
+    // ---- 马庭芦花相关 ----
+    /** 水晶冰沙：8 饱食度、12 饱和度，30 秒水下呼吸与急迫。 */
+    public static final DeferredItem<Item> CRYSTAL_SMOOTHIE = registerItem("crystal_smoothie",
+            () -> new Item(new Item.Properties().food(ModFoods.CRYSTAL_SMOOTHIE)));
+    /** 三味线：钻石斧级近战武器，右键演奏。 */
+    public static final DeferredItem<ShamisenItem> SHAMISEN = registerItem("shamisen",
+            () -> new ShamisenItem(new Item.Properties()
+                    .stacksTo(1)
+                    .durability(721)
+                    .rarity(Rarity.RARE)));
+    public static final DeferredItem<DeferredSpawnEggItem> MANIWA_ROKA_SPAWN_EGG =
+            registerItem("maniwa_roka_spawn_egg",
+                    () -> new DeferredSpawnEggItem(
+                            ModEntities.MANIWA_ROKA, 0xBC7087, 0xAEDAE6, new Item.Properties()));
+
+    /** 生物盔甲编辑器：右键已驯服生物或芳乃 / 丛雨 / 乃爱，打开其装备栏 GUI。 */
+    public static final DeferredItem<MobArmorItem> MOB_ARMOR = registerItem("mob_armor",
+            () -> new MobArmorItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<OmensBottle0721Item> OMENS_BOTTLE_0721 = ITEMS.register("omen_0721_bottle",
             () -> new OmensBottle0721Item(new Item.Properties().stacksTo(64)));
 
     public static <T extends Item> DeferredItem<T> registerItem(String name, Supplier<T> itemSupplier) {
         return ITEMS.register(name, itemSupplier);
     }
+
+    /**
+     * 仅用于成就图标：模型直接引用原版「生命恢复」效果贴图。
+     * 不加入创造模式物品栏，也不参与任何配方。
+     */
+    public static final DeferredItem<Item> REGENERATION_ICON = registerItem("regeneration_icon",
+            () -> new Item(new Item.Properties()));
+
     public static final DeferredItem<Item> GUARDIAN_SPAWN_EGG = registerItem("murasame_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.GUARDIAN, 0x79DF84, 0xB53C26, new Item.Properties()));
+    // ---- 幽灵丛雨刷怪蛋：配色沿用丛雨 ----
+    public static final DeferredItem<Item> GHOST_MURASAME_SPAWN_EGG = registerItem("ghost_murasame_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.GHOST_MURASAME, 0x79DF84, 0xB53C26, new Item.Properties()));
+    // ---- 幽灵丛雨掉落：9 个碎片合成 1 把丛雨丸 ----
+    public static final DeferredItem<Item> MURASAME_FRAGMENT = registerItem("murasame_fragment",
+            () -> new Item(new Item.Properties()));
+    /** 丛雨之星：凋绫掉落，用于合成丛雨信标（对应原版下界之星）。 */
+    public static final DeferredItem<Item> MURASAME_STAR = registerItem("murasame_star",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    /** 丛雨信标：功能同原版信标，效果等级 +1、持续时长翻倍。 */
+    public static final DeferredItem<BlockItem> MURASAME_BEACON =
+            ITEMS.registerSimpleBlockItem(ModBlocks.MURASAME_BEACON);
     public static final DeferredItem<DeferredSpawnEggItem> GUARDIANS_SPAWN_EGG =
             ITEMS.register("tomotake_yoshino_spawn_egg",
                     () -> new DeferredSpawnEggItem(
@@ -104,6 +147,21 @@ public class ModItems {
                                     .stacksTo(1)
                                     .rarity(Rarity.RARE)
                                     .durability(ArmorItem.Type.CHESTPLATE.getDurability(15))));
+
+    // ---- 起爆器护甲：钻石护甲在锻造台用「起爆器模版 + 起爆器」升级，每件护甲值比钻石多 2 ----
+    public static final DeferredItem<DetonatorArmorItem> DETONATOR_HELMET = ITEMS.register("detonator_helmet",
+            () -> new DetonatorArmorItem(ModArmorMaterials.DETONATOR, ArmorItem.Type.HELMET,
+                    new Item.Properties().stacksTo(1).durability(ArmorItem.Type.HELMET.getDurability(33))));
+    public static final DeferredItem<DetonatorArmorItem> DETONATOR_CHESTPLATE = ITEMS.register("detonator_chestplate",
+            () -> new DetonatorArmorItem(ModArmorMaterials.DETONATOR, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().stacksTo(1).durability(ArmorItem.Type.CHESTPLATE.getDurability(33))));
+    public static final DeferredItem<DetonatorArmorItem> DETONATOR_LEGGINGS = ITEMS.register("detonator_leggings",
+            () -> new DetonatorArmorItem(ModArmorMaterials.DETONATOR, ArmorItem.Type.LEGGINGS,
+                    new Item.Properties().stacksTo(1).durability(ArmorItem.Type.LEGGINGS.getDurability(33))));
+    public static final DeferredItem<DetonatorArmorItem> DETONATOR_BOOTS = ITEMS.register("detonator_boots",
+            () -> new DetonatorArmorItem(ModArmorMaterials.DETONATOR, ArmorItem.Type.BOOTS,
+                    new Item.Properties().stacksTo(1).durability(ArmorItem.Type.BOOTS.getDurability(33))));
+
     public static final DeferredItem<Item> DUMPLINGS = ITEMS.register("dumplings",
             () -> new Item(new Item.Properties().food(ModFoods.DUMPLINGS)));
     public static final DeferredItem<Item> VILLAGE_GUARDIAN_SPAWN_EGG = ITEMS.register("arihara_nanami_spawn_egg",
@@ -111,6 +169,9 @@ public class ModItems {
                     ModEntities.VILLAGE_GUARDIAN,
                     0xEBE70E,
                     0xA61E05,
+                    new Item.Properties().stacksTo(64).rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> TOMOTAKE_KAZUTO_SPAWN_EGG = registerItem("tomotake_kazuto_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.TOMOTAKE_KAZUTO, 0xFDFCFE, 0x85B7E0,
                     new Item.Properties().stacksTo(64).rarity(Rarity.RARE)));
     public static final DeferredItem<Item> EVIL_NANAMI_SPAWN_EGG = ITEMS.register("evil_nanami_spawn_egg",
             () -> new DeferredSpawnEggItem(
@@ -126,6 +187,8 @@ public class ModItems {
 
     public static final DeferredItem<Item> SPRINKLER_CREEP_SPAWN_EGG = registerItem("akizuki_kanna_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.SPRINKLER_CREEP, 0xFFFFFF, 0x4E0B0B, new Item.Properties()));
+    public static final DeferredItem<Item> TAKAMINE_MITSUYU_SPAWN_EGG = registerItem("takamine_mitsuyu_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.TAKAMINE_MITSUYU, 0xFFFFFF, 0x4E0B0B, new Item.Properties()));
     public static final DeferredHolder<Item, GuitarWeaponItem> GUITAR_WEAPON = ITEMS.register("guitar_weapon",
             () -> new GuitarWeaponItem(new Item.Properties()
                     .stacksTo(1)
@@ -185,6 +248,43 @@ public class ModItems {
                     ADDITIONS_SLOT_DESC,
                     createBaseIconList(),
                     createAdditionIconList()
+            ));
+
+    // ---- 起爆器护甲锻造模版：钻石护甲 + 起爆器 → 起爆器护甲 ----
+    private static final Component DETONATOR_UPGRADE_TITLE = Component.translatable(
+                    Util.makeDescriptionId("upgrade", ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "detonator_upgrade"))
+            )
+            .withStyle(TITLE_FORMAT);
+    private static final Component DETONATOR_APPLIES_TO = Component.translatable(
+                    Util.makeDescriptionId("item", ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "smithing_template.detonator_upgrade.applies_to"))
+            )
+            .withStyle(DESCRIPTION_FORMAT);
+    private static final Component DETONATOR_INGREDIENTS = Component.translatable(
+                    Util.makeDescriptionId("item", ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "smithing_template.detonator_upgrade.ingredients"))
+            )
+            .withStyle(DESCRIPTION_FORMAT);
+    private static final Component DETONATOR_BASE_SLOT_DESC = Component.translatable(
+            Util.makeDescriptionId("item", ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "smithing_template.detonator_upgrade.base_slot_description"))
+    );
+    private static final Component DETONATOR_ADDITIONS_SLOT_DESC = Component.translatable(
+            Util.makeDescriptionId("item", ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "smithing_template.detonator_upgrade.additions_slot_description"))
+    );
+    private static final ResourceLocation EMPTY_SLOT_ARMOR_HELMET = ResourceLocation.withDefaultNamespace("item/empty_armor_slot_helmet");
+    private static final ResourceLocation EMPTY_SLOT_ARMOR_CHESTPLATE = ResourceLocation.withDefaultNamespace("item/empty_armor_slot_chestplate");
+    private static final ResourceLocation EMPTY_SLOT_ARMOR_LEGGINGS = ResourceLocation.withDefaultNamespace("item/empty_armor_slot_leggings");
+    private static final ResourceLocation EMPTY_SLOT_ARMOR_BOOTS = ResourceLocation.withDefaultNamespace("item/empty_armor_slot_boots");
+    private static final ResourceLocation EMPTY_SLOT_DETONATOR = ResourceLocation.withDefaultNamespace("item/empty_slot_ingot");
+
+    public static final DeferredItem<SmithingTemplateItem> DETONATOR_UPGRADE_TEMPLATE = registerItem("detonator_upgrade_template",
+            () -> new SmithingTemplateItem(
+                    DETONATOR_APPLIES_TO,
+                    DETONATOR_INGREDIENTS,
+                    DETONATOR_UPGRADE_TITLE,
+                    DETONATOR_BASE_SLOT_DESC,
+                    DETONATOR_ADDITIONS_SLOT_DESC,
+                    List.of(EMPTY_SLOT_ARMOR_HELMET, EMPTY_SLOT_ARMOR_CHESTPLATE,
+                            EMPTY_SLOT_ARMOR_LEGGINGS, EMPTY_SLOT_ARMOR_BOOTS),
+                    List.of(EMPTY_SLOT_DETONATOR)
             ));
 
     private static ItemAttributeModifiers createGuitarAttributes() {
@@ -259,7 +359,7 @@ public class ModItems {
                     new Item.Properties()));
 
     public static final DeferredItem<Item> DUAL_FORM_MOB_SPAWN_EGG = registerItem("shirayuki_noa_spawn_egg",
-            () -> new DeferredSpawnEggItem(
+            () -> new NoaSpawnEggItem(
                     ModEntities.DUAL_FORM_MOB,
                     0xFFF8D9,
                     0x7DC0EB,
@@ -279,6 +379,24 @@ public class ModItems {
                     0xB6D6EB,
                     new Item.Properties()));
     public static final DeferredItem<BlockItem> SUZUNE_ALARM_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.SUZUNE_ALARM);
+
+    // ===== 星河辉耶与火焰法杖 =====
+    /** 火焰法杖：1000 点耐久，右键点火 / 左键火球 / 潜行右键主世界⇄下界。 */
+    public static final DeferredHolder<Item, FireStaffItem> FIRE_STAFF = ITEMS.register("fire_staff",
+            () -> new FireStaffItem(new Item.Properties()
+                    .stacksTo(1)
+                    .durability(1000)
+                    .rarity(Rarity.RARE)));
+    public static final DeferredItem<DeferredSpawnEggItem> HOSHIKAWA_KAGUYA_SPAWN_EGG =
+            registerItem("hoshikawa_kaguya_spawn_egg",
+                    () -> new DeferredSpawnEggItem(ModEntities.HOSHIKAWA_KAGUYA, 0x39333A, 0x882F69,
+                            new Item.Properties()));
+
+    // ===== 假屋和奏 =====
+    public static final DeferredItem<DeferredSpawnEggItem> KARIYA_WAKANA_SPAWN_EGG =
+            registerItem("kariya_wakana_spawn_egg",
+                    () -> new DeferredSpawnEggItem(ModEntities.KARIYA_WAKANA, 0xFEFDD9, 0xACC576,
+                            new Item.Properties()));
 
     // ===== 三角钢琴（并入自 PianoNeoForge 工程）=====
     public static final DeferredItem<BlockItem> GRAND_PIANO = ITEMS.registerSimpleBlockItem(ModBlocks.GRAND_PIANO);
@@ -327,56 +445,72 @@ public class ModItems {
             ITEMS.register("transformation_wand",
                     () -> new TransformationWandItem(new Item.Properties().stacksTo(1).durability(1500)));
 
-    // ===== 菜刀（并入自 knife 工程）：菜刀 / 生锈菜刀 / 生物肉 =====
-
-    /** 菜刀：总攻击伤害 4（玩家基础 1 + 修正 3），出手略快于剑。 */
-    private static final ItemAttributeModifiers CLEAVER_ATTRIBUTES = ItemAttributeModifiers.builder()
-            .add(Attributes.ATTACK_DAMAGE,
-                    new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 3.0D, AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.MAINHAND)
-            .add(Attributes.ATTACK_SPEED,
-                    new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.0D, AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.MAINHAND)
-            .build();
-
-    /** 生锈菜刀：攻击伤害修正 -1，与玩家基础伤害相抵为 0。 */
-    private static final ItemAttributeModifiers RUSTY_CLEAVER_ATTRIBUTES = ItemAttributeModifiers.builder()
-            .add(Attributes.ATTACK_DAMAGE,
-                    new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, -1.0D, AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.MAINHAND)
-            .add(Attributes.ATTACK_SPEED,
-                    new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.0D, AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.MAINHAND)
-            .build();
-
-    public static final DeferredItem<CleaverItem> CLEAVER = ITEMS.register("cleaver",
-            () -> new CleaverItem(new Item.Properties().stacksTo(1).attributes(CLEAVER_ATTRIBUTES)));
-
-    public static final DeferredItem<RustyCleaverItem> RUSTY_CLEAVER = ITEMS.register("rusty_cleaver",
-            () -> new RustyCleaverItem(new Item.Properties().stacksTo(1).setNoRepair().attributes(RUSTY_CLEAVER_ATTRIBUTES)));
-
-    public static final DeferredItem<MobMeatItem> MOB_MEAT = ITEMS.register("mob_meat",
-            () -> new MobMeatItem(new Item.Properties().stacksTo(16).food(ModFoods.MOB_MEAT)));
-
-    // ===== 手术刀（击杀有头生物取头 + 留身体）=====
-
-    /** 手术刀：总攻击伤害 1（玩家基础 1 + 修正 0），出手速度同剑。 */
-    private static final ItemAttributeModifiers SCALPEL_ATTRIBUTES = ItemAttributeModifiers.builder()
-            .add(Attributes.ATTACK_DAMAGE,
-                    new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 0.0D, AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.MAINHAND)
-            .add(Attributes.ATTACK_SPEED,
-                    new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.4D, AttributeModifier.Operation.ADD_VALUE),
-                    EquipmentSlotGroup.MAINHAND)
-            .build();
-
-    public static final DeferredItem<ScalpelItem> SCALPEL = ITEMS.register("scalpel",
-            () -> new ScalpelItem(new Item.Properties().stacksTo(1).durability(150)
-                    .attributes(SCALPEL_ATTRIBUTES)));
-
-    /** 无头身体物品：右键 2 格高空间还原为冻结的真实生物实体，携带来源生物完整 NBT。 */
+    /**
+     * 无头身体物品：原版剪刀剪头后生物留下的冻结躯体，空手挖掘掉落该物品
+     * （携带来源生物完整 NBT）；右键 2 格高空间还原为冻结的真实生物实体。
+     */
     public static final DeferredItem<DecapitatedBodyItem> DECAPITATED_BODY = ITEMS.register("decapitated_body",
             () -> new DecapitatedBodyItem(new Item.Properties().stacksTo(1)));
+    
+
+    /** 小希唱片机歌曲数据包键：data/yuzusoft/jukebox_song/xiaoxi_theme.json。 */
+    public static final ResourceKey<JukeboxSong> XIAOXI_THEME_SONG =
+            ResourceKey.create(Registries.JUKEBOX_SONG,
+                    ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "xiaoxi_theme"));
+
+    /** 恐惧护符：放在背包里就会让小希的每一次攻击有概率吓退怪物。 */
+    public static final DeferredItem<FearAmuletItem> FEAR_AMULET = ITEMS.register("fear_amulet",
+            () -> new FearAmuletItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    /** 猫毛：击败御帝贵纪（cat_0721）有 30% 概率掉落，9 个可合成 1 个恐惧护符。 */
+    public static final DeferredItem<Item> CAT_FUR = registerItem("cat_fur",
+            () -> new Item(new Item.Properties()));
+
+    /** 香水（kiss 工程并入）：右键生物亲吻，目标获得魅惑；耐久 50 次。 */
+    public static final DeferredItem<PerfumeItem> PERFUME = registerItem("perfume",
+            () -> new PerfumeItem(new Item.Properties()
+                    .stacksTo(1)
+                    .durability(50)
+                    .rarity(Rarity.RARE)));
+
+    public static final DeferredItem<Item> XIAOXI_SPAWN_EGG = ITEMS.register("xiaoxi_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.XIAOXI, 0xECA17B, 0x4E476F, new Item.Properties()));
+
+    public static final DeferredItem<Item> TOGAKUSHI_TOUKO_SPAWN_EGG = ITEMS.register("togakushi_touko_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.TOGAKUSHI_TOUKO, 0x665C5F, 0xD8BD69, new Item.Properties()));
+
+    public static final DeferredItem<Item> XIAOXI_DISC = ITEMS.register("xiaoxi_disc",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
+                    .component(DataComponents.JUKEBOX_PLAYABLE,
+                            new JukeboxPlayable(new EitherHolder<>(XIAOXI_THEME_SONG), true))));
+
+    public static final DeferredItem<DrumItem> DRUM = registerItem("drum",
+            () -> new DrumItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<Item> DRUMMER_SPAWN_EGG = registerItem("drummer_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.DRUMMER, 0x8A5A2B, 0x3F7A3F, new Item.Properties()));
+
+    // ---- 高楯欧丽叶与高压锅 ----
+    /** 高压锅方块物品（物品永远排在刷怪蛋之前）。 */
+    public static final DeferredItem<BlockItem> PRESSURE_COOKER = registerItem("pressure_cooker",
+            () -> new BlockItem(ModBlocks.PRESSURE_COOKER.get(), new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> TAKADATE_ORIE_SPAWN_EGG =
+            registerItem("takadate_orie_spawn_egg",
+                    () -> new DeferredSpawnEggItem(ModEntities.TAKADATE_ORIE, 0x99CBB1, 0xB763B8,
+                            new Item.Properties()));
+
+    // ===== 鞍马小春 / 鞍马玄十郎 =====
+    /** 仙贝：小春投喂的食物，8 饱食 + 12 饱和，食用后近战攻击力永久 +0.1。 */
+    public static final DeferredItem<SenbeiItem> SENBEI = registerItem("senbei",
+            () -> new SenbeiItem(new Item.Properties().food(ModFoods.SENBEI)));
+    public static final DeferredItem<DeferredSpawnEggItem> KURAMA_KOHARU_SPAWN_EGG =
+            registerItem("kurama_koharu_spawn_egg",
+                    () -> new DeferredSpawnEggItem(ModEntities.KURAMA_KOHARU, 0xF0A6BC, 0xE88A4F,
+                            new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> KURAMA_GENJURO_SPAWN_EGG =
+            registerItem("kurama_genjuro_spawn_egg",
+                    () -> new DeferredSpawnEggItem(ModEntities.KURAMA_GENJURO, 0xD8D8DE, 0x7A7A57,
+                            new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

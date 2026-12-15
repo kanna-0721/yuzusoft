@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:chest",
+  "random_sequence": "yuzusoft:chests/village_disc",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "yuzusoft:xiaoxi_disc"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 1.0
+        }
+      ]
+    }
+  ]
+}

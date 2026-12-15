@@ -114,7 +114,8 @@ public final class CharmRegistry {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<CharmState>> CHARM_STATE =
             ATTACHMENTS.register("charm_state",
                     () -> AttachmentType.builder(() -> (CharmState) null)
-                            .serialize(CharmState.CODEC)
+                            // 默认值是 null：没有契约的实体不要写进 NBT，否则每次存档都会尝试序列化 null
+                            .serialize(CharmState.CODEC, state -> state != null)
                             .build());
 
     public static void init(IEventBus modBus) {

@@ -3,6 +3,7 @@ package cn.autoforged.yuzusoft.mixin;
 import cn.autoforged.yuzusoft.api.RaidAccessor;
 import cn.autoforged.yuzusoft.effect.ModEffects;
 import cn.autoforged.yuzusoft.entity.ModEntities;
+import cn.autoforged.yuzusoft.entity.community.Group0721Helper;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -105,7 +106,12 @@ public abstract class RaidMixin implements RaidAccessor {
         } else if (type == EntityType.WITCH) {
             replacement = ModEntities.EVIL_NANAMI.get();
         }
-        return (replacement != null ? replacement : type).create(level);
+        Entity entity = (replacement != null ? replacement : type).create(level);
+        if (entity != null) {
+            // 0721 袭击刷出的生物免疫同位转化（自然生成的不打此标记）
+            Group0721Helper.markSpawnedBy0721(entity);
+        }
+        return entity;
     }
 
     // ------------------------------------------------------------------

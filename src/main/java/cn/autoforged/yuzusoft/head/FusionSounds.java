@@ -1,6 +1,10 @@
 package cn.autoforged.yuzusoft.head;
 
 import cn.autoforged.yuzusoft.entity.ModEntities;
+import cn.autoforged.yuzusoft.elina.ElinaRegistry;
+import cn.autoforged.yuzusoft.elina.ElinaSounds;
+import cn.autoforged.yuzusoft.natsume.CafeEntities;
+import cn.autoforged.yuzusoft.natsume.CoffeeSounds;
 import cn.autoforged.yuzusoft.sound.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -38,7 +42,7 @@ public final class FusionSounds {
         }
         bound = true;
 
-        // ---- 21 只柚子社头 ----
+        // ---- 26 只柚子社头 ----
         bind(ModEntities.GUARDIAN.get(),
                 ModSounds.GUARDIAN_AMBIENT, ModSounds.GUARDIAN_HURT, ModSounds.GUARDIAN_DEATH);
         bind(ModEntities.GUARDIAN_TRADER.get(),
@@ -82,8 +86,18 @@ public final class FusionSounds {
                 ModSounds.VILLAGE_GUARDIAN_AMBIENT, ModSounds.VILLAGE_GUARDIAN_HURT, ModSounds.VILLAGE_GUARDIAN_DEATH);
         bind(ModEntities.WATER_SPIRIT.get(),
                 ModSounds.WATER_SPIRIT_AMBIENT, ModSounds.WATER_SPIRIT_HURT, ModSounds.WATER_SPIRIT_DEATH);
+        bind(ModEntities.SHIMAGOE_TSUKUMI.get(),
+                ModSounds.SHIMAGOE_IDLE, ModSounds.SHIMAGOE_HURT, ModSounds.SHIMAGOE_DEATH);
+        bind(ModEntities.XIAOXI.get(),
+                ModSounds.XIAOXI_IDLE, ModSounds.XIAOXI_HURT, ModSounds.XIAOXI_DEATH);
+        bind(ModEntities.DRUMMER.get(),
+                ModSounds.DRUMMER_AMBIENT, ModSounds.DRUMMER_HURT, ModSounds.DRUMMER_DEATH);
+        bind(CafeEntities.NATSUME.get(),
+                CoffeeSounds.NATSUME_IDLE, CoffeeSounds.NATSUME_HURT, CoffeeSounds.NATSUME_DEATH);
+        bind(ElinaRegistry.ELINA.get(),
+                ElinaSounds.ELINA_AMBIENT, ElinaSounds.ELINA_HURT, ElinaSounds.ELINA_DEATH);
 
-        // ---- 原版头颅（也可能被手术刀安到别的身体上）----
+        // ---- 原版头颅（也可能被剪刀/融合安到别的身体上）----
         bind(EntityType.ZOMBIE,
                 () -> SoundEvents.ZOMBIE_AMBIENT, () -> SoundEvents.ZOMBIE_HURT, () -> SoundEvents.ZOMBIE_DEATH);
         bind(EntityType.SKELETON,
@@ -100,7 +114,7 @@ public final class FusionSounds {
         BY_HEAD.put(head, new Trio(ambient, hurt, death));
     }
 
-    /** 按 HEAD 槽里的头颅物品解析头部实体类型；头顶不是手术刀头颅时返回 null。 */
+    /** 按 HEAD 槽里的头颅物品解析头部实体类型；头顶不是可识别头颅时返回 null。 */
     @Nullable
     public static EntityType<?> headTypeOf(LivingEntity entity) {
         return MobHeadRegistry.entityFor(entity.getItemBySlot(EquipmentSlot.HEAD).getItem());

@@ -39,6 +39,11 @@ public class FrostGuardianV2Model<T extends FrostGuardianV2Entity> extends Human
                           float netHeadYaw, float headPitch) {
         super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
+        // 骑乘（矿车/船）时保留原版 HumanoidModel 摆好的骑乘坐姿，不再用行走摆动覆盖双腿
+        if (this.riding) {
+            return;
+        }
+
         this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
         this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F + Mth.PI) * 1.4F * limbSwingAmount;
         this.rightArm.xRot = Mth.cos(limbSwing * 0.6662F + Mth.PI) * 1.4F * limbSwingAmount;

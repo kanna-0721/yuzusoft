@@ -28,12 +28,18 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("item/murasame_spawn_egg"))
                 .texture("layer1", modLoc("item/murasame_spawn_egg_overlay"));
         basicItem(ModItems.SHADOW_DART.get());
+        basicItem(ModItems.MOB_ARMOR.get());
         withExistingParent(ModItems.SHADOW_ASSASSIN_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         basicItem(ModItems.TAMAGOYAKI.get());
         basicItem(ModItems.FLOATING_SENTINEL_CHESTPLATE.get());
         withExistingParent(ModItems.FLOATING_SENTINEL_SPAWN_EGG.getId().getPath(),
                 mcLoc("item/template_spawn_egg"));
         basicItem(ModItems.DETONATOR.get());
+        basicItem(ModItems.DETONATOR_HELMET.get());
+        basicItem(ModItems.DETONATOR_CHESTPLATE.get());
+        basicItem(ModItems.DETONATOR_LEGGINGS.get());
+        basicItem(ModItems.DETONATOR_BOOTS.get());
+        basicItem(ModItems.DETONATOR_UPGRADE_TEMPLATE.get());
         withExistingParent(ModItems.DETONATOR_MONSTER_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(ModItems.FROST_GUARDIAN_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         basicItem(ModItems.DUMPLINGS.get());
@@ -43,6 +49,10 @@ public class ModItemModelProvider extends ItemModelProvider {
                 mcLoc("item/template_spawn_egg"));
         handheldItem(ModItems.SPRINKLER.get());
         withExistingParent(ModItems.SPRINKLER_CREEP_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        withExistingParent(ModItems.TOMOTAKE_KAZUTO_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        withExistingParent(ModItems.TAKAMINE_MITSUYU_SPAWN_EGG.getId().getPath(),
                 mcLoc("item/template_spawn_egg"));
         handheldItem(ModItems.GUITAR_WEAPON.get());
         handheldItem(ModItems.GUITAR_WEAPON_FIXED.get());
@@ -54,6 +64,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.FLASHBANG.get());
         handheldItem(ModItems.STUN_HAMMER.get());
         withExistingParent(ModItems.HAMMER_WIELDER_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        withExistingParent(ModItems.TOGAKUSHI_TOUKO_SPAWN_EGG.getId().getPath(),
                 mcLoc("item/template_spawn_egg"));
         basicItem(ModItems.BLOOD_PACK_BASIC.get());
         basicItem(ModItems.BLOOD_PACK_MID.get());
@@ -83,6 +95,38 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent(ModItems.WATER_SPIRIT_SPAWN_EGG.getId().getPath(),
                 mcLoc("item/template_spawn_egg"));
         basicItem(ModItems.OMENS_BOTTLE_0721.get());
+        // ---- 毒鼓手（toxic_drummer 工程并入）----
+        basicItem(ModItems.DRUM.get());
+        withExistingParent(ModItems.DRUMMER_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        // ---- 幽灵丛雨刷怪蛋（复用丛雨系列）----
+        withExistingParent(ModItems.GHOST_MURASAME_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        basicItem(ModItems.MURASAME_FRAGMENT.get());
+        basicItem(ModItems.MURASAME_STAR.get());
+        withExistingParent(ModItems.MURASAME_BEACON.getId().getPath(),
+                modLoc("block/murasame_beacon"));
+        // ---- 星河辉耶与火焰法杖 ----
+        handheldItem(ModItems.FIRE_STAFF.get());
+        withExistingParent(ModItems.HOSHIKAWA_KAGUYA_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        // ---- 马庭芦花 ----
+        basicItem(ModItems.CRYSTAL_SMOOTHIE.get());
+        handheldItem(ModItems.SHAMISEN.get());
+        withExistingParent(ModItems.MANIWA_ROKA_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        // ---- 假屋和奏 ----
+        withExistingParent(ModItems.KARIYA_WAKANA_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        // ---- 高楯欧丽叶 ----
+        withExistingParent(ModItems.TAKADATE_ORIE_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        // ---- 鞍马小春 / 鞍马玄十郎 ----
+        basicItem(ModItems.SENBEI.get());
+        withExistingParent(ModItems.KURAMA_KOHARU_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
+        withExistingParent(ModItems.KURAMA_GENJURO_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
     }
     @Override
     public ItemModelBuilder handheldItem(Item item) {

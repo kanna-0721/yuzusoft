@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smoking",
+  "category": "misc",
+  "ingredient": {
+    "item": "yuzusoft:coffee_beans"
+  },
+  "result": {
+    "id": "yuzusoft:coffee_bottle",
+    "count": 1
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

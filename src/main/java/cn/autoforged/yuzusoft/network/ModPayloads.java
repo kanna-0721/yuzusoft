@@ -7,10 +7,12 @@ import cn.autoforged.yuzusoft.network.payload.CastSkillPayload;
 import cn.autoforged.yuzusoft.network.payload.ChestplateAbilityPayload;
 import cn.autoforged.yuzusoft.network.payload.ClimbPayload;
 import cn.autoforged.yuzusoft.network.payload.DismountPayload;
+import cn.autoforged.yuzusoft.network.payload.KissCinematicPayload;
 import cn.autoforged.yuzusoft.network.payload.MountPayload;
 import cn.autoforged.yuzusoft.network.payload.OpenTransformationListPayload;
 import cn.autoforged.yuzusoft.network.payload.SelectTransformationPayload;
 import cn.autoforged.yuzusoft.network.payload.SyncTransformationPayload;
+import cn.autoforged.yuzusoft.network.payload.ToggleFormPayload;
 import cn.autoforged.yuzusoft.transformation.SkillSystem;
 import cn.autoforged.yuzusoft.transformation.TransformationSystem;
 import java.util.HashMap;
@@ -50,6 +52,10 @@ public class ModPayloads {
                 DismountPayload.TYPE,
                 DismountPayload.STREAM_CODEC,
                 DismountPayload::handle);
+        registrar.playToServer(
+                ToggleFormPayload.TYPE,
+                ToggleFormPayload.STREAM_CODEC,
+                ToggleFormPayload::handle);
 
         // ===== 变身法杖（并入自 mod_92152f0a 工程）=====
         registrar.playToClient(
@@ -74,6 +80,13 @@ public class ModPayloads {
                 ClimbPayload.TYPE,
                 ClimbPayload.STREAM_CODEC,
                 ModPayloads::handleClimb);
+
+        // ===== 香水亲吻镜头（并入自 kiss 工程）=====
+        registrar.playToClient(
+                KissCinematicPayload.TYPE,
+                KissCinematicPayload.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(
+                        () -> cn.autoforged.yuzusoft.perfume.client.PerfumeKissClient.handleKiss(payload)));
     }
 
     /** 选择变身目标：校验已解锁 + 手持法杖 + 未处于该形态，然后扣耐久并变身。 */

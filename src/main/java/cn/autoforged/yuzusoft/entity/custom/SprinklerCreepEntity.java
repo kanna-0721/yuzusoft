@@ -44,6 +44,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.server.level.ServerLevel;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
 import java.util.function.Predicate;
@@ -147,10 +148,21 @@ public class SprinklerCreepEntity extends Raider implements RangedAttackMob {
     public boolean isAlliedTo(Entity entity) {
         if (entity instanceof LivingEntity living) {
             return Group0721Helper.areAllied(this, living)
+                    || entity instanceof TakamineMitsuyuEntity // 充优：栞那的幼年体，永不互攻
                     || entity instanceof Raider // 女巫/劫掠兽等袭击者：视为盟友，不互攻、不反击
                     || super.isAlliedTo(entity);
         }
         return super.isAlliedTo(entity);
+    }
+
+    /** 兜底：任何逻辑把充优设为目标时直接清空。 */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target instanceof TakamineMitsuyuEntity) {
+            super.setTarget(null);
+            return;
+        }
+        super.setTarget(target);
     }
 
     @Override

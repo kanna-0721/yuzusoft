@@ -1,8 +1,10 @@
 package cn.autoforged.yuzusoft.head;
 
 import cn.autoforged.yuzusoft.block.custom.MobSkullType;
+import cn.autoforged.yuzusoft.elina.ElinaRegistry;
 import cn.autoforged.yuzusoft.entity.ModEntities;
 import cn.autoforged.yuzusoft.item.ModItems;
+import cn.autoforged.yuzusoft.natsume.CafeEntities;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -12,7 +14,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * 「实体类型 ↔ 头颅物品」的统一双向映射，供头颅掉落、手术刀击杀、身体方块复活/融合共用。
+ * 「实体类型 ↔ 头颅物品」的统一双向映射，供头颅掉落、剪刀取头、身体方块复活/融合共用。
  * <p>
  * 采用懒绑定：本类可能在注册表填充前被加载，直接取 {@code DeferredHolder#get()} 会抛异常，
  * 故推迟到首次查询时才构建。原版只收录需求列出的 4 种（僵尸/骷髅/苦力怕/猪灵）。
@@ -33,6 +35,10 @@ public final class MobHeadRegistry {
             return;
         }
         bound = true;
+        // 幽灵丛雨 / 维滋与本体共用同一颗头，不额外注册头颅
+        // （先绑定别名，随后本体绑定会覆盖「头颅物品 -> 实体」的反向映射，保持本体优先）
+        bind(ModEntities.GHOST_MURASAME.get(), MobSkullType.MURASAME);
+        bind(ModEntities.WEIZI.get(), MobSkullType.TANIKAZE_AMANE);
         bind(ModEntities.GUARDIAN.get(), MobSkullType.MURASAME);
         bind(ModEntities.GUARDIAN_TRADER.get(), MobSkullType.TOMOTAKE_YOSHINO);
         bind(ModEntities.SHADOW_ASSASSIN.get(), MobSkullType.HITACHI_MAKO);
@@ -55,12 +61,17 @@ public final class MobHeadRegistry {
         bind(ModEntities.EVIL_NANAMI.get(), MobSkullType.EVIL_NANAMI);
         bind(ModEntities.WATER_SPIRIT.get(), MobSkullType.NIJOUIN_HAZUKI);
         bind(ModEntities.SHIMAGOE_TSUKUMI.get(), MobSkullType.SHIMAGOE_TSUKUMI);
+        bind(ModEntities.XIAOXI.get(), MobSkullType.XIAOXI);
+        bind(ModEntities.DRUMMER.get(), MobSkullType.DRUMMER);
+        bind(CafeEntities.NATSUME.get(), MobSkullType.NATSUME);
+        bind(ElinaRegistry.ELINA.get(), MobSkullType.ELINA);
 
         // 原版 4 种（仅需求列出的）
         bindVanilla(EntityType.ZOMBIE, Items.ZOMBIE_HEAD);
         bindVanilla(EntityType.SKELETON, Items.SKELETON_SKULL);
         bindVanilla(EntityType.CREEPER, Items.CREEPER_HEAD);
         bindVanilla(EntityType.PIGLIN, Items.PIGLIN_HEAD);
+        bind(ModEntities.TOGAKUSHI_TOUKO.get(), MobSkullType.TOGAKUSHI_TOUKO);
     }
 
     private static void bind(EntityType<?> entity, MobSkullType type) {
@@ -75,7 +86,7 @@ public final class MobHeadRegistry {
         BY_ITEM.put(item, entity);
     }
 
-    /** 该实体是否「有头」（可被手术刀取头）。 */
+    /** 该实体是否「有头」（可被原版剪刀取头）。 */
     public static boolean hasHead(EntityType<?> type) {
         ensureBound();
         return BY_ENTITY.containsKey(type);

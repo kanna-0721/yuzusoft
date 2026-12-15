@@ -1,6 +1,7 @@
 package cn.autoforged.yuzusoft.mixin;
 
 import cn.autoforged.yuzusoft.api.TrialSpawnerDataAccessor;
+import cn.autoforged.yuzusoft.entity.community.Group0721Helper;
 import java.util.Map;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
@@ -71,6 +72,8 @@ public abstract class TrialSpawnerDataMixin implements TrialSpawnerDataAccessor 
             if (SPRINKLER_CREEP_ID.equals(replacement)) {
                 entityTag.putBoolean("MinerForm", true);
             }
+            // 0721 试炼刷出的生物免疫同位转化
+            Group0721Helper.markSpawnTagSpawnedBy0721(entityTag);
         }
     }
 

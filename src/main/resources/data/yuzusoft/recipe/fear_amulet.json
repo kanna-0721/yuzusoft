@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " s ",
+    "sas",
+    " g "
+  ],
+  "key": {
+    "s": { "item": "minecraft:string" },
+    "a": { "item": "minecraft:amethyst_shard" },
+    "g": { "item": "minecraft:gold_nugget" }
+  },
+  "result": {
+    "id": "yuzusoft:fear_amulet",
+    "count": 1
+  }
+}

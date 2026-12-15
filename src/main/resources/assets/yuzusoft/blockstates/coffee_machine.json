@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "facing=north,lit=false": { "model": "yuzusoft:block/coffee_machine_mug", "y": 180 },
+    "facing=south,lit=false": { "model": "yuzusoft:block/coffee_machine_mug" },
+    "facing=west,lit=false":  { "model": "yuzusoft:block/coffee_machine_mug", "y": 90 },
+    "facing=east,lit=false":  { "model": "yuzusoft:block/coffee_machine_mug", "y": 270 },
+
+    "facing=north,lit=true": { "model": "yuzusoft:block/coffee_machine_mug", "y": 180 },
+    "facing=south,lit=true": { "model": "yuzusoft:block/coffee_machine_mug" },
+    "facing=west,lit=true":  { "model": "yuzusoft:block/coffee_machine_mug", "y": 90 },
+    "facing=east,lit=true":  { "model": "yuzusoft:block/coffee_machine_mug", "y": 270 }
+  }
+}

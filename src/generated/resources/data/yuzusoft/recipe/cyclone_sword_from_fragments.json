@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "yuzusoft:murasame_fragment"
+    },
+    {
+      "item": "yuzusoft:murasame_fragment"
+    },
+    {
+      "item": "yuzusoft:murasame_fragment"
+    },
+    {
+      "item": "yuzusoft:murasame_fragment"
+    },
+    {
+      "item": "yuzusoft:murasame_fragment"
+    },
+    {
+      "item": "yuzusoft:murasame_fragment"
+    },
+    {
+      "item": "yuzusoft:murasame_fragment"
+    },
+    {
+      "item": "yuzusoft:murasame_fragment"
+    },
+    {
+      "item": "yuzusoft:murasame_fragment"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "yuzusoft:cyclone_sword"
+  }
+}

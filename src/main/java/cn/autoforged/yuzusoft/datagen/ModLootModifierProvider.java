@@ -46,5 +46,27 @@ public class ModLootModifierProvider extends GlobalLootModifierProvider {
                                 ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "inject/blood_template"))
                 )
         );
+
+        // ---- 起爆器模版：废弃矿井 / 地牢 / 试炼密室宝库奖励各 5% ----
+        addDetonatorTemplate("detonator_template_mineshaft_chest", "chests/abandoned_mineshaft");
+        addDetonatorTemplate("detonator_template_dungeon_chest", "chests/simple_dungeon");
+        addDetonatorTemplate("detonator_template_trial_reward", "chests/trial_chambers/reward");
+        addDetonatorTemplate("detonator_template_trial_reward_ominous", "chests/trial_chambers/reward_ominous");
+    }
+
+    /** 向指定原版箱子表注入起爆器模版，独立 5% 概率。 */
+    private void addDetonatorTemplate(String name, String chestLootTable) {
+        add(name,
+                new AddTableLootModifier(
+                        new LootItemCondition[] {
+                                LootTableIdCondition.builder(
+                                        ResourceLocation.withDefaultNamespace(chestLootTable)
+                                ).build(),
+                                LootItemRandomChanceCondition.randomChance(0.05f).build()
+                        },
+                        ResourceKey.create(Registries.LOOT_TABLE,
+                                ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "inject/detonator_template"))
+                )
+        );
     }
 }

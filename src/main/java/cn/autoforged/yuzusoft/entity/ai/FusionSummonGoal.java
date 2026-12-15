@@ -1,6 +1,7 @@
 package cn.autoforged.yuzusoft.entity.ai;
 
 import cn.autoforged.yuzusoft.entity.ModEntities;
+import cn.autoforged.yuzusoft.util.SummonPlacement;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -54,7 +55,10 @@ public class FusionSummonGoal extends Goal {
         if (summoned == null) {
             return;
         }
-        summoned.moveTo(this.mob.getX(), this.mob.getY(), this.mob.getZ(), this.mob.getYRot(), 0.0F);
+        // 与芳乃共用安全落点：召唤者可能坐在矿车里，getY() 会低于地面
+        if (!SummonPlacement.placeNear(level, this.mob, summoned, 1.0D, 3.0D)) {
+            summoned.moveTo(this.mob.getX(), this.mob.getY(), this.mob.getZ(), this.mob.getYRot(), 0.0F);
+        }
         if (!level.addFreshEntity(summoned)) {
             return;
         }

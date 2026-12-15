@@ -1,0 +1,28 @@
+{
+  "parent": "yuzusoft:yuzusoft_fan",
+  "display": {
+    "icon": {
+      "id": "yuzusoft:shirayuki_noa_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.yuzusoft.shameless.title"
+    },
+    "description": {
+      "translate": "advancements.yuzusoft.shameless.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "summon_noa": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:shirayuki_noa"
+        }
+      }
+    }
+  }
+}

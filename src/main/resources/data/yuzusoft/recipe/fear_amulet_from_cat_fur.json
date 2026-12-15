@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    { "item": "yuzusoft:cat_fur" },
+    { "item": "yuzusoft:cat_fur" },
+    { "item": "yuzusoft:cat_fur" },
+    { "item": "yuzusoft:cat_fur" },
+    { "item": "yuzusoft:cat_fur" },
+    { "item": "yuzusoft:cat_fur" },
+    { "item": "yuzusoft:cat_fur" },
+    { "item": "yuzusoft:cat_fur" },
+    { "item": "yuzusoft:cat_fur" }
+  ],
+  "result": {
+    "id": "yuzusoft:fear_amulet",
+    "count": 1
+  }
+}

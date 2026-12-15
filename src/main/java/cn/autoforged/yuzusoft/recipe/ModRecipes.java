@@ -18,6 +18,10 @@ public class ModRecipes {
             RECIPE_SERIALIZERS.register("crafting_special_omen_0721",
                     () -> new SimpleCraftingRecipeSerializer<>(Omen0721BottleRecipe::new));
 
+    /** detonator_smithing：起爆器护甲锻造，保留附魔但移除爆炸保护。 */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<DetonatorSmithingRecipe>> DETONATOR_SMITHING =
+            RECIPE_SERIALIZERS.register("detonator_smithing", DetonatorSmithingRecipe.Serializer::new);
+
     public static void register(IEventBus modEventBus) {
         RECIPE_SERIALIZERS.register(modEventBus);
     }

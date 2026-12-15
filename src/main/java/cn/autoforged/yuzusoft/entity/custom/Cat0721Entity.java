@@ -99,9 +99,21 @@ public class Cat0721Entity extends Monster {
     @Override
     public boolean isAlliedTo(Entity entity) {
         if (entity instanceof LivingEntity living) {
-            return Group0721Helper.areAllied(this, living) || super.isAlliedTo(entity);
+            return Group0721Helper.areAllied(this, living)
+                    || entity instanceof TakamineMitsuyuEntity // 御帝/栞那一方：永不互攻
+                    || super.isAlliedTo(entity);
         }
         return super.isAlliedTo(entity);
+    }
+
+    /** 兜底：任何逻辑把充优设为目标时直接清空。 */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target instanceof TakamineMitsuyuEntity) {
+            super.setTarget(null);
+            return;
+        }
+        super.setTarget(target);
     }
 
     // ---- 以下覆盖把 Monster 基类默认行为恢复为"猫" ----

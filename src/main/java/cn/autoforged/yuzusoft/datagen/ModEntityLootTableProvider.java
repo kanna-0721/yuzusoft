@@ -101,6 +101,12 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
                         .setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(Items.WHEAT)
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2))))));
+        // 维滋（天音的强化形态）沿用天音的掉落
+        add(ModEntities.WEIZI.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(Items.WHEAT)
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 2))))));
         // Suzune 固定掉 1 个警报器：由 SuzuneEntity.dropCustomDeathLoot 在钻出状态被杀时掉落，战利品表置空避免重复
         add(ModEntities.SUZUNE.get(), LootTable.lootTable());
         // 无掉落的 LivingEntity（Monster/Creature）：空表占位以满足 EntityLootSubProvider 校验
@@ -113,6 +119,37 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
         add(ModEntities.DIAMOND_GUARDIAN.get(), LootTable.lootTable());
         // 水灵（J 工程并入）无固定战利品表：伞由 WaterSpiritEntity.die() 20% 概率直接掉落，置空避免重复
         add(ModEntities.WATER_SPIRIT.get(), LootTable.lootTable());
+        // 幽灵丛雨：击败固定掉落 1~2 个丛雨丸碎片
+        add(ModEntities.GHOST_MURASAME.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModItems.MURASAME_FRAGMENT.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
+        // 凋宁：附魔「无限」的起爆器由 DiaoNingEntity.dropCustomDeathLoot 直接掉落，战利品表置空避免重复
+        add(ModEntities.DIAO_NING.get(), LootTable.lootTable());
+        // 凋绫：满级附魔的丛雨丸由 DiaoLingEntity.dropCustomDeathLoot 直接掉落，战利品表置空避免重复
+        add(ModEntities.DIAO_LING.get(), LootTable.lootTable());
+        // 无掉落的 LivingEntity：空表占位以满足 EntityLootSubProvider 校验
+        add(ModEntities.SHIMAGOE_TSUKUMI.get(), LootTable.lootTable());
+        add(ModEntities.XIAOXI.get(), LootTable.lootTable());
+        add(ModEntities.TOGAKUSHI_TOUKO.get(), LootTable.lootTable());
+        add(ModEntities.DRUMMER.get(), LootTable.lootTable());
+        // 星河辉耶：10% 掉落随机耐久的火焰法杖，由 HoshikawaKaguyaEntity.dropCustomDeathLoot 直接掉落，战利品表置空避免重复
+        add(ModEntities.HOSHIKAWA_KAGUYA.get(), LootTable.lootTable());
+        // 幼年形态（亲吻事件生成）无掉落：空表占位以满足 EntityLootSubProvider 校验
+        add(ModEntities.TOMOTAKE_KAZUTO.get(), LootTable.lootTable());
+        add(ModEntities.TAKAMINE_MITSUYU.get(), LootTable.lootTable());
+        // 茉影龙：龙蛋由 MoliShadowDragon 的死亡逻辑直接生成，战利品表置空避免重复
+        add(ModEntities.MOLI_SHADOW_DRAGON.get(), LootTable.lootTable());
+        // 马庭芦花：商人 NPC 无掉落，空表占位以满足 EntityLootSubProvider 校验
+        add(ModEntities.MANIWA_ROKA.get(), LootTable.lootTable());
+        // 假屋和奏：无额外掉落，空表占位
+        add(ModEntities.KARIYA_WAKANA.get(), LootTable.lootTable());
+        // 高楯欧丽叶：固定掉落 1 个高压锅由 dropCustomDeathLoot 直接掉落，战利品表置空避免重复
+        add(ModEntities.TAKADATE_ORIE.get(), LootTable.lootTable());
+        // 鞍马小春 / 鞍马玄十郎：无掉落，空表占位以满足 EntityLootSubProvider 校验
+        add(ModEntities.KURAMA_KOHARU.get(), LootTable.lootTable());
+        add(ModEntities.KURAMA_GENJURO.get(), LootTable.lootTable());
     }
 
     @Override

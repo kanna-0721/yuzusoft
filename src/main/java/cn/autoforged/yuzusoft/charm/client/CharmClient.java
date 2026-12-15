@@ -4,6 +4,7 @@ import cn.autoforged.yuzusoft.charm.CharmRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.FastColor;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -43,9 +44,12 @@ public final class CharmClient {
                 return;
             }
             for (Entity entity : level.entitiesForRendering()) {
-                if (entity instanceof LivingEntity living
-                        && living.hasEffect(CharmRegistry.CHARM_EFFECT)
-                        && level.random.nextFloat() < 0.3F) {
+                if (!(entity instanceof LivingEntity living)) {
+                    continue;
+                }
+                MobEffectInstance charm = living.getEffect(CharmRegistry.CHARM_EFFECT);
+                // 服务端在亲吻期间会把魅惑实例的 visible 标记临时关掉，这里跟着一起停
+                if (charm != null && charm.isVisible() && level.random.nextFloat() < 0.3F) {
                     level.addParticle(ParticleTypes.HEART, true,
                             living.getRandomX(0.55),
                             living.getY() + living.getBbHeight() * 0.85 + level.random.nextFloat() * 0.25,

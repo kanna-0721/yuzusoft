@@ -92,6 +92,10 @@ public class SleepInBedGoal extends Goal {
             double distSqr = this.spirit.distanceToSqr(Vec3.atBottomCenterOf(this.bedHead));
             if (distSqr < 2.25) {
                 this.spirit.startSleeping(this.bedHead);
+                // 清掉去床的残余寻路与自身速度：睡眠期间 navigation.tick() 不受 goal flag 限制，
+                // 若不断开旧路径，可能会顺着它继续把已入睡的身体拖走。
+                this.spirit.getNavigation().stop();
+                this.spirit.setDeltaMovement(Vec3.ZERO);
                 this.spirit.onSleepStarted(this.bedHead);
             } else {
                 this.spirit.getNavigation().moveTo(

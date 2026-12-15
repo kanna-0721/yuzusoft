@@ -1,0 +1,12 @@
+{
+  "type": "yuzusoft:pressure_cooking",
+  "ingredient": {
+    "item": "minecraft:chicken"
+  },
+  "result": {
+    "id": "minecraft:cooked_chicken",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 50
+}

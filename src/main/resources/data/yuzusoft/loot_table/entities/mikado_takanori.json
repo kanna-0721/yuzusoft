@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:entity",
+  "random_sequence": "yuzusoft:entities/mikado_takanori",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "yuzusoft:cat_fur"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        }
+      ]
+    }
+  ]
+}

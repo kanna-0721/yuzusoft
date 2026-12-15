@@ -2,6 +2,7 @@ package cn.autoforged.yuzusoft.item.custom;
 
 import cn.autoforged.yuzusoft.CycloneSwordMod;
 import cn.autoforged.yuzusoft.entity.custom.DetonatorProjectileEntity;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -10,6 +11,8 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 
 public class DetonatorItem extends Item {
@@ -35,10 +38,16 @@ public class DetonatorItem extends Item {
         player.awardStat(Stats.ITEM_USED.get(this));
         player.getCooldowns().addCooldown(this, 40);
 
-        if (!player.getAbilities().instabuild) {
+        if (!player.getAbilities().instabuild && !hasInfinity(level, stack)) {
             stack.shrink(1);
         }
 
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
+    /** 附有「无限」的起爆器投掷 / 弓射后不消耗本体（凋宁的掉落物即为此物）。 */
+    public static boolean hasInfinity(Level level, ItemStack stack) {
+        ItemEnchantments enchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        return enchantments.getLevel(level.registryAccess().holderOrThrow(Enchantments.INFINITY)) > 0;
     }
 }

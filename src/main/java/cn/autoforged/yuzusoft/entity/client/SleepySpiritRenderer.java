@@ -15,6 +15,8 @@ public class SleepySpiritRenderer
 
     public SleepySpiritRenderer(EntityRendererProvider.Context context) {
         super(context, new SleepySpiritModel<>(context.bakeLayer(SleepySpiritModel.LAYER_LOCATION)), 1.0F);
+        // 融合体：把 HEAD 槽里的头颅物品画在头上
+        this.addLayer(new AgeScaledHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
     }
 
     @Override

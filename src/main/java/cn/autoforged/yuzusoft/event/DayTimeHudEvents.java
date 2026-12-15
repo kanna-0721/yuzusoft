@@ -10,6 +10,7 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
 /**
  * HUD 正上方显示实时游戏日时（等同 /time query daytime，0–24000）。
+ * 仅在按下 F3 打开调试界面时显示，平时隐藏。
  */
 @EventBusSubscriber(modid = CycloneSwordMod.MODID, value = Dist.CLIENT)
 public class DayTimeHudEvents {
@@ -20,7 +21,8 @@ public class DayTimeHudEvents {
     public static void onRenderGuiPost(RenderGuiEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         Level level = minecraft.level;
-        if (level == null || minecraft.options.hideGui) {
+        // F3 调试界面（DebugScreenOverlay）未打开时不绘制
+        if (level == null || minecraft.options.hideGui || !minecraft.getDebugOverlay().showDebugScreen()) {
             return;
         }
         long daytime = Math.floorMod(level.getDayTime(), DAY_CYCLE);

@@ -10,7 +10,13 @@
     "RaidMixin",
     "RaiderMixin",
     "MobCategoryMixin",
-    "VillagerMixin"
+    "VillagerMixin",
+    "DragonSittingFlamingPhaseMixin",
+    "AbstractDragonPhaseInstanceAccessor",
+    "AbstractFurnaceBlockEntityMixin",
+    "ThrownPotionMixin",
+    "AreaEffectCloudMixin",
+    "ArrowMixin"
   ],
   "client": [
     "SoundEngineMixin"

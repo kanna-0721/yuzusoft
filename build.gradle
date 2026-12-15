@@ -37,7 +37,9 @@ repositories {
 }
 
 base {
-    archivesName = 'cyclone_sword_mod'
+    // 导出文件名：<archivesName>-<mod_version>.jar，即 yuzusoft-1.0.0.jar。
+    // 只影响产物文件名，mod_id / 注册表 / 存档里的 id 都还是原来的 yuzusoft，改名不动存档。
+    archivesName = 'yuzusoft'
 }
 
 // Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.

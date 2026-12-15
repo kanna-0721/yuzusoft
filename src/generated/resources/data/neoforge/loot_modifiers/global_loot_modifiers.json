@@ -1,7 +1,11 @@
 {
   "entries": [
     "yuzusoft:blood_template_dungeon_chest",
-    "yuzusoft:blood_template_mineshaft_chest"
+    "yuzusoft:blood_template_mineshaft_chest",
+    "yuzusoft:detonator_template_mineshaft_chest",
+    "yuzusoft:detonator_template_dungeon_chest",
+    "yuzusoft:detonator_template_trial_reward",
+    "yuzusoft:detonator_template_trial_reward_ominous"
   ],
   "replace": false
 }

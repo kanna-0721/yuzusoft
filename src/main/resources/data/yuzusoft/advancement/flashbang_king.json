@@ -1,0 +1,33 @@
+{
+  "parent": "yuzusoft:yuzusoft_fan",
+  "display": {
+    "icon": {
+      "id": "yuzusoft:flashbang"
+    },
+    "title": {
+      "translate": "advancements.yuzusoft.flashbang_king.title"
+    },
+    "description": {
+      "translate": "advancements.yuzusoft.flashbang_king.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill_anju_with_flashbang": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:nabari_anju"
+        },
+        "killing_blow": {
+          "direct_entity": {
+            "type": "yuzusoft:flashbang_projectile"
+          }
+        }
+      }
+    }
+  }
+}

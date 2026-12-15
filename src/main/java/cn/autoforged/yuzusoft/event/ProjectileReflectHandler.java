@@ -1,14 +1,17 @@
 package cn.autoforged.yuzusoft.event;
 
+import cn.autoforged.yuzusoft.advancement.ModAdvancementEvents;
 import cn.autoforged.yuzusoft.config.WaterSpiritConfig;
 import cn.autoforged.yuzusoft.item.custom.WaterSpiritUmbrellaItem;
 import cn.autoforged.yuzusoft.sound.ModSounds;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -88,8 +91,17 @@ public final class ProjectileReflectHandler {
                     continue; // 弹射物在身后半球，不格挡
                 }
             }
+            Entity originalOwner = projectile.getOwner();
             projectile.setDeltaMovement(velocity.scale(-1.0D));
             projectile.setOwner(reflector);
+            // 玩家举伞反弹：记录反弹者与原射击者，供「以牙还牙」成就判定
+            if (umbrellaOwner != null) {
+                CompoundTag reflectTag = projectile.getPersistentData();
+                reflectTag.putUUID(ModAdvancementEvents.REFLECTED_BY_TAG, umbrellaOwner.getUUID());
+                if (originalOwner != null) {
+                    reflectTag.putUUID(ModAdvancementEvents.REFLECTED_TARGET_TAG, originalOwner.getUUID());
+                }
+            }
             level.sendParticles(ParticleTypes.SPLASH,
                     projectile.getX(), projectile.getY(), projectile.getZ(), 8, 0.1, 0.1, 0.1, 0.05);
             if (umbrellaOwner != null) {

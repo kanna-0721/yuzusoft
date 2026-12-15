@@ -1,10 +1,19 @@
 package cn.autoforged.yuzusoft.block.custom;
 
+import cn.autoforged.yuzusoft.entity.custom.DiaoLingSummoner;
+import cn.autoforged.yuzusoft.entity.custom.DiaoNingSummoner;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+
+import javax.annotation.Nullable;
 
 /**
  * 通用生物头颅方块：完全复刻原版骷髅头（{@link SkullBlock}）管线。
@@ -38,5 +47,19 @@ public class MobHeadBlock extends SkullBlock {
     @Override
     public MapCodec<? extends SkullBlock> codec() {
         return CODEC;
+    }
+
+    /**
+     * 头颅放置后检查对应的 BOSS 召唤结构（形状与原版凋零一致）：
+     * 宁宁的头 + TNT 召唤凋宁，丛雨的头 + 绿宝石块召唤凋绫。
+     */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (this.skullType == MobSkullType.NENE) {
+            DiaoNingSummoner.checkSpawn(level, pos);
+        } else if (this.skullType == MobSkullType.MURASAME) {
+            DiaoLingSummoner.checkSpawn(level, pos);
+        }
     }
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BSB",
+    "BBB"
+  ],
+  "key": {
+    "B": { "item": "minecraft:bricks" },
+    "S": { "item": "minecraft:smoker" }
+  },
+  "result": { "id": "yuzusoft:cafe_oven", "count": 1 }
+}

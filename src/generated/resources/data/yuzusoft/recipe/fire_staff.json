@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "minecraft:fire_charge"
+    },
+    "F": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "FOF",
+    " C ",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "yuzusoft:fire_staff"
+  }
+}

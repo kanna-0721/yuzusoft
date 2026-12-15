@@ -3,10 +3,12 @@ package cn.autoforged.yuzusoft.ui;
 import cn.autoforged.yuzusoft.block.custom.MobSkullType;
 import cn.autoforged.yuzusoft.charm.CharmRegistry;
 import cn.autoforged.yuzusoft.CycloneSwordMod;
-import cn.autoforged.yuzusoft.component.MobMeatData;
 import cn.autoforged.yuzusoft.component.ModDataComponents;
+import cn.autoforged.yuzusoft.elina.ElinaRegistry;
 import cn.autoforged.yuzusoft.head.MobHeadRegistry;
 import cn.autoforged.yuzusoft.item.ModItems;
+import cn.autoforged.yuzusoft.natsume.CafeItems;
+import cn.autoforged.yuzusoft.potion.ModPotions;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -42,8 +45,18 @@ public class ModTabs {
                     .icon(() -> ModItems.DETONATOR.get().getDefaultInstance())
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.DETONATOR.get());
+                        // 凋宁掉落的「无限」起爆器（投掷 / 弓射均不消耗本体），方便创造模式直接取用。
+                        ItemStack infiniteDetonator = new ItemStack(ModItems.DETONATOR.get());
+                        infiniteDetonator.enchant(itemDisplayParameters.holders().holderOrThrow(Enchantments.INFINITY), 1);
+                        output.accept(infiniteDetonator);
+                        output.accept(ModItems.DETONATOR_HELMET.get());
+                        output.accept(ModItems.DETONATOR_CHESTPLATE.get());
+                        output.accept(ModItems.DETONATOR_LEGGINGS.get());
+                        output.accept(ModItems.DETONATOR_BOOTS.get());
+                        output.accept(ModItems.DETONATOR_UPGRADE_TEMPLATE.get());
                         output.accept(ModItems.STUN_HAMMER.get());
                         output.accept(ModItems.CYCLONE_SWORD.get());
+                        output.accept(ModItems.MOB_ARMOR.get());
                         output.accept(ModItems.SHADOW_DART.get());
                         output.accept(ModItems.TAMAGOYAKI.get());
                         output.accept(ModItems.FLOATING_SENTINEL_CHESTPLATE.get());
@@ -52,7 +65,21 @@ public class ModTabs {
                         output.accept(ModItems.INVISIBILITY_CARD.get());
                         output.accept(ModItems.WATER_SPIRIT_UMBRELLA.get());
                         output.accept(ModItems.SPRINKLER.get());
+                        output.accept(CafeItems.COFFEE_BEANS.get());
+                        output.accept(CafeItems.COFFEE_BOTTLE.get());
+                        output.accept(CafeItems.ESPRESSO.get());
+                        output.accept(CafeItems.MUFFIN.get());
+                        output.accept(CafeItems.LOG_CAKE.get());
+                        output.accept(CafeItems.CAFE_RECORD.get());
+                        output.accept(CafeItems.COFFEE_MACHINE.get());
+                        output.accept(CafeItems.CAFE_OVEN.get());
+                        output.accept(ModItems.FEAR_AMULET.get());
+                        output.accept(ModItems.XIAOXI_DISC.get());
+                        output.accept(ModItems.DRUM.get());
                         output.accept(ModItems.SUZUNE_ALARM_ITEM.get());
+                        // ---- 星河辉耶与火焰法杖 ----
+                        output.accept(ModItems.FIRE_STAFF.get());
+                        output.accept(ModItems.CAT_FUR.get());
                         output.accept(ModItems.GUITAR_WEAPON.get());
                         output.accept(ModItems.GUITAR_WEAPON_FIXED.get());
                         output.accept(ModItems.GUITAR_UPGRADE_TEMPLATE.get());
@@ -68,37 +95,64 @@ public class ModTabs {
                             bottle.set(ModDataComponents.BOTTLE_0721_LEVEL, i);
                             output.accept(bottle);
                         }
-                        ItemStack mobMeat = new ItemStack(ModItems.MOB_MEAT.get());
-                        mobMeat.set(ModDataComponents.MOB_MEAT.get(), new MobMeatData(
-                                BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.COW), 10));
-                        output.accept(mobMeat);
-                        output.accept(ModItems.CLEAVER.get());
-                        output.accept(ModItems.RUSTY_CLEAVER.get());
-                        output.accept(ModItems.SCALPEL.get());
                         output.accept(sampleBody());
                         output.accept(CharmRegistry.CHARM_BOTTLE.get());
                         output.accept(CharmRegistry.CHARM_HEART.get());
+                        output.accept(ModItems.PERFUME.get());
                         output.accept(CharmRegistry.CHARM_ARROW.get());
-                        output.accept(CharmRegistry.charmArrow(CharmRegistry.LONG_CHARM_DURATION)); // 延长 90s
+                        output.accept(CharmRegistry.charmArrow(CharmRegistry.LONG_CHARM_DURATION));
                         acceptPotion(output, Items.POTION, CharmRegistry.CHARM_POTION);
                         acceptPotion(output, Items.SPLASH_POTION, CharmRegistry.CHARM_POTION);
                         acceptPotion(output, Items.LINGERING_POTION, CharmRegistry.CHARM_POTION);
                         acceptPotion(output, Items.POTION, CharmRegistry.LONG_CHARM_POTION);
                         acceptPotion(output, Items.SPLASH_POTION, CharmRegistry.LONG_CHARM_POTION);
                         acceptPotion(output, Items.LINGERING_POTION, CharmRegistry.LONG_CHARM_POTION);
+                        // ---- 马庭芦花：水晶冰沙、三味线与同位转化药水 ----
+                        output.accept(ModItems.CRYSTAL_SMOOTHIE.get());
+                        output.accept(ModItems.SHAMISEN.get());
+                        acceptPotion(output, Items.POTION, ModPotions.ISOTOPE_TRANSFORMATION_POTION);
+                        acceptPotion(output, Items.SPLASH_POTION, ModPotions.ISOTOPE_TRANSFORMATION_POTION);
+                        acceptPotion(output, Items.LINGERING_POTION, ModPotions.ISOTOPE_TRANSFORMATION_POTION);
+                        acceptPotion(output, Items.POTION, ModPotions.ISOTOPE_TRANSFORMATION_II_POTION);
+                        acceptPotion(output, Items.SPLASH_POTION, ModPotions.ISOTOPE_TRANSFORMATION_II_POTION);
+                        acceptPotion(output, Items.LINGERING_POTION, ModPotions.ISOTOPE_TRANSFORMATION_II_POTION);
+                        // ---- 酒：低度/高度，各含普通、喷溅、滞留、药箭四种变种 ----
+                        for (Item wineItem : new Item[]{Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION, Items.TIPPED_ARROW}) {
+                            acceptPotion(output, wineItem, ModPotions.LOW_WINE);
+                            acceptPotion(output, wineItem, ModPotions.STRONG_WINE);
+                        }
+                        output.accept(ModItems.MURASAME_FRAGMENT.get());
+                        output.accept(ModItems.MURASAME_STAR.get());
+                        output.accept(ModItems.MURASAME_BEACON.get());
+                        // ---- 高压锅（物品永远在刷怪蛋之前）----
+                        output.accept(ModItems.PRESSURE_COOKER.get());
+                        // ---- 鞍马小春 / 玄十郎（仙贝在刷怪蛋之前）----
+                        output.accept(ModItems.SENBEI.get());
+                        // ---- 刷怪蛋统一放在物品之后 ----
+                        output.accept(ModItems.DRUMMER_SPAWN_EGG.get());
+                        output.accept(ModItems.HOSHIKAWA_KAGUYA_SPAWN_EGG.get());
+                        output.accept(ModItems.TAKADATE_ORIE_SPAWN_EGG.get());
                         output.accept(ModItems.DETONATOR_MONSTER_SPAWN_EGG.get());
                         output.accept(ModItems.FROST_GUARDIAN_SPAWN_EGG.get());
                         output.accept(ModItems.HAMMER_WIELDER_SPAWN_EGG.get());
                         output.accept(ModItems.GUARDIAN_SPAWN_EGG.get());
+                        output.accept(ModItems.GHOST_MURASAME_SPAWN_EGG.get());
                         output.accept(ModItems.GUARDIANS_SPAWN_EGG.get());
                         output.accept(ModItems.SHADOW_ASSASSIN_SPAWN_EGG.get());
+                        output.accept(ModItems.MANIWA_ROKA_SPAWN_EGG.get());
                         output.accept(ModItems.FLOATING_SENTINEL_SPAWN_EGG.get());
                         output.accept(ModItems.VILLAGE_GUARDIAN_SPAWN_EGG.get());
+                        output.accept(ModItems.TOMOTAKE_KAZUTO_SPAWN_EGG.get());
                         output.accept(ModItems.EVIL_NANAMI_SPAWN_EGG.get());
                         output.accept(ModItems.FROST_GUARDIAN_V2_SPAWN_EGG.get());
                         output.accept(ModItems.WATER_SPIRIT_SPAWN_EGG.get());
                         output.accept(ModItems.SPRINKLER_CREEP_SPAWN_EGG.get());
+                        output.accept(ModItems.TAKAMINE_MITSUYU_SPAWN_EGG.get());
+                        output.accept(CafeItems.NATSUME_SPAWN_EGG.get());
+                        output.accept(ModItems.XIAOXI_SPAWN_EGG.get());
+                        output.accept(ModItems.TOGAKUSHI_TOUKO_SPAWN_EGG.get());
                         output.accept(ModItems.SUZUNE_SPAWN_EGG.get());
+                        output.accept(ModItems.CAT_0721_SPAWN_EGG.get());
                         output.accept(ModItems.DUAL_FORM_MOB_SPAWN_EGG.get());
                         output.accept(ModItems.HUMANOID_CREATURE_SPAWN_EGG.get());
                         output.accept(ModItems.DIAMOND_GUARDIAN_SPAWN_EGG.get());
@@ -107,14 +161,12 @@ public class ModTabs {
                         output.accept(ModItems.FLASHBANG_MONSTER_SPAWN_EGG.get());
                         output.accept(ModItems.SHIMAGOE_TSUKUMI_SPAWN_EGG.get());
                         output.accept(ModItems.BLOOD_SUCKER_SPAWN_EGG.get());
-                        output.accept(ModItems.CAT_0721_SPAWN_EGG.get());
+                        output.accept(ElinaRegistry.ELINA_SPAWN_EGG.get());
+                        output.accept(ModItems.KARIYA_WAKANA_SPAWN_EGG.get());
+                        output.accept(ModItems.KURAMA_KOHARU_SPAWN_EGG.get());
+                        output.accept(ModItems.KURAMA_GENJURO_SPAWN_EGG.get());
                     }).build());
 
-    /**
-     * 「柚子社原材料」：21 种柚子社生物的「无头身体」+ 对应的头颅。
-     * <p>
-     * 头颅原先放在 {@link #CYCLONE_TAB}，现整体迁入本栏。
-     */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MATERIALS_TAB =
             CREATIVE_TABS.register("yuzusoft_materials", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + CycloneSwordMod.MODID + ".materials"))

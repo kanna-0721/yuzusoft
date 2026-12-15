@@ -1,0 +1,28 @@
+{
+  "parent": "yuzusoft:yuzusoft_fan",
+  "display": {
+    "icon": {
+      "id": "yuzusoft:tanikaze_amane_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.yuzusoft.zako_zako.title"
+    },
+    "description": {
+      "translate": "advancements.yuzusoft.zako_zako.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tame_amane": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "yuzusoft:tanikaze_amane"
+        }
+      }
+    }
+  }
+}

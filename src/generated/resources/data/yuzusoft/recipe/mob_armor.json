@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "  G",
+    " GR",
+    "GRR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "yuzusoft:mob_armor"
+  }
+}

@@ -4,6 +4,7 @@ import cn.autoforged.yuzusoft.entity.custom.Cat0721Entity;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -17,6 +18,8 @@ public class Cat0721Renderer extends MobRenderer<Cat0721Entity, Cat0721Model> {
 
     public Cat0721Renderer(EntityRendererProvider.Context context) {
         super(context, new Cat0721Model(context.bakeLayer(ModelLayers.CAT)), 0.4F);
+        // 融合体：把 HEAD 槽里的头颅物品画在头上（MobRenderer 不自带该层）
+        this.addLayer(new CustomHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
     }
 
     @Override

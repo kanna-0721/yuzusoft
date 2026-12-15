@@ -1,0 +1,29 @@
+{
+  "parent": "yuzusoft:yuzusoft_fan",
+  "display": {
+    "icon": {
+      "id": "yuzusoft:decapitated_body",
+      "components": {
+        "yuzusoft:stored_mob": {
+          "id": "yuzusoft:ayachi_nene"
+        }
+      }
+    },
+    "title": {
+      "translate": "advancements.yuzusoft.yuzusoft_hybrid.title"
+    },
+    "description": {
+      "translate": "advancements.yuzusoft.yuzusoft_hybrid.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "create_fused_creature": {
+      "trigger": "yuzusoft:fusion_created",
+      "conditions": {}
+    }
+  }
+}

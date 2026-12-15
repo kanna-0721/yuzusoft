@@ -1,0 +1,11 @@
+{
+  "type": "yuzusoft:moli",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "yuzusoft:moli",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "yuzusoft:moli"
+    }
+  }
+}

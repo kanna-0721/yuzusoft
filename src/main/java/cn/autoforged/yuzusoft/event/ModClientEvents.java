@@ -8,16 +8,25 @@ import cn.autoforged.yuzusoft.entity.custom.DualFormMobEntity;
 import cn.autoforged.yuzusoft.network.payload.ChestplateAbilityPayload;
 import cn.autoforged.yuzusoft.network.payload.DismountPayload;
 import cn.autoforged.yuzusoft.network.payload.MountPayload;
+import cn.autoforged.yuzusoft.network.payload.ToggleFormPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.AbstractSkullBlock;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -34,13 +43,19 @@ public class ModClientEvents {
     /** 启动后是否已强制应用过一次配置键位（options.txt 旧值恢复发生在 setup 之后，只能在这里兜底）。 */
     private static boolean descendKeyForced = false;
 
+    /** 远距离形态切换的准星射线长度（格）。原版实体交互距离只有 3 格，悬浮中的乃爱够不到。 */
+    private static final double RANGED_FORM_INTERACT_RANGE = 12.0D;
+    /** 上一次发送远距离切换的客户端 tick，避免按住右键时连续切换。 */
+    private static long lastRangedFormInteractTick = -100L;
+
     /**
      * 无头躯体是「真实生物实体 + 隐藏头部」，所以渲染前后临时把头部部件设为不可见。
-     * 原版与 yuzusoft 的模型都能被 {@link DecapitatedBodyRenderHelper#headParts} 命中。
+     * 融合体（HEAD 槽里放着头颅方块物品）同样隐藏原头部，让
+     * {@code CustomHeadLayer} 画出的头颅直接替换它，而不是叠在原头部上。
      */
     @SubscribeEvent
     public static void onRenderLivingPre(RenderLivingEvent.Pre<?, ?> event) {
-        if (!event.getEntity().hasData(ModAttachments.DECAPITATED_BODY)) {
+        if (!shouldHideModelHead(event.getEntity())) {
             return;
         }
         DecapitatedBodyRenderHelper.setVisible(
@@ -49,11 +64,32 @@ public class ModClientEvents {
 
     @SubscribeEvent
     public static void onRenderLivingPost(RenderLivingEvent.Post<?, ?> event) {
-        if (!event.getEntity().hasData(ModAttachments.DECAPITATED_BODY)) {
+        if (!shouldHideModelHead(event.getEntity())) {
             return;
         }
         DecapitatedBodyRenderHelper.setVisible(
                 DecapitatedBodyRenderHelper.headParts(event.getRenderer()), true);
+    }
+
+    /**
+     * 是否需要隐藏模型头部：
+     * <ol>
+     *   <li>无头躯体（{@code DECAPITATED_BODY}）；</li>
+     *   <li>HEAD 槽放着「方块物品 + {@link AbstractSkullBlock}」的生物——这正是原版
+     *       {@code CustomHeadLayer} 会画出头颅的条件，融合体也属于这一类。</li>
+     * </ol>
+     * 玩家与盔甲架不处理，避免影响玩家自己戴头颅。
+     */
+    private static boolean shouldHideModelHead(LivingEntity entity) {
+        if (entity.hasData(ModAttachments.DECAPITATED_BODY)) {
+            return true;
+        }
+        if (!(entity instanceof Mob)) {
+            return false;
+        }
+        ItemStack head = entity.getItemBySlot(EquipmentSlot.HEAD);
+        return head.getItem() instanceof BlockItem blockItem
+                && blockItem.getBlock() instanceof AbstractSkullBlock;
     }
 
     @SubscribeEvent
@@ -92,9 +128,76 @@ public class ModClientEvents {
         }
     }
 
-    /** 找附近可骑乘的目标：乃爱本体，或头部为乃爱的融合体。 */
-    private static Mob findNearestRideable(Vec3 pos, double range) {
+    /**
+     * 远距离形态切换：乃爱悬浮时在 3 格交互距离之外，原版准星选中不了她。
+     * 空手右键、准星射线 12 格内指向悬浮中的乃爱时接管本次点击，发送切换请求；
+     * 其余情况（有物品、选中了别的实体、请求被方块遮挡）保持原版行为。
+     */
+    @SubscribeEvent
+    public static void onInteractionKeyMapping(InputEvent.InteractionKeyMappingTriggered event) {
+        if (!event.isUseItem() || event.getHand() != InteractionHand.MAIN_HAND) {
+            return;
+        }
         Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || mc.player.isPassenger()) {
+            return;
+        }
+        // 与近距离形态切换保持一致：只接受空手右键
+        if (!mc.player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
+            return;
+        }
+        // 准星已经选到实体（3 格内）时交给原版 mobInteract 处理
+        if (mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.ENTITY) {
+            return;
+        }
+
+        Vec3 eye = mc.player.getEyePosition();
+        Vec3 end = eye.add(mc.player.getViewVector(1.0F).scale(RANGED_FORM_INTERACT_RANGE));
+        DualFormMobEntity target = findLookedAtStormingNoa(eye, end);
+        if (target == null) {
+            return;
+        }
+        // 有方块挡在更近的位置时视为被遮挡，不接管
+        if (mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK
+                && mc.hitResult.getLocation().distanceToSqr(eye) < eye.distanceToSqr(target.position())) {
+            return;
+        }
+        long now = mc.level.getGameTime();
+        if (now - lastRangedFormInteractTick < 10L) {
+            return;
+        }
+        lastRangedFormInteractTick = now;
+        PacketDistributor.sendToServer(new ToggleFormPayload(target.getId()));
+        event.setCanceled(true);
+    }
+
+    /** 沿视线找最近的一只悬浮（风暴形态）乃爱。 */
+    @Nullable
+    private static DualFormMobEntity findLookedAtStormingNoa(Vec3 eye, Vec3 end) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return null;
+        }
+        DualFormMobEntity nearest = null;
+        double nearestSqr = Double.MAX_VALUE;
+        for (DualFormMobEntity candidate : mc.level.getEntitiesOfClass(DualFormMobEntity.class,
+                new AABB(eye, end).inflate(1.0D),
+                entity -> entity.isAlive() && entity.isStormMode())) {
+            var clip = candidate.getBoundingBox().inflate(0.3D).clip(eye, end);
+            if (clip.isEmpty()) {
+                continue;
+            }
+            double distSqr = clip.get().distanceToSqr(eye);
+            if (distSqr < nearestSqr) {
+                nearestSqr = distSqr;
+                nearest = candidate;
+            }
+        }
+        return nearest;
+    }
+
+    /** 找附近可骑乘的目标：乃爱本体，或头部为乃爱的融合体。 */
+    private static Mob findNearestRideable(Vec3 pos, double range) {        Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return null;
 
         AABB area = new AABB(pos.x - range, pos.y - range, pos.z - range,

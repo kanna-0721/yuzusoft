@@ -2,6 +2,9 @@ package cn.autoforged.yuzusoft.entity.client;
 
 import cn.autoforged.yuzusoft.CycloneSwordMod;
 import cn.autoforged.yuzusoft.entity.custom.HumanoidCreatureEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.ArmedModel;
+import net.minecraft.client.model.HeadedModel;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -9,9 +12,10 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.vehicle.Boat;
 
-public class HumanoidCreatureModel<T extends HumanoidCreatureEntity> extends HierarchicalModel<T> {
+public class HumanoidCreatureModel<T extends HumanoidCreatureEntity> extends HierarchicalModel<T> implements ArmedModel, HeadedModel {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "tanikaze_amane"), "main");
     private final ModelPart root;
@@ -46,6 +50,12 @@ public class HumanoidCreatureModel<T extends HumanoidCreatureEntity> extends Hie
         this.rightPants = root.getChild("right_pants");
     }
 
+    /** 融合体 / 无头躯体的头部替换与隐藏共用（原版 {@code CustomHeadLayer} 需要）。 */
+    @Override
+    public ModelPart getHead() {
+        return this.head;
+    }
+
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
@@ -75,23 +85,23 @@ public class HumanoidCreatureModel<T extends HumanoidCreatureEntity> extends Hie
         root.addOrReplaceChild("left_arm",
                 CubeListBuilder.create()
                         .texOffs(32, 48)
-                        .addBox(-1.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f),
-                PartPose.offset(5.0f, 2.0f, 0.0f));
+                        .addBox(-1.0f, -2.0f, -2.0f, 3.0f, 12.0f, 4.0f),
+                PartPose.offset(5.0f, 2.5f, 0.0f));
         root.addOrReplaceChild("left_sleeve",
                 CubeListBuilder.create()
                         .texOffs(48, 48)
-                        .addBox(-1.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f, new CubeDeformation(0.25f)),
-                PartPose.offset(5.0f, 2.0f, 0.0f));
+                        .addBox(-1.0f, -2.0f, -2.0f, 3.0f, 12.0f, 4.0f, new CubeDeformation(0.25f)),
+                PartPose.offset(5.0f, 2.5f, 0.0f));
         root.addOrReplaceChild("right_arm",
                 CubeListBuilder.create()
                         .texOffs(40, 16).mirror()
-                        .addBox(-3.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f),
-                PartPose.offset(-5.0f, 2.0f, 0.0f));
+                        .addBox(-2.0f, -2.0f, -2.0f, 3.0f, 12.0f, 4.0f),
+                PartPose.offset(-5.0f, 2.5f, 0.0f));
         root.addOrReplaceChild("right_sleeve",
                 CubeListBuilder.create()
                         .texOffs(40, 32).mirror()
-                        .addBox(-3.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f, new CubeDeformation(0.25f)),
-                PartPose.offset(-5.0f, 2.0f, 0.0f));
+                        .addBox(-2.0f, -2.0f, -2.0f, 3.0f, 12.0f, 4.0f, new CubeDeformation(0.25f)),
+                PartPose.offset(-5.0f, 2.5f, 0.0f));
         root.addOrReplaceChild("left_leg",
                 CubeListBuilder.create()
                         .texOffs(16, 48)
@@ -129,16 +139,13 @@ public class HumanoidCreatureModel<T extends HumanoidCreatureEntity> extends Hie
         this.head.xRot = headPitch * Mth.DEG_TO_RAD;
 
         if (entity.isInSittingPose()) {
-            this.body.y = 0f;
-            this.head.y = 0f;
-            this.rightArm.y = 0.6f;
-            this.leftArm.y = 0.6f;
+            // 坐下：双臂自然下垂，双腿折成水平（-90°），不再抬高腿部枢轴。
+            // 原实现把腿部枢轴抬到 y=14 且只折 -1.2f，导致坐姿浮空、脚尖插地；现改为水平折腿，
+            // 模型最低点由脚底抬到腿底面，由 HumanoidCreatureRenderer.scale 整体下移补偿。
             this.rightArm.xRot = -0.5f;
             this.leftArm.xRot = -0.5f;
-            this.rightLeg.y = 14.0f;
-            this.leftLeg.y = 14.0f;
-            this.rightLeg.xRot = -1.2f;
-            this.leftLeg.xRot = -1.2f;
+            this.rightLeg.xRot = -1.5708f;
+            this.leftLeg.xRot = -1.5708f;
         } else {
             float walkSpeed = 0.6662f;
             this.rightArm.xRot = Mth.cos(limbSwing * walkSpeed) * 1.0f * limbSwingAmount;
@@ -152,5 +159,12 @@ public class HumanoidCreatureModel<T extends HumanoidCreatureEntity> extends Hie
         this.leftSleeve.copyFrom(this.leftArm);
         this.rightPants.copyFrom(this.rightLeg);
         this.leftPants.copyFrom(this.leftLeg);
+    }
+
+    /** 手持物品挂点：跟随手臂当前姿态（含走路的摆臂与坐姿的固定前倾）。 */
+    @Override
+    public void translateToHand(HumanoidArm side, PoseStack poseStack) {
+        ModelPart arm = side == HumanoidArm.LEFT ? this.leftArm : this.rightArm;
+        arm.translateAndRotate(poseStack);
     }
 }

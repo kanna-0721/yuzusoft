@@ -2,6 +2,7 @@ package cn.autoforged.yuzusoft.block.custom;
 
 import com.mojang.serialization.MapCodec;
 import cn.autoforged.yuzusoft.effect.ModEffects;
+import cn.autoforged.yuzusoft.entity.custom.ShimagoeTsukumi;
 import cn.autoforged.yuzusoft.util.NoteUtil;
 import cn.autoforged.yuzusoft.util.PianoLayout;
 import net.minecraft.core.BlockPos;
@@ -314,7 +315,10 @@ public class GrandPianoBlock extends HorizontalDirectionalBlock {
         AABB area = new AABB(center).inflate(STRIKE_RADIUS);
         // 按类别筛而不是 instanceof Monster，史莱姆/幻翼这类不是 Monster 子类的敌对生物也要吃到
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area,
-                candidate -> candidate.isAlive() && candidate.getType().getCategory() == MobCategory.MONSTER)) {
+                candidate -> candidate.isAlive()
+                        && candidate.getType().getCategory() == MobCategory.MONSTER
+                        // 月望免疫钢琴伤害
+                        && !(candidate instanceof ShimagoeTsukumi))) {
             if (chebyshev(center, entity.blockPosition()) <= STRIKE_RADIUS) {
                 entity.hurt(level.damageSources().magic(), STRIKE_DAMAGE);
                 // 琴声领域附带 1 秒眩晕

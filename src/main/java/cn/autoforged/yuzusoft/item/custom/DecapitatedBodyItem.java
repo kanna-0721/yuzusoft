@@ -26,11 +26,13 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * 「无头身体」物品：被手术刀击杀的有头生物掉落的躯体（携带来源生物完整 NBT）。
+ * 「无头身体」物品：血量 ≤ 20% 的生物被原版剪刀剪头后留下的冻结躯体，
+ * 空手挖掘该躯体即掉落此物品（携带来源生物完整 NBT）。
  * <p>
  * 右键放置到任意 2 格高空间，即在该处生成一只<b>冻结的真实生物实体</b>——
  * 用它自己的渲染器画身体（客户端隐藏头部），所以外观一定正确；
- * 空手再次右键可拾回，手持头颅右键则按 {@code ScalpelEvents} 的规则复活或融合。
+ * 空手再次右键可拾回，手持头颅右键则按 {@link cn.autoforged.yuzusoft.event.DecapitationEvents}
+ * 的规则复活或融合。
  */
 public class DecapitatedBodyItem extends Item {
     public DecapitatedBodyItem(Properties properties) {

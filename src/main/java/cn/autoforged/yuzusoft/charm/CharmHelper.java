@@ -155,7 +155,8 @@ public final class CharmHelper {
 
     @Nullable
     public static CharmState getState(Mob mob) {
-        return mob.getData(CharmRegistry.CHARM_STATE.get());
+        // 不能用 getData：它会把默认值 null 写进附件表，导致每次实体存档都尝试序列化 null。
+        return mob.getExistingDataOrNull(CharmRegistry.CHARM_STATE.get());
     }
 
     /** 是否玩家驯服的生物：原版已驯服动物，或带可解析主人的 OwnableEntity。 */

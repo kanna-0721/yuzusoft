@@ -1,5 +1,6 @@
 package cn.autoforged.yuzusoft.entity.custom;
 
+import cn.autoforged.yuzusoft.advancement.ModCriteria;
 import cn.autoforged.yuzusoft.entity.ModEntities;
 import cn.autoforged.yuzusoft.entity.ai.SleepInBedGoal;
 import cn.autoforged.yuzusoft.sound.ModSounds;
@@ -103,6 +104,15 @@ public class SleepySpiritEntity extends Animal {
         }
     }
 
+    /**
+     * 仿原版玩家：睡眠时进入「不可移动」状态。LivingEntity.aiStep 会据此清零移动输入并跳过
+     * serverAiStep（goal 选择器 + navigation.tick()），避免莉莉子睡着后身体仍被 AI / 残余寻路拖走。
+     */
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || this.isSleeping();
+    }
+
     @Override
     public void handleEntityEvent(byte id) {
         if (id == 14) {
@@ -162,6 +172,7 @@ public class SleepySpiritEntity extends Animal {
         if (!player.getInventory().add(gift)) {
             player.drop(gift, false);
         }
+        ModCriteria.grant(ModCriteria.RIRIKO_GIFT, player);
     }
 
     private void bindBedLock(BlockPos bedHead) {

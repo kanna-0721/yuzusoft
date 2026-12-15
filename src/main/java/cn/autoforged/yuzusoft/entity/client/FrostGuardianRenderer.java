@@ -13,6 +13,8 @@ public class FrostGuardianRenderer extends LivingEntityRenderer<FrostGuardianEnt
 
     public FrostGuardianRenderer(EntityRendererProvider.Context context) {
         super(context, new FrostGuardianModel<>(context.bakeLayer(FrostGuardianModel.LAYER_LOCATION)), 1.0F);
+        // 融合体：把 HEAD 槽里的头颅物品画在头上
+        this.addLayer(new AgeScaledHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
     }
 
     @Override
@@ -29,7 +31,12 @@ public class FrostGuardianRenderer extends LivingEntityRenderer<FrostGuardianEnt
         super.scale(entity, poseStack, partialTick);
         if (entity.isBaby()) {
             poseStack.scale(0.5F, 0.5F, 0.5F);
-
+        }
+        // 坐下时模型把双腿折成水平，最低点抬到腿底面（离地 0.625 格）；这里整体下移相同距离让坐姿贴地。
+        // 此处坐标系已被 scale(-1,-1,1) 翻转（+Y 指向下方），正数即为向下；缩放后位移会随幼年缩放同比例。
+        // 骑乘时不做补偿，落座高度交给 EntityType 的 ridingOffset(-0.6F)。
+        if (entity.isInSittingPose() && !entity.isPassenger()) {
+            poseStack.translate(0.0F, 0.625F, 0.0F);
         }
     }
 }

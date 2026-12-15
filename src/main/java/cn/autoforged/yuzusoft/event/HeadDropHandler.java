@@ -2,8 +2,6 @@ package cn.autoforged.yuzusoft.event;
 
 import cn.autoforged.yuzusoft.CycloneSwordMod;
 import cn.autoforged.yuzusoft.head.MobHeadRegistry;
-import cn.autoforged.yuzusoft.item.custom.ScalpelItem;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.monster.Creeper;
@@ -18,10 +16,10 @@ import net.neoforged.neoforge.event.entity.living.LivingEvent;
  * 生物头相关事件：
  * 1. 掉落——统一在此处掉落头颅：
  *    <ul>
- *      <li>普通有头生物：1% 概率掉自身头，被闪电苦力怕炸死或手术刀击杀则必定掉；</li>
+ *      <li>普通有头生物：1% 概率掉自身头，被闪电苦力怕炸死则必定掉；</li>
  *      <li>融合生物（HEAD 槽戴着「接上去的头」）：只返还该头，身体自身的原旧头不掉落。</li>
  *    </ul>
- * 2. 减探测——玩家戴上某生物的头时，该生物对该玩家的可见度减半（同原版戴头机制）。
+ *    血量 ≤ 20% 时用原版剪刀右键取头（留下无头躯体）见 {@link DecapitationEvents}。
  * <p>
  * 实体↔头颅映射统一由 {@link MobHeadRegistry} 提供。
  */
@@ -48,12 +46,10 @@ public class HeadDropHandler {
         if (head == null) {
             return;
         }
-        // 手术刀击杀必定掉头（由 ScalpelEvents 掉出无头躯体）；被闪电苦力怕炸死也必掉
-        boolean killedByScalpel = event.getSource().getDirectEntity() instanceof ServerPlayer player
-                && player.getMainHandItem().getItem() instanceof ScalpelItem;
+        // 被闪电苦力怕炸死必掉（血量 ≤ 20% 时用原版剪刀右键取头见 DecapitationEvents）
         boolean killedByChargedCreeper = event.getSource().getDirectEntity() instanceof Creeper creeper
                 && creeper.isPowered();
-        if (killedByScalpel || killedByChargedCreeper
+        if (killedByChargedCreeper
                 || event.getEntity().getRandom().nextFloat() < HEAD_DROP_CHANCE) {
             event.getEntity().spawnAtLocation(new ItemStack(head));
         }

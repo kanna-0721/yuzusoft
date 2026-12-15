@@ -7,6 +7,7 @@ import cn.autoforged.yuzusoft.charm.ai.CharmOwnerHurtTargetGoal;
 import cn.autoforged.yuzusoft.charm.ai.CharmRetaliateGoal;
 import cn.autoforged.yuzusoft.charm.ai.CharmStateGoal;
 import cn.autoforged.yuzusoft.entity.custom.Cat0721Entity;
+import cn.autoforged.yuzusoft.perfume.PerfumeKissEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -185,7 +186,7 @@ public final class CharmEvents {
         // 统一移速：首次记录原值并压到 0.32，重复施加沿用原值
         double originalSpeed = CharmHelper.applyCharmSpeed(mob, old);
         mob.setData(CharmRegistry.CHARM_STATE.get(), new CharmState(owner, permanent, originalSpeed));
-        if (old == null) {
+        if (old == null && !PerfumeKissEvents.isKissing(mob)) {
             CharmHelper.celebrate(mob);
         }
     }

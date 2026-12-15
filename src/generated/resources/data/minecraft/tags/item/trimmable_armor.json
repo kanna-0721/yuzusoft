@@ -1,5 +1,9 @@
 {
   "values": [
-    "yuzusoft:floating_sentinel_chestplate"
+    "yuzusoft:floating_sentinel_chestplate",
+    "yuzusoft:detonator_helmet",
+    "yuzusoft:detonator_chestplate",
+    "yuzusoft:detonator_leggings",
+    "yuzusoft:detonator_boots"
   ]
 }

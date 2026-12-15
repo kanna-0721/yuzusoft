@@ -1,0 +1,24 @@
+{
+  "parent": "yuzusoft:yuzusoft_fan",
+  "display": {
+    "icon": {
+      "id": "yuzusoft:water_spirit_umbrella"
+    },
+    "title": {
+      "translate": "advancements.yuzusoft.tit_for_tat.title"
+    },
+    "description": {
+      "translate": "advancements.yuzusoft.tit_for_tat.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "reflect_kill": {
+      "trigger": "yuzusoft:umbrella_reflect_kill",
+      "conditions": {}
+    }
+  }
+}

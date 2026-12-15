@@ -60,6 +60,18 @@ public class ModSounds {
             register("guardian_trader_trade");
     public static final DeferredHolder<SoundEvent, SoundEvent> GUARDIANS_AMBIENT =
             register("guardian_trader_ambient");
+    /** 三味线演奏音乐。 */
+    public static final DeferredHolder<SoundEvent, SoundEvent> SHAMISEN_PLAY =
+            register("shamisen_play");
+    /** 马庭芦花语音。 */
+    public static final DeferredHolder<SoundEvent, SoundEvent> MANIWA_ROKA_AMBIENT =
+            register("entity.maniwa_roka.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MANIWA_ROKA_HURT =
+            register("entity.maniwa_roka.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MANIWA_ROKA_DEATH =
+            register("entity.maniwa_roka.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MANIWA_ROKA_TRADE =
+            register("entity.maniwa_roka.trade");
     public static final DeferredHolder<SoundEvent, SoundEvent> DETONATOR_MONSTER_AMBIENT =
             SOUND_EVENTS.register("entity.detonator_monster.ambient",
                     () -> SoundEvent.createVariableRangeEvent(
@@ -84,6 +96,11 @@ public class ModSounds {
             SOUND_EVENTS.register("entity.frost_guardian.death",
                     () -> SoundEvent.createVariableRangeEvent(
                             ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "entity.frost_guardian.death")));
+    /** 巡被憧子治疗时的专属语音。 */
+    public static final DeferredHolder<SoundEvent, SoundEvent> FROST_GUARDIAN_HEAL =
+            SOUND_EVENTS.register("entity.frost_guardian.heal",
+                    () -> SoundEvent.createVariableRangeEvent(
+                            ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "entity.frost_guardian.heal")));
     public static final DeferredHolder<SoundEvent, SoundEvent> FLOATING_SENTINEL_AMBIENT =
             SOUND_EVENTS.register("entity.floating_sentinel.ambient",
                     () -> SoundEvent.createVariableRangeEvent(
@@ -267,6 +284,68 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SHIMAGOE_ANGRY = registerSound("entity.shimagoe_tsukumi.angry");
     public static final DeferredHolder<SoundEvent, SoundEvent> SHIMAGOE_HURT = registerSound("entity.shimagoe_tsukumi.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> SHIMAGOE_DEATH = registerSound("entity.shimagoe_tsukumi.death");
+
+    // ---- 小希（xi 工程并入）----
+    public static final DeferredHolder<SoundEvent, SoundEvent> XIAOXI_THEME = registerSound("xiaoxi_theme");
+    public static final DeferredHolder<SoundEvent, SoundEvent> XIAOXI_IDLE = registerSound("xiaoxi_idle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> XIAOXI_ANGRY = registerSound("xiaoxi_angry");
+    public static final DeferredHolder<SoundEvent, SoundEvent> XIAOXI_HURT = registerSound("xiaoxi_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> XIAOXI_DEATH = registerSound("xiaoxi_death");
+
+    // ---- 户隐憧子 ----
+    public static final DeferredHolder<SoundEvent, SoundEvent> TOUKO_IDLE = registerSound("entity.togakushi_touko.idle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TOUKO_HURT = registerSound("entity.togakushi_touko.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TOUKO_DEATH = registerSound("entity.togakushi_touko.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TOUKO_HEAL = registerSound("entity.togakushi_touko.heal");
+
+    // ---- 香水（kiss 工程并入）----
+    public static final DeferredHolder<SoundEvent, SoundEvent> KISS_POP = registerSound("kiss_pop");
+
+    // ---- 毒鼓手（toxic_drummer 工程并入）----
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRUM_BEAT = registerSound("drum_beat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRUMMER_AMBIENT = registerSound("entity.drummer.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRUMMER_HURT = registerSound("entity.drummer.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DRUMMER_DEATH = registerSound("entity.drummer.death");
+
+    // ---- 星河辉耶 ----
+    public static final DeferredHolder<SoundEvent, SoundEvent> HOSHIKAWA_KAGUYA_AMBIENT =
+            registerSound("entity.hoshikawa_kaguya.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HOSHIKAWA_KAGUYA_HURT =
+            registerSound("entity.hoshikawa_kaguya.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HOSHIKAWA_KAGUYA_DEATH =
+            registerSound("entity.hoshikawa_kaguya.death");
+
+    // ---- 假屋和奏 ----
+    public static final DeferredHolder<SoundEvent, SoundEvent> KARIYA_WAKANA_AMBIENT =
+            registerSound("entity.kariya_wakana.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KARIYA_WAKANA_HURT =
+            registerSound("entity.kariya_wakana.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KARIYA_WAKANA_DEATH =
+            registerSound("entity.kariya_wakana.death");
+
+    // ---- 高楯欧丽叶 ----
+    public static final DeferredHolder<SoundEvent, SoundEvent> TAKADATE_ORIE_AMBIENT =
+            registerSound("entity.takadate_orie.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TAKADATE_ORIE_HURT =
+            registerSound("entity.takadate_orie.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TAKADATE_ORIE_DEATH =
+            registerSound("entity.takadate_orie.death");
+
+    // ---- 鞍马小春 ----
+    public static final DeferredHolder<SoundEvent, SoundEvent> KURAMA_KOHARU_AMBIENT =
+            registerSound("entity.kurama_koharu.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KURAMA_KOHARU_HURT =
+            registerSound("entity.kurama_koharu.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KURAMA_KOHARU_DEATH =
+            registerSound("entity.kurama_koharu.death");
+
+    // ---- 鞍马玄十郎 ----
+    public static final DeferredHolder<SoundEvent, SoundEvent> KURAMA_GENJURO_AMBIENT =
+            registerSound("entity.kurama_genjuro.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KURAMA_GENJURO_HURT =
+            registerSound("entity.kurama_genjuro.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> KURAMA_GENJURO_DEATH =
+            registerSound("entity.kurama_genjuro.death");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(

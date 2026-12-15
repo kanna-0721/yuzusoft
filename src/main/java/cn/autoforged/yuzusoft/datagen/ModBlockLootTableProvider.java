@@ -6,7 +6,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -24,6 +23,10 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         // 生物头颅：任何方式破坏都掉落自身
         ModBlocks.HEADS.values().forEach(head ->
                 this.add(head.get(), this.createSingleItemTable(head.get())));
+        // 三角钢琴：破坏掉落自身
+        this.dropSelf(ModBlocks.GRAND_PIANO.get());
+        // 丛雨信标：破坏掉落自身
+        this.dropSelf(ModBlocks.MURASAME_BEACON.get());
     }
 
     @Override

@@ -16,7 +16,7 @@ import java.util.UUID;
 /**
  * 实体挂载数据。
  * <p>
- * 「无头躯体」不再是方块，而是被手术刀击杀的生物本体（冻结不动的真实实体）。
+ * 「无头躯体」不再是方块，而是被原版剪刀剪头后原地冻结的生物本体（冻结不动的真实实体）。
  * 该附件既当标记（存在即代表这是无头躯体），又当负载（原始死亡 NBT）：
  * <ul>
  *   <li>持久化 —— 区块重载后身体仍是无头状态，也能被拾回成物品；</li>
@@ -49,6 +49,20 @@ public final class ModAttachments {
                     () -> AttachmentType.builder(() -> Boolean.FALSE)
                             .sync(ByteBufCodecs.BOOL)
                             .build());
+
+    /**
+     * 融合生物「原始身体」的 NBT（拼装前的身体状态，即第一次剪头时保存的那份）。
+     * <p>
+     * 剪掉融合体的头时，无头躯体的载荷要用这一份，而不是对融合体现场 {@code save}：
+     * 现场保存会把融合名称（{@code CustomName}）、{@code setSilent(true)} 的静音标记
+     * 以及头身平均后的属性一起写进去，导致之后安回同种头颅复活时，
+     * 原生物仍然顶着融合名、并且完全静音。
+     * <p>
+     * 与 {@link #FUSION_BODY} 一样只做会话内数据：不持久化、不同步。
+     */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<CompoundTag>> FUSION_SOURCE_BODY =
+            ATTACHMENT_TYPES.register("fusion_source_body",
+                    () -> AttachmentType.builder(() -> (CompoundTag) null).build());
 
     /**
      * 融合生物「可骑乘」标记（true = 头部为乃爱等可骑乘生物，玩家可骑乘并操控）。
@@ -85,6 +99,28 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> CARD_ACTIVE =
             ATTACHMENT_TYPES.register("invisibility_card_active",
                     () -> AttachmentType.builder(() -> Boolean.FALSE).build());
+
+    /** 「治愈之风」：玩家借助七海恢复光环累计恢复的生命值（跨死亡保留）。 */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Float>> NANAMI_HEAL_TOTAL =
+            ATTACHMENT_TYPES.register("nanami_heal_total",
+                    () -> AttachmentType.builder(() -> 0.0F)
+                            .serialize(Codec.FLOAT)
+                            .copyOnDeath()
+                            .build());
+
+    /**
+     * 仙贝加成：累计吃下的仙贝数量（每 1 个 = 近战攻击力 +0.1，最多 90 个 = +9.0）。
+     * 跨死亡保留，不会因小春死亡而清零。
+     */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> SENBEI_ATTACK_TENTHS =
+            ATTACHMENT_TYPES.register("senbei_attack_tenths",
+                    () -> AttachmentType.builder(() -> 0)
+                            .serialize(Codec.INT)
+                            // 同步到客户端：HUD 直接读这个值，不依赖属性修饰符的同步时机
+                            .sync(ByteBufCodecs.VAR_INT)
+                            .copyOnDeath()
+                            .build());
+
 
     public static void register(IEventBus bus) {
         ATTACHMENT_TYPES.register(bus);
