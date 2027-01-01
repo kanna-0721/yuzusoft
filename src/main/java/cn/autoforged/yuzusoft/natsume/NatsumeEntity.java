@@ -258,6 +258,10 @@ public class NatsumeEntity extends AbstractVillager {
         boolean hurt = super.hurt(source, amount);
         // 只对活体攻击者（玩家或其他生物）产生愤怒，环境伤害（烫伤/窒息等）不触发
         if (hurt && !isDeadOrDying() && source.getEntity() instanceof LivingEntity attacker) {
+            // 创造模式 / 旁观玩家不能被当成目标（原版索敌本来也会跳过他们）
+            if (attacker instanceof Player p && (p.isCreative() || p.isSpectator())) {
+                return hurt;
+            }
             angryUntil = level().getGameTime() + 200; // 愤怒持续 10 秒
             setTarget(attacker); // 触发 HurtByTargetGoal 反击
 //            playSound(CoffeeSounds.NATSUME_ANGRY.get(), 1.0F, 1.0F); // 愤怒音

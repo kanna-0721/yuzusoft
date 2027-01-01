@@ -33,6 +33,8 @@ public final class SkillInputHandler {
         if (player == null) return;
         if (!SkillSystem.hasSkill(ClientTransformation.get(player.getUUID()))) return;
         if (!holdsWand(player)) return;
+        // 技能冷却中（法杖上有冷却遮罩）：不拦截，让左键照常普攻 / 挖掘
+        if (player.getCooldowns().isOnCooldown(ModItems.TRANSFORMATION_WAND.get())) return;
 
         // 取消普通攻击（攻击实体 / 破坏方块），改为释放技能
         event.setCanceled(true);

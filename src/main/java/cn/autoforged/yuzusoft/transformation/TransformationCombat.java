@@ -63,6 +63,8 @@ public final class TransformationCombat {
     public static void grantWeapon(ServerPlayer player, EntityType<?> type) {
         Weapon weapon = WEAPONS.get(type);
         if (weapon == null) return;
+        // 背包里已经有一把专武就不重复发，避免反复切换形态叠出一堆武器
+        if (hasMarkedWeapon(player)) return;
         ItemStack stack = new ItemStack(weapon.item());
         CompoundTag tag = new CompoundTag();
         tag.putBoolean(WEAPON_KEY, true);
@@ -98,6 +100,24 @@ public final class TransformationCombat {
     private static boolean isMarked(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         return data != null && data.contains(WEAPON_KEY);
+    }
+
+    /** 该物品是否为变身发的专武（带 {@code transformation_weapon} 标记）。 */
+    public static boolean isMarkedWeapon(ItemStack stack) {
+        return isMarked(stack);
+    }
+
+    /** 玩家背包（含副手、护甲槽）里是否已有专武。 */
+    public static boolean hasMarkedWeapon(ServerPlayer player) {
+        Inventory inventory = player.getInventory();
+        return containsMarked(inventory.items) || containsMarked(inventory.offhand) || containsMarked(inventory.armor);
+    }
+
+    private static boolean containsMarked(List<ItemStack> slots) {
+        for (ItemStack stack : slots) {
+            if (isMarked(stack)) return true;
+        }
+        return false;
     }
 
     /** 变身形态的攻击附加效果；{@code ranged} 为远程（弹射物）命中。 */

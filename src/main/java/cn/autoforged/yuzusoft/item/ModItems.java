@@ -512,6 +512,13 @@ public class ModItems {
                     () -> new DeferredSpawnEggItem(ModEntities.KURAMA_GENJURO, 0xD8D8DE, 0x7A7A57,
                             new Item.Properties()));
 
+    // ===== 茶园那优花 =====
+    /** 茶园那优花刷怪蛋：米金色发色 + 柠檬黄点缀。 */
+    public static final DeferredItem<DeferredSpawnEggItem> CHAZONO_NAYUKA_SPAWN_EGG =
+            registerItem("chazono_nayuka_spawn_egg",
+                    () -> new DeferredSpawnEggItem(ModEntities.CHAZONO_NAYUKA, 0xCCB4EA, 0xE5C487,
+                            new Item.Properties()));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

@@ -77,6 +77,18 @@ public class Cat0721Entity extends Monster {
                 .add(Attributes.FOLLOW_RANGE, 16.0);
     }
 
+    /** 虽继承 Monster，但属于 CREATURE 类别的召唤物：和平难度下不消失。 */
+    @Override
+    public boolean shouldDespawnInPeaceful() {
+        return false;
+    }
+
+    /** 与原生被动生物一致：不会因为远离玩家被清理。 */
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
     @Override
     protected void registerGoals() {
         // 完全自定义战斗目标，不继承原版猫的宠物行为（如逃避玩家 / 觅食 / 睡觉）

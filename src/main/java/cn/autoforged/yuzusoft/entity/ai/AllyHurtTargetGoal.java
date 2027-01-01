@@ -25,6 +25,11 @@ public class AllyHurtTargetGoal extends TargetGoal {
         if (lastHurtByMob == null || !lastHurtByMob.isAlive() || mob.level().getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
             return false;
         }
+        // 创造模式 / 旁观玩家不能被锁定（原版索敌本来也会跳过他们）
+        if (lastHurtByMob instanceof net.minecraft.world.entity.player.Player p
+                && (p.isCreative() || p.isSpectator())) {
+            return false;
+        }
         // 不打自己的主人
         if (mob.getOwner() == lastHurtByMob) {
             return false;

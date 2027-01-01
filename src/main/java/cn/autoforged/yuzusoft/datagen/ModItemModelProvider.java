@@ -127,6 +127,9 @@ public class ModItemModelProvider extends ItemModelProvider {
                 mcLoc("item/template_spawn_egg"));
         withExistingParent(ModItems.KURAMA_GENJURO_SPAWN_EGG.getId().getPath(),
                 mcLoc("item/template_spawn_egg"));
+        // ---- 茶园那优花 ----
+        withExistingParent(ModItems.CHAZONO_NAYUKA_SPAWN_EGG.getId().getPath(),
+                mcLoc("item/template_spawn_egg"));
     }
     @Override
     public ItemModelBuilder handheldItem(Item item) {

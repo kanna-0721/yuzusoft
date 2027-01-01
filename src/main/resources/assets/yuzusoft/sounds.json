@@ -121,7 +121,7 @@
         ]
     },
     "shadow_dart_throw": {
-        "subtitle": "Shadow Dart thrown",
+        "subtitle": "subtitles.yuzusoft.shadow_dart_throw",
         "sounds": [
             "yuzusoft:shadow_dart_throw"
         ]
@@ -822,22 +822,23 @@
     "entity.drummer.ambient": {
         "subtitle": "subtitles.yuzusoft.entity.drummer.ambient",
         "sounds": [
-            "yuzusoft:entity/drummer/beat1",
-            "yuzusoft:entity/drummer/beat2"
+            "yuzusoft:entity/drummer/ambient1",
+            "yuzusoft:entity/drummer/ambient2",
+            "yuzusoft:entity/drummer/ambient3"
         ]
     },
     "entity.drummer.hurt": {
         "subtitle": "subtitles.yuzusoft.entity.drummer.hurt",
         "sounds": [
-            { "name": "yuzusoft:entity/drummer/beat1", "pitch": 1.2 },
-            { "name": "yuzusoft:entity/drummer/beat2", "pitch": 1.15 }
+            "yuzusoft:entity/drummer/hurt1",
+            "yuzusoft:entity/drummer/hurt2",
+            "yuzusoft:entity/drummer/hurt3"
         ]
     },
     "entity.drummer.death": {
         "subtitle": "subtitles.yuzusoft.entity.drummer.death",
         "sounds": [
-            { "name": "yuzusoft:entity/drummer/beat1", "volume": 1.1, "pitch": 0.8 },
-            { "name": "yuzusoft:entity/drummer/beat2", "volume": 1.1, "pitch": 0.85 }
+            "yuzusoft:entity/drummer/death"
         ]
     },
     "entity.togakushi_touko.idle": {
@@ -973,6 +974,27 @@
         "subtitle": "subtitles.yuzusoft.entity.kurama_genjuro.death",
         "sounds": [
             "yuzusoft:entity/kurama_genjuro/death"
+        ]
+    },
+    "entity.chazono_nayuka.ambient": {
+        "subtitle": "subtitles.yuzusoft.entity.chazono_nayuka.ambient",
+        "sounds": [
+            "yuzusoft:entity/chazono_nayuka/ambient1",
+            "yuzusoft:entity/chazono_nayuka/ambient2",
+            "yuzusoft:entity/chazono_nayuka/ambient3"
+        ]
+    },
+    "entity.chazono_nayuka.hurt": {
+        "subtitle": "subtitles.yuzusoft.entity.chazono_nayuka.hurt",
+        "sounds": [
+            "yuzusoft:entity/chazono_nayuka/hurt1",
+            "yuzusoft:entity/chazono_nayuka/hurt2"
+        ]
+    },
+    "entity.chazono_nayuka.death": {
+        "subtitle": "subtitles.yuzusoft.entity.chazono_nayuka.death",
+        "sounds": [
+            "yuzusoft:entity/chazono_nayuka/death"
         ]
     }
 }

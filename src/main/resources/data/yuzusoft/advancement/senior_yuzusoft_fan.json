@@ -272,14 +272,6 @@
         }
       }
     },
-    "kill_moli_shadow_dragon": {
-      "trigger": "minecraft:player_killed_entity",
-      "conditions": {
-        "entity": {
-          "type": "yuzusoft:moli_shadow_dragon"
-        }
-      }
-    },
     "kill_natsume": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {

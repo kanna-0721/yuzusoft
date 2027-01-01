@@ -5,8 +5,8 @@
     {
       "type": "yuzusoft:kohibari_kurumi",
       "weight": 10,
-      "minCount": 1,
-      "maxCount": 1
+      "minCount": 2,
+      "maxCount": 3
     }
   ]
 }

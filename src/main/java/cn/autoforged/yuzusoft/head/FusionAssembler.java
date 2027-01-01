@@ -289,7 +289,8 @@ public final class FusionAssembler {
         // 属 0721 的身体接上守卫头后依旧不会打自己人（原版索敌会跳过盟友）。
         if (traits.contains(HeadAbilityTable.Trait.HOSTILE_TO_MONSTERS)) {
             body.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(body, ShadowAssassinEntity.class, true));
-            body.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(body, Monster.class, true));
+            body.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(body, Monster.class, true,
+                    target -> !cn.autoforged.yuzusoft.entity.community.GuardianAllianceHelper.isGuardianAlly(target)));
             body.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(body, Slime.class, true));
             body.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(body, MagmaCube.class, true));
             body.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(body, Hoglin.class, true));

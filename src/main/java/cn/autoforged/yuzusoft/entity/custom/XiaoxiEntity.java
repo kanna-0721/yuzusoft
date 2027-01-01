@@ -141,6 +141,10 @@ public class XiaoxiEntity extends TamableAnimal {
         if (candidate == this) {
             return false;
         }
+        // 创造模式 / 旁观玩家不能被锁定（原版索敌本来也会跳过他们）
+        if (candidate instanceof Player p && (p.isCreative() || p.isSpectator())) {
+            return false;
+        }
         if (candidate instanceof XiaoxiEntity) {
             return false;
         }

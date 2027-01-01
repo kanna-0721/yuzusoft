@@ -80,6 +80,12 @@ public class WaterSpiritEntity extends PathfinderMob {
         return PathfinderMob.createMobAttributes();
     }
 
+    /** 与原生被动生物一致：不会因为远离玩家被清理。 */
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -115,6 +121,10 @@ public class WaterSpiritEntity extends PathfinderMob {
 
     public void getAngryAt(@Nullable LivingEntity attacker) {
         if (this.level().isClientSide) {
+            return;
+        }
+        // 创造模式 / 旁观玩家打它不记仇（否则会锁创造玩家；主动索敌本就有同样过滤）
+        if (attacker instanceof Player p && (p.isCreative() || p.isSpectator())) {
             return;
         }
         this.angerUntilGameTime = this.level().getGameTime()

@@ -20,7 +20,7 @@ public class CafeOvenBlockEntity extends AbstractFurnaceBlockEntity {
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
-        return new CafeFurnaceMenu(CafeMenus.CAFE_OVEN_MENU.get(), id, inventory, this, this.dataAccess, false);
+        return new CafeFurnaceMenu(CafeMenus.CAFE_OVEN_MENU.get(), id, inventory, this, this.dataAccess);
     }
 
     @Override

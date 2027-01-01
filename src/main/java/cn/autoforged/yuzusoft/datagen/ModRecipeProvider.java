@@ -161,12 +161,14 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_pufferfish", has(Items.PUFFERFISH))
                 .save(recipeOutput);
 
-        // ---- 毒鼓手（toxic_drummer 工程并入）：2 线 + 3 木板 = 鼓 ----
+        // ---- 毒鼓手（toxic_drummer 工程并入）：1 蜘蛛眼 + 5 线 + 3 皮革 = 鼓 ----
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.DRUM.get())
-                .pattern("S S")
-                .pattern("PPP")
+                .pattern("SES")
+                .pattern("SSS")
+                .pattern("LLL")
                 .define('S', Items.STRING)
-                .define('P', ItemTags.PLANKS)
+                .define('E', Items.SPIDER_EYE)
+                .define('L', Items.LEATHER)
                 .unlockedBy("has_string", has(Items.STRING))
                 .save(recipeOutput);
 

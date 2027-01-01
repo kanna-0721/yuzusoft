@@ -8,6 +8,7 @@ import cn.autoforged.yuzusoft.entity.custom.FrostBoltV2Projectile;
 import cn.autoforged.yuzusoft.entity.custom.FrostProjectileEntity;
 import cn.autoforged.yuzusoft.entity.custom.LevitationBulletEntity;
 import cn.autoforged.yuzusoft.entity.custom.ShadowDartEntity;
+import cn.autoforged.yuzusoft.entity.custom.TakadateOrieEntity;
 import cn.autoforged.yuzusoft.entity.custom.WaterBallEntity;
 import cn.autoforged.yuzusoft.entity.custom.WaterOrbEntity;
 import net.minecraft.core.Holder;
@@ -15,12 +16,15 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.SmallFireball;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -52,7 +56,7 @@ public final class HeadAbilityTable {
     public enum Trait {
         /** 苦力怕式自爆：靠到目标身边蓄力后爆炸（苦力怕、铃音）。 */
         SELF_DESTRUCT,
-        /** 可交易：右键打开交易界面（芳乃）。 */
+        /** 可交易：右键打开交易界面（芳乃、芦花）。 */
         TRADER,
         /** 可骑乘：玩家可骑乘并操控（乃爱）。 */
         RIDEABLE,
@@ -74,6 +78,12 @@ public final class HeadAbilityTable {
         Projectile create(Level level, LivingEntity shooter);
     }
 
+    /** 特殊射击动作（非投射物、非声波）：欧丽叶的抛高压锅等。 */
+    @FunctionalInterface
+    public interface CustomShot {
+        void shoot(Mob mob, LivingEntity target);
+    }
+
     /**
      * 一项头部攻击能力。
      *
@@ -82,14 +92,15 @@ public final class HeadAbilityTable {
      * @param inaccuracy    散布
      * @param cooldownTicks 两次攻击间隔（刻）
      * @param range         开火距离（格），超出则持续追击
-     * @param sonicBoom     true = 春的声波（无投射物，直接射线伤害 + 击退）
+     * @param sonicBoom     true = 春 / 和奏的声波（无投射物，直接射线伤害 + 击退）
+     * @param customShot    自定义射击（无投射物、非声波）；{@code null} 表示没有
      */
     public record Ability(@Nullable ProjectileFactory projectile, float velocity, float inaccuracy,
-                          int cooldownTicks, float range, boolean sonicBoom) {
-        public static final Ability NONE = new Ability(null, 0.0F, 0.0F, 0, 0.0F, false);
+                          int cooldownTicks, float range, boolean sonicBoom, @Nullable CustomShot customShot) {
+        public static final Ability NONE = new Ability(null, 0.0F, 0.0F, 0, 0.0F, false, null);
 
         public boolean isRanged() {
-            return projectile != null || sonicBoom;
+            return projectile != null || sonicBoom || customShot != null;
         }
     }
 
@@ -281,6 +292,8 @@ public final class HeadAbilityTable {
         put(ModEntities.DUAL_FORM_MOB.get(), new HeadProfile()
                 .trait(Trait.RIDEABLE, Trait.HOSTILE_TO_MONSTERS)
                 .selfHeal(2.0F, 20));
+        // 那优花：近战 ATK 6 + 清怪（原生物的攻击形态）
+        put(ModEntities.CHAZONO_NAYUKA.get(), new HeadProfile().trait(Trait.HOSTILE_TO_MONSTERS));
 
         // ---- 0721 系（阵营由 FusionAssembler 走族群目标表）----
         // 茉子：暗影飞镖 v2.0 / 散布 0.6 / 间隔 30 / 射程 15；近战附虚弱 100 刻
@@ -336,7 +349,7 @@ public final class HeadAbilityTable {
                 .attackIronGolems());
         // 春：声波（无投射物）间隔 80 / 射程 15；追铁傀儡
         put(ModEntities.GUITAR_MONSTER.get(), new HeadProfile()
-                .ability(new Ability(null, 0.0F, 0.0F, 80, 15.0F, true))
+                .ability(new Ability(null, 0.0F, 0.0F, 80, 15.0F, true, null))
                 .attackIronGolems());
         // 铃音：自爆，半径 8 格
         put(ModEntities.SUZUNE.get(), new HeadProfile()
@@ -354,6 +367,34 @@ public final class HeadAbilityTable {
         // 里子：被动生物，无攻击行为
         put(ModEntities.SLEEPY_SPIRIT.get(), new HeadProfile().passive());
 
+        // ---- 神楽 / 学園系（辉耶、和奏、小春、芦花、欧丽叶、玄十郎、充优、和人）----
+        // 辉耶：远程火球 1.0 / 散布 0 / 间隔 40 / 射程 24；3 格内切近战（ATK 6）。
+        // 原生物「近战点燃 15 秒」与「每 8 秒在目标脚下铺火」表里无对应字段，未移植。
+        put(ModEntities.HOSHIKAWA_KAGUYA.get(), new HeadProfile()
+                .ability(ranged((level, shooter) -> new SmallFireball(level, shooter, Vec3.ZERO),
+                        1.0F, 0.0F, 40, 24.0F))
+                .hybrid(3.0F));
+        // 和奏：吉他音波（间隔 40 / 射程 24，伤害同春按难度结算）；4 格内切近战（ATK 2）。
+        // 原生物靠喂肉涨好感度才归属 / 解锁远程，表里只能记「无驯服食物」。
+        put(ModEntities.KARIYA_WAKANA.get(), new HeadProfile()
+                .ability(new Ability(null, 0.0F, 0.0F, 40, 24.0F, true, null))
+                .hybrid(4.0F));
+        // 小春：面包驯服 + 近战 ATK 6（原生物要先打赢玄十郎挑战才驯服，这里简化为面包 1/3 驯服）
+        put(ModEntities.KURAMA_KOHARU.get(), new HeadProfile().tame(Items.BREAD));
+        // 芦花：交易（报价用芦花自己的表，见 FusionMerchant）+ 近战 ATK 4，挨打才还手
+        put(ModEntities.MANIWA_ROKA.get(), new HeadProfile().trait(Trait.TRADER));
+        // 欧丽叶：抛高压锅（间隔 80 / 射程 16）+ 4 格内切近战（ATK 6）；原生物免疫爆炸未移植
+        put(ModEntities.TAKADATE_ORIE.get(), new HeadProfile()
+                .ability(custom(80, 16.0F, (mob, target) ->
+                        TakadateOrieEntity.throwCookerAt(mob.level(), mob, target)))
+                .hybrid(4.0F));
+        // 玄十郎：近战 ATK 10（原生物跳劈 1.25 倍伤害与 12~40 格气功拉扯未移植）
+        put(ModEntities.KURAMA_GENJURO.get(), new HeadProfile());
+        // 充优：近战 ATK 8（护甲 20 已随「头身平均」生效；原生物由栞那香水生成，不是食物驯服）
+        put(ModEntities.TAKAMINE_MITSUYU.get(), new HeadProfile());
+        // 和人：完全被动，不攻击（原生物被打只会呼叫芳乃 / 丛雨支援，未移植）
+        put(ModEntities.TOMOTAKE_KAZUTO.get(), new HeadProfile().passive());
+
         // ---- 原版头部 ----
         put(EntityType.CREEPER, new HeadProfile().trait(Trait.SELF_DESTRUCT).selfDestruct(3.0F));
         // 原版骷髅：射箭（与原版一致的弹速 / 散布）
@@ -368,7 +409,11 @@ public final class HeadAbilityTable {
 
     private static Ability ranged(ProjectileFactory factory, float velocity, float inaccuracy,
                                   int cooldownTicks, float range) {
-        return new Ability(factory, velocity, inaccuracy, cooldownTicks, range, false);
+        return new Ability(factory, velocity, inaccuracy, cooldownTicks, range, false, null);
+    }
+
+    private static Ability custom(int cooldownTicks, float range, CustomShot shot) {
+        return new Ability(null, 0.0F, 0.0F, cooldownTicks, range, false, shot);
     }
 
     /** 头部生物对应的完整档案；未收录返回默认（近战、无附加）。 */

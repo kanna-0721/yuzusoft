@@ -57,6 +57,8 @@ public class ModClientEvents {
         // ---- 鞍马小春 / 鞍马玄十郎 ----
         event.registerEntityRenderer(ModEntities.KURAMA_KOHARU.get(), KuramaKoharuRenderer::new);
         event.registerEntityRenderer(ModEntities.KURAMA_GENJURO.get(), KuramaGenjuroRenderer::new);
+        // ---- 茶园那优花 ----
+        event.registerEntityRenderer(ModEntities.CHAZONO_NAYUKA.get(), ChazonoNayukaRenderer::new);
     }
 
     @SubscribeEvent

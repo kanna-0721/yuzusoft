@@ -714,4 +714,11 @@ public class DualFormMobEntity extends PathfinderMob {
             return this.entity.isAngry() && super.canContinueToUse();
         }
     }
+
+    /** 守卫系（芳乃 / 丛雨 / 乃爱 / 那优花）与「顶着守卫系头颅的融合体」都是自己人，不互殴。 */
+    @Override
+    public boolean isAlliedTo(net.minecraft.world.entity.Entity entity) {
+        return cn.autoforged.yuzusoft.entity.community.GuardianAllianceHelper.areAllied(this, entity)
+                || super.isAlliedTo(entity);
+    }
 }

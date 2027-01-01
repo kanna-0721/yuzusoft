@@ -271,9 +271,15 @@ public final class SkillSystem {
     public static void tick(ServerPlayer player) {
         EntityType<?> type = TransformationSystem.currentType(player);
         syncCooldownDisplay(player, type);
-        // 变身状态下每 1 秒消耗背包内法杖的耐久（无需手持）
+        // 变身状态下每 1 秒消耗背包内法杖的耐久（无需手持）；
+        // 背包里一根法杖都没有（放箱子/给别人）就解除变身，避免不带法杖也能永久保持形态
         if (type != null && player.tickCount % WAND_DRAIN_INTERVAL == 0) {
-            consumeWand(player, WAND_DRAIN_AMOUNT);
+            if (!player.hasInfiniteMaterials() && selectWand(player).isEmpty()) {
+                TransformationSystem.revert(player);
+                type = null;
+            } else {
+                consumeWand(player, WAND_DRAIN_AMOUNT);
+            }
         }
         AttributeInstance attribute = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         boolean shouldFly = TransformationTraits.canFly(type);

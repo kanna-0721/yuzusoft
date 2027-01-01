@@ -145,7 +145,7 @@ public class ModBiomeModifiers {
         context.register(ADD_HOSHIKAWA_KAGUYA_NETHER,
                 BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(BiomeTags.IS_NETHER),
-                        new MobSpawnSettings.SpawnerData(ModEntities.HOSHIKAWA_KAGUYA.get(), 10, 1, 2)));
+                        new MobSpawnSettings.SpawnerData(ModEntities.HOSHIKAWA_KAGUYA.get(), 2, 1, 2)));
         context.register(ADD_KARIYA_WAKANA,
                 BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(
                         biomes.getOrThrow(BiomeTags.IS_OVERWORLD),

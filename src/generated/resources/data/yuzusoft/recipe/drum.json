@@ -2,16 +2,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "P": {
-      "tag": "minecraft:planks"
+    "E": {
+      "item": "minecraft:spider_eye"
+    },
+    "L": {
+      "item": "minecraft:leather"
     },
     "S": {
       "item": "minecraft:string"
     }
   },
   "pattern": [
-    "S S",
-    "PPP"
+    "SES",
+    "SSS",
+    "LLL"
   ],
   "result": {
     "count": 1,

@@ -37,7 +37,16 @@ public enum MobSkullType implements SkullBlock.Type {
     DRUMMER("drummer"),
     NATSUME("natsume"),
     ELINA("elina"),
-    TOGAKUSHI_TOUKO("togakushi_touko");
+    TOGAKUSHI_TOUKO("togakushi_touko"),
+    CHAZONO_NAYUKA("chazono_nayuka"),
+    HOSHIKAWA_KAGUYA("hoshikawa_kaguya"),
+    KARIYA_WAKANA("kariya_wakana"),
+    KURAMA_KOHARU("kurama_koharu"),
+    MANIWA_ROKA("maniwa_roka"),
+    TAKADATE_ORIE("takadate_orie"),
+    KURAMA_GENJURO("kurama_genjuro"),
+    TAKAMINE_MITSUYU("takamine_mitsuyu"),
+    TOMOTAKE_KAZUTO("tomotake_kazuto");
 
     private final String id;
 

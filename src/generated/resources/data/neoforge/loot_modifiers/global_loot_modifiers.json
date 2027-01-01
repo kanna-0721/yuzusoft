@@ -5,7 +5,9 @@
     "yuzusoft:detonator_template_mineshaft_chest",
     "yuzusoft:detonator_template_dungeon_chest",
     "yuzusoft:detonator_template_trial_reward",
-    "yuzusoft:detonator_template_trial_reward_ominous"
+    "yuzusoft:detonator_template_trial_reward_ominous",
+    "yuzusoft:nayuka_spawn_egg_trial_reward",
+    "yuzusoft:village_disc"
   ],
   "replace": false
 }

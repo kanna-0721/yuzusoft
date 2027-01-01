@@ -72,6 +72,15 @@ public final class MobHeadRegistry {
         bindVanilla(EntityType.CREEPER, Items.CREEPER_HEAD);
         bindVanilla(EntityType.PIGLIN, Items.PIGLIN_HEAD);
         bind(ModEntities.TOGAKUSHI_TOUKO.get(), MobSkullType.TOGAKUSHI_TOUKO);
+        bind(ModEntities.CHAZONO_NAYUKA.get(), MobSkullType.CHAZONO_NAYUKA);
+        bind(ModEntities.HOSHIKAWA_KAGUYA.get(), MobSkullType.HOSHIKAWA_KAGUYA);
+        bind(ModEntities.KARIYA_WAKANA.get(), MobSkullType.KARIYA_WAKANA);
+        bind(ModEntities.KURAMA_KOHARU.get(), MobSkullType.KURAMA_KOHARU);
+        bind(ModEntities.MANIWA_ROKA.get(), MobSkullType.MANIWA_ROKA);
+        bind(ModEntities.TAKADATE_ORIE.get(), MobSkullType.TAKADATE_ORIE);
+        bind(ModEntities.KURAMA_GENJURO.get(), MobSkullType.KURAMA_GENJURO);
+        bind(ModEntities.TAKAMINE_MITSUYU.get(), MobSkullType.TAKAMINE_MITSUYU);
+        bind(ModEntities.TOMOTAKE_KAZUTO.get(), MobSkullType.TOMOTAKE_KAZUTO);
     }
 
     private static void bind(EntityType<?> entity, MobSkullType type) {

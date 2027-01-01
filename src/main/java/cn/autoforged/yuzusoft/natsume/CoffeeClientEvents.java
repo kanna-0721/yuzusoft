@@ -11,7 +11,6 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 public final class CoffeeClientEvents {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(CafeMenus.COFFEE_MACHINE_MENU.get(), CafeFurnaceScreen::new);
         event.register(CafeMenus.CAFE_OVEN_MENU.get(), CafeFurnaceScreen::new);
     }
 

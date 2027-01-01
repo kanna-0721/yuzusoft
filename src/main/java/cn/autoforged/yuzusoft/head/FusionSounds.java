@@ -97,6 +97,30 @@ public final class FusionSounds {
         bind(ElinaRegistry.ELINA.get(),
                 ElinaSounds.ELINA_AMBIENT, ElinaSounds.ELINA_HURT, ElinaSounds.ELINA_DEATH);
 
+        // ---- 后补的 10 只柚子社头：憧子 / 那优花 / 辉耶 / 和奏 / 小春 / 芦花 / 欧丽叶 / 玄十郎 / 充优 / 和人 ----
+        bind(ModEntities.TOGAKUSHI_TOUKO.get(),
+                ModSounds.TOUKO_IDLE, ModSounds.TOUKO_HURT, ModSounds.TOUKO_DEATH);
+        bind(ModEntities.CHAZONO_NAYUKA.get(),
+                ModSounds.CHAZONO_NAYUKA_AMBIENT, ModSounds.CHAZONO_NAYUKA_HURT, ModSounds.CHAZONO_NAYUKA_DEATH);
+        bind(ModEntities.HOSHIKAWA_KAGUYA.get(),
+                ModSounds.HOSHIKAWA_KAGUYA_AMBIENT, ModSounds.HOSHIKAWA_KAGUYA_HURT, ModSounds.HOSHIKAWA_KAGUYA_DEATH);
+        bind(ModEntities.KARIYA_WAKANA.get(),
+                ModSounds.KARIYA_WAKANA_AMBIENT, ModSounds.KARIYA_WAKANA_HURT, ModSounds.KARIYA_WAKANA_DEATH);
+        bind(ModEntities.KURAMA_KOHARU.get(),
+                ModSounds.KURAMA_KOHARU_AMBIENT, ModSounds.KURAMA_KOHARU_HURT, ModSounds.KURAMA_KOHARU_DEATH);
+        bind(ModEntities.MANIWA_ROKA.get(),
+                ModSounds.MANIWA_ROKA_AMBIENT, ModSounds.MANIWA_ROKA_HURT, ModSounds.MANIWA_ROKA_DEATH);
+        bind(ModEntities.TAKADATE_ORIE.get(),
+                ModSounds.TAKADATE_ORIE_AMBIENT, ModSounds.TAKADATE_ORIE_HURT, ModSounds.TAKADATE_ORIE_DEATH);
+        bind(ModEntities.KURAMA_GENJURO.get(),
+                ModSounds.KURAMA_GENJURO_AMBIENT, ModSounds.KURAMA_GENJURO_HURT, ModSounds.KURAMA_GENJURO_DEATH);
+        // 充优与铃音（SPRINKLER_CREEP）共用音效
+        bind(ModEntities.TAKAMINE_MITSUYU.get(),
+                ModSounds.SPRINKLER_CREEP_AMBIENT, ModSounds.SPRINKLER_CREEP_HURT, ModSounds.SPRINKLER_CREEP_DEATH);
+        // 和人与芳乃共用音效
+        bind(ModEntities.TOMOTAKE_KAZUTO.get(),
+                ModSounds.GUARDIANS_AMBIENT, ModSounds.GUARDIANS_HURT, ModSounds.GUARDIANS_DEATH);
+
         // ---- 原版头颅（也可能被剪刀/融合安到别的身体上）----
         bind(EntityType.ZOMBIE,
                 () -> SoundEvents.ZOMBIE_AMBIENT, () -> SoundEvents.ZOMBIE_HURT, () -> SoundEvents.ZOMBIE_DEATH);

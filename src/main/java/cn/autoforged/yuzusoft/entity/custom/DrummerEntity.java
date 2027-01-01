@@ -70,6 +70,12 @@ public class DrummerEntity extends PathfinderMob {
             .add(Attributes.FOLLOW_RANGE, 32.0);
     }
 
+    /** 与原生被动生物一致：不会因为远离玩家被清理。 */
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
     /** 自然生成规则：站在可生成动物的方块上，且亮度大于 8。 */
     public static boolean checkDrummerSpawnRules(EntityType<DrummerEntity> type, ServerLevelAccessor level,
                                                 MobSpawnType spawnType, BlockPos pos, RandomSource random) {

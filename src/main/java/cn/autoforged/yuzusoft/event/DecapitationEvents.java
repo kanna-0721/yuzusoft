@@ -330,6 +330,16 @@ public final class DecapitationEvents {
                 ? revive(serverLevel, bodyTag, spawnPos)
                 : FusionAssembler.assemble(serverLevel, bodyType, bodyTag, headType, headStack, spawnPos);
         if (created == null) {
+            // 组装/复活失败（身体类型解析不出、身体不是 PathfinderMob、addFreshEntity 被拒等）：
+            // 躯体已在上面 discard，必须退回，否则会「融合失败连躯体一起蒸发」。
+            // 头颅此时还没扣（shrink 在下面），仍留在玩家手上。
+            ItemStack returned = new ItemStack(ModItems.DECAPITATED_BODY.get());
+            returned.set(ModDataComponents.STORED_MOB.get(), bodyTag.copy());
+            if (!player.addItem(returned)) {
+                player.drop(returned, false);
+            }
+            serverLevel.playSound(null, spawnPos.x, spawnPos.y, spawnPos.z,
+                    SoundEvents.ARMOR_STAND_BREAK, SoundSource.PLAYERS, 0.7F, 1.0F);
             return;
         }
         if (!player.getAbilities().instabuild) {
@@ -352,7 +362,7 @@ public final class DecapitationEvents {
     }
 
     /**
-     * 融合生物的「芳乃头」：右键打开交易界面（与芳乃原生物同一套报价）。
+     * 融合生物的「交易头」（芳乃 / 芦花）：右键打开交易界面（与对应原生物同一套报价）。
      * <p>
      * 身体实体类型（僵尸/骷髅……）本身不是 {@code Merchant}，故只在这里把交互转交给
      * {@link FusionMerchant}，由它借用 {@code Merchant#openTradingScreen} 打开原版交易菜单。
@@ -391,7 +401,7 @@ public final class DecapitationEvents {
 
     /**
      * 融合生物的驯服交互：照抄头部原生物——
-     * 惠（面包）/ 天音（面包）/ 来海（曲奇）用手持对应食物右键即 1/3 概率驯服；
+     * 惠（面包）/ 天音（面包）/ 来海（曲奇）/ 小春（面包）用手持对应食物右键即 1/3 概率驯服；
      * 已驯服后用食物回血，空手右键切换坐下 / 起身。
      * <p>
      * 融合体是既有实体类型，实现不了 {@code TamableAnimal}，归属只记在

@@ -3,6 +3,7 @@ package cn.autoforged.yuzusoft.transformation;
 import cn.autoforged.yuzusoft.effect.ModEffects;
 import cn.autoforged.yuzusoft.entity.ModEntities;
 import cn.autoforged.yuzusoft.entity.custom.DetonatorProjectileEntity;
+import cn.autoforged.yuzusoft.entity.custom.DrumBeats;
 import cn.autoforged.yuzusoft.entity.custom.FlashbangProjectile;
 import cn.autoforged.yuzusoft.entity.custom.FrostBoltV2Projectile;
 import cn.autoforged.yuzusoft.entity.custom.FrostProjectileEntity;
@@ -12,9 +13,12 @@ import cn.autoforged.yuzusoft.entity.custom.ShadowDartEntity;
 import cn.autoforged.yuzusoft.entity.custom.WaterBallEntity;
 import cn.autoforged.yuzusoft.entity.custom.WaterOrbEntity;
 import cn.autoforged.yuzusoft.item.ModItems;
+import cn.autoforged.yuzusoft.pressure.PrimedPressureCookerEntity;
+import cn.autoforged.yuzusoft.sound.ModSounds;
 import cn.autoforged.yuzusoft.util.NoteUtil;
 import cn.autoforged.yuzusoft.util.SummonPlacement;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -26,9 +30,14 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.SmallFireball;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -87,7 +96,39 @@ public final class YuzusoftSkills {
         /** 叶月（nijouin_hazuki）：水弹。 */
         HAZUKI,
         /** 月望（shimagoe_tsukumi）：琴声领域。 */
-        TSUKUMI
+        TSUKUMI,
+        /** 丛雨 / 幽灵丛雨（murasame）：丛雨丸斩击。 */
+        MURASAME,
+        /** 丛雨骆驼（guardian_camel）：冲撞。 */
+        CAMEL,
+        /** 马庭芦花（maniwa_roka）：看板娘的招待。 */
+        ROKA,
+        /** 朝武和人（tomotake_kazuto）：呼叫护卫。 */
+        KAZUTO,
+        /** 白雪乃爱（shirayuki_noa）：引雷。 */
+        NOA,
+        /** 谷风天音（tanikaze_amane）：战吼。 */
+        AMANE,
+        /** 维滋（weizi）：维滋爆发。 */
+        WEIZI,
+        /** 墨染希（xiaoxi）：舞台光环。 */
+        XIAOXI,
+        /** 户隐憧子（togakushi_touko）：憧子的点心。 */
+        TOUKO,
+        /** 不二卫哉（drummer）：敲鼓。 */
+        DRUMMER,
+        /** 星河辉耶（hoshikawa_kaguya）：火球与铺火。 */
+        KAGUYA,
+        /** 假屋和奏（kariya_wakana）：吉他音波。 */
+        WAKANA,
+        /** 高楯欧丽叶（takadate_orie）：高压锅。 */
+        ORIE,
+        /** 鞍马小春（kurama_koharu）：递仙贝。 */
+        KOHARU,
+        /** 鞍马玄十郎（kurama_genjuro）：气功。 */
+        GENJURO,
+        /** 茶园那优花（chazono_nayuka）：音乐模式。 */
+        NAYUKA
     }
 
     /** 各技能冷却（游戏刻）。 */
@@ -110,7 +151,23 @@ public final class YuzusoftSkills {
             Map.entry(YuzusoftSkill.KURUMI, 200),
             Map.entry(YuzusoftSkill.EVIL_NANAMI, 200),
             Map.entry(YuzusoftSkill.HAZUKI, 20),
-            Map.entry(YuzusoftSkill.TSUKUMI, 40));
+            Map.entry(YuzusoftSkill.TSUKUMI, 40),
+            Map.entry(YuzusoftSkill.MURASAME, 20),
+            Map.entry(YuzusoftSkill.CAMEL, 60),
+            Map.entry(YuzusoftSkill.ROKA, 100),
+            Map.entry(YuzusoftSkill.KAZUTO, 200),
+            Map.entry(YuzusoftSkill.NOA, 100),
+            Map.entry(YuzusoftSkill.AMANE, 200),
+            Map.entry(YuzusoftSkill.WEIZI, 300),
+            Map.entry(YuzusoftSkill.XIAOXI, 200),
+            Map.entry(YuzusoftSkill.TOUKO, 200),
+            Map.entry(YuzusoftSkill.DRUMMER, 100),
+            Map.entry(YuzusoftSkill.KAGUYA, 60),
+            Map.entry(YuzusoftSkill.WAKANA, 60),
+            Map.entry(YuzusoftSkill.ORIE, 80),
+            Map.entry(YuzusoftSkill.KOHARU, 200),
+            Map.entry(YuzusoftSkill.GENJURO, 60),
+            Map.entry(YuzusoftSkill.NAYUKA, 100));
 
     /** 各技能释放一次额外消耗的法杖耐久（按技能强度与收益区分）。 */
     private static final Map<YuzusoftSkill, Integer> COST = Map.ofEntries(
@@ -132,7 +189,23 @@ public final class YuzusoftSkills {
             Map.entry(YuzusoftSkill.KURUMI, 0),
             Map.entry(YuzusoftSkill.EVIL_NANAMI, 0),
             Map.entry(YuzusoftSkill.HAZUKI, 5),
-            Map.entry(YuzusoftSkill.TSUKUMI, 10));
+            Map.entry(YuzusoftSkill.TSUKUMI, 10),
+            Map.entry(YuzusoftSkill.MURASAME, 5),
+            Map.entry(YuzusoftSkill.CAMEL, 5),
+            Map.entry(YuzusoftSkill.ROKA, 0),
+            Map.entry(YuzusoftSkill.KAZUTO, 20),
+            Map.entry(YuzusoftSkill.NOA, 20),
+            Map.entry(YuzusoftSkill.AMANE, 10),
+            Map.entry(YuzusoftSkill.WEIZI, 15),
+            Map.entry(YuzusoftSkill.XIAOXI, 10),
+            Map.entry(YuzusoftSkill.TOUKO, 0),
+            Map.entry(YuzusoftSkill.DRUMMER, 10),
+            Map.entry(YuzusoftSkill.KAGUYA, 10),
+            Map.entry(YuzusoftSkill.WAKANA, 10),
+            Map.entry(YuzusoftSkill.ORIE, 10),
+            Map.entry(YuzusoftSkill.KOHARU, 0),
+            Map.entry(YuzusoftSkill.GENJURO, 10),
+            Map.entry(YuzusoftSkill.NAYUKA, 10));
 
     /** 探测半径（格，按坐标轴取切比雪夫距离），与来海本体一致。 */
     private static final int SCAN_RADIUS = 6;
@@ -178,6 +251,24 @@ public final class YuzusoftSkills {
         bind(map, ModEntities.EVIL_NANAMI, YuzusoftSkill.EVIL_NANAMI);
         bind(map, ModEntities.WATER_SPIRIT, YuzusoftSkill.HAZUKI);
         bind(map, ModEntities.SHIMAGOE_TSUKUMI, YuzusoftSkill.TSUKUMI);
+        bind(map, ModEntities.GUARDIAN, YuzusoftSkill.MURASAME);
+        bind(map, ModEntities.GHOST_MURASAME, YuzusoftSkill.MURASAME);
+        bind(map, ModEntities.GUARDIAN_CAMEL, YuzusoftSkill.CAMEL);
+        bind(map, ModEntities.MANIWA_ROKA, YuzusoftSkill.ROKA);
+        bind(map, ModEntities.TOMOTAKE_KAZUTO, YuzusoftSkill.KAZUTO);
+        bind(map, ModEntities.TAKAMINE_MITSUYU, YuzusoftSkill.KANNA);
+        bind(map, ModEntities.DUAL_FORM_MOB, YuzusoftSkill.NOA);
+        bind(map, ModEntities.HUMANOID_CREATURE, YuzusoftSkill.AMANE);
+        bind(map, ModEntities.WEIZI, YuzusoftSkill.WEIZI);
+        bind(map, ModEntities.XIAOXI, YuzusoftSkill.XIAOXI);
+        bind(map, ModEntities.TOGAKUSHI_TOUKO, YuzusoftSkill.TOUKO);
+        bind(map, ModEntities.DRUMMER, YuzusoftSkill.DRUMMER);
+        bind(map, ModEntities.HOSHIKAWA_KAGUYA, YuzusoftSkill.KAGUYA);
+        bind(map, ModEntities.KARIYA_WAKANA, YuzusoftSkill.WAKANA);
+        bind(map, ModEntities.TAKADATE_ORIE, YuzusoftSkill.ORIE);
+        bind(map, ModEntities.KURAMA_KOHARU, YuzusoftSkill.KOHARU);
+        bind(map, ModEntities.KURAMA_GENJURO, YuzusoftSkill.GENJURO);
+        bind(map, ModEntities.CHAZONO_NAYUKA, YuzusoftSkill.NAYUKA);
         return map;
     }
 
@@ -216,6 +307,22 @@ public final class YuzusoftSkills {
             case EVIL_NANAMI -> evilNanami(player);
             case HAZUKI -> hazuki(player);
             case TSUKUMI -> tsukumi(player);
+            case MURASAME -> murasame(player);
+            case CAMEL -> camel(player);
+            case ROKA -> roka(player);
+            case KAZUTO -> kazuto(player);
+            case NOA -> noa(player);
+            case AMANE -> amane(player);
+            case WEIZI -> weizi(player);
+            case XIAOXI -> xiaoxi(player);
+            case TOUKO -> touko(player);
+            case DRUMMER -> drummer(player);
+            case KAGUYA -> kaguya(player);
+            case WAKANA -> wakana(player);
+            case ORIE -> orie(player);
+            case KOHARU -> koharu(player);
+            case GENJURO -> genjuro(player);
+            case NAYUKA -> nayuka(player);
         }
     }
 
@@ -457,6 +564,266 @@ public final class YuzusoftSkills {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.PLAYERS, 2.0F,
                 NoteUtil.pitchFromId(player.getRandom().nextInt(NoteUtil.KEY_COUNT)));
+    }
+
+    /** 丛雨 / 幽灵丛雨：丛雨丸斩击——身前 3.5 格内生物受 8 点伤害并被击退。 */
+    private static void murasame(ServerPlayer player) {
+        Vec3 look = player.getViewVector(1.0F);
+        for (LivingEntity target : frontTargets(player, 3.5D, 0.25D)) {
+            if (target.hurt(player.damageSources().playerAttack(player), 8.0F)) {
+                target.push(look.x * 0.6D, 0.25D, look.z * 0.6D);
+                target.hurtMarked = true;
+            }
+        }
+        player.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,
+                player.getX() + look.x * 2.0D, player.getY() + 1.0D, player.getZ() + look.z * 2.0D,
+                4, 0.4D, 0.3D, 0.4D, 0.0D);
+        player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(),
+                ModSounds.GUARDIAN_ATTACK.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    /** 丛雨骆驼：冲撞——撞飞身前 4 格内生物并给自己一段加速。 */
+    private static void camel(ServerPlayer player) {
+        Vec3 look = player.getViewVector(1.0F);
+        for (LivingEntity target : frontTargets(player, 4.0D, 0.35D)) {
+            if (target.hurt(player.damageSources().playerAttack(player), 6.0F)) {
+                target.push(look.x * 1.2D, 0.35D, look.z * 1.2D);
+                target.hurtMarked = true;
+            }
+        }
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1));
+        play(player, SoundEvents.CAMEL_HURT, 0.8F);
+    }
+
+    /** 马庭芦花：看板娘的招待——8 格内玩家与已驯服宠物回复 4 点生命并短暂饱和。 */
+    private static void roka(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        AABB area = player.getBoundingBox().inflate(8.0D);
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
+            boolean ally = entity == player || entity instanceof Player
+                    || (entity instanceof TamableAnimal pet && pet.isTame());
+            if (!ally) continue;
+            entity.heal(4.0F);
+            entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, 60, 0));
+        }
+        level.sendParticles(ParticleTypes.HEART, player.getX(), player.getY() + 1.0D, player.getZ(),
+                12, 0.8D, 0.6D, 0.8D, 0.02D);
+        play(player, ModSounds.MANIWA_ROKA_AMBIENT.get(), 1.0F);
+    }
+
+    /** 朝武和人：呼叫护卫——召来一只丛雨（同芳乃技能）。 */
+    private static void kazuto(ServerPlayer player) {
+        yoshino(player);
+    }
+
+    /** 白雪乃爱：引雷——对 16 格内最近的生物（无目标则向前 6 格）落下一道雷击。 */
+    private static void noa(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        LivingEntity target = null;
+        double nearest = Double.MAX_VALUE;
+        for (LivingEntity candidate : level.getEntitiesOfClass(LivingEntity.class,
+                player.getBoundingBox().inflate(16.0D),
+                e -> e != player && e.isAlive() && !e.isSpectator() && !(e instanceof Player))) {
+            double distance = candidate.distanceToSqr(player);
+            if (distance < nearest) {
+                nearest = distance;
+                target = candidate;
+            }
+        }
+        Vec3 pos = target != null ? target.position()
+                : player.getEyePosition().add(player.getViewVector(1.0F).scale(6.0D));
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        if (bolt != null) {
+            bolt.moveTo(pos.x, pos.y, pos.z);
+            // 只做视觉：原版闪电的范围伤害无法区分阵营，改为下方手动结算
+            bolt.setVisualOnly(true);
+            level.addFreshEntity(bolt);
+        }
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y + 1.0D, pos.z,
+                40, 1.2D, 1.8D, 1.2D, 0.2D);
+        AABB area = new AABB(pos, pos).inflate(3.0D);
+        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area,
+                e -> e != player && e.isAlive() && !e.isSpectator())) {
+            victim.hurt(player.damageSources().lightningBolt(), 6.0F);
+        }
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.6F, 1.5F);
+    }
+
+    /** 谷风天音：战吼——自身获得力量与抗性提升 10 秒。 */
+    private static void amane(ServerPlayer player) {
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 0));
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 0));
+        player.serverLevel().sendParticles(ParticleTypes.ENCHANTED_HIT,
+                player.getX(), player.getY() + 1.0D, player.getZ(), 20, 0.6D, 0.8D, 0.6D, 0.1D);
+        play(player, ModSounds.HUMANOID_CREATURE_AMBIENT.get(), 1.0F);
+    }
+
+    /** 维滋：维滋爆发——获得力量 II 与速度 II 8 秒。 */
+    private static void weizi(ServerPlayer player) {
+        player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 160, 1));
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 160, 1));
+        player.serverLevel().sendParticles(ParticleTypes.CRIMSON_SPORE,
+                player.getX(), player.getY() + 1.0D, player.getZ(), 24, 0.5D, 0.8D, 0.5D, 0.05D);
+        play(player, ModSounds.HUMANOID_CREATURE_AMBIENT.get(), 0.8F);
+    }
+
+    /** 墨染希：舞台光环——16 格内敌对生物陷入恐惧，玩家获得生命恢复 5 秒。 */
+    private static void xiaoxi(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        double radiusSqr = 16.0D * 16.0D;
+        AABB area = player.getBoundingBox().inflate(16.0D);
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, area,
+                e -> e instanceof Enemy && e.isAlive() && e.distanceToSqr(player) <= radiusSqr)) {
+            mob.addEffect(new MobEffectInstance(ModEffects.FEAR, 100, 0, false, true), player);
+        }
+        for (Player ally : level.getEntitiesOfClass(Player.class, area,
+                e -> e.distanceToSqr(player) <= radiusSqr)) {
+            ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0, false, true));
+        }
+        level.sendParticles(ParticleTypes.NOTE, player.getX(), player.getY() + 1.0D, player.getZ(),
+                24, 1.2D, 0.8D, 1.2D, 0.02D);
+        play(player, ModSounds.XIAOXI_IDLE.get(), 1.0F);
+    }
+
+    /** 户隐憧子：憧子的点心——16 格内玩家与已驯服宠物回复饱食度与 2 点生命。 */
+    private static void touko(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        AABB area = player.getBoundingBox().inflate(16.0D);
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
+            if (entity instanceof Player p) {
+                p.getFoodData().eat(2, 1.0F);
+                p.heal(2.0F);
+            } else if (entity instanceof TamableAnimal pet && pet.isTame()) {
+                pet.heal(2.0F);
+            }
+        }
+        level.sendParticles(ParticleTypes.HEART, player.getX(), player.getY() + 1.0D, player.getZ(),
+                8, 0.6D, 0.5D, 0.6D, 0.02D);
+        play(player, ModSounds.TOUKO_HEAL.get(), 1.0F);
+    }
+
+    /** 不二卫哉：敲鼓——10.5 格内敌对生物中毒 2 秒，并放出音符环。 */
+    private static void drummer(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        Vec3 center = player.position().add(0.0D, 1.1D, 0.0D);
+        DrumBeats.applyPoison(DrumBeats.findTargets(level, center));
+        DrumBeats.spawnBeatRing(level, center);
+        level.playSound(null, player.blockPosition(), ModSounds.DRUM_BEAT.get(),
+                SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    /** 星河辉耶：火球与铺火——射出小火球，并在身前 3 格处点燃 3×3 火焰。 */
+    private static void kaguya(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getViewVector(1.0F);
+        SmallFireball fireball = new SmallFireball(level, player, look);
+        fireball.setPos(eye.x + look.x * 1.2D, eye.y - 0.2D, eye.z + look.z * 1.2D);
+        level.addFreshEntity(fireball);
+        BlockPos base = BlockPos.containing(
+                player.getX() + look.x * 3.0D, player.getY(), player.getZ() + look.z * 3.0D);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                BlockPos pos = base.offset(dx, 0, dz);
+                if (level.getBlockState(pos).isAir()
+                        && level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)) {
+                    level.setBlockAndUpdate(pos, Blocks.FIRE.defaultBlockState());
+                }
+            }
+        }
+        play(player, SoundEvents.BLAZE_SHOOT, 1.0F);
+    }
+
+    /** 假屋和奏：吉他音波——沿视线打出一道音波，命中造成伤害并击退。 */
+    private static void wakana(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        Vec3 from = player.getEyePosition();
+        Vec3 dir = player.getViewVector(1.0F).normalize();
+        double range = 15.0D;
+        Vec3 to = from.add(dir.scale(range));
+        for (int i = 1; i <= (int) range; i++) {
+            Vec3 point = from.add(dir.scale(i));
+            level.sendParticles(ParticleTypes.SONIC_BOOM, point.x, point.y, point.z,
+                    1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+        LivingEntity target = SkillSystem.rayTarget(player, from, to);
+        if (target != null && target.hurt(player.damageSources().sonicBoom(player), 5.0F)) {
+            target.push(dir.x * 0.8D, 0.3D, dir.z * 0.8D);
+            target.hurtMarked = true;
+        }
+        play(player, ModSounds.GUITAR_WEAPON_RANGED.get(), 1.0F);
+    }
+
+    /** 高楯欧丽叶：高压锅——朝视线方向抛出一口延时引爆的高压锅。 */
+    private static void orie(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getViewVector(1.0F);
+        PrimedPressureCookerEntity cooker = new PrimedPressureCookerEntity(level,
+                eye.x + look.x * 0.8D, eye.y - 0.2D, eye.z + look.z * 0.8D, player);
+        cooker.setDeltaMovement(look.x * 1.1D, look.y * 1.1D + 0.15D, look.z * 1.1D);
+        cooker.setFuse(PrimedPressureCookerEntity.FUSE_TICKS);
+        level.addFreshEntity(cooker);
+        play(player, SoundEvents.SNOWBALL_THROW, 0.8F);
+    }
+
+    /** 鞍马小春：递仙贝——回复自身 2 点饱食与 2 点生命，并治疗 8 格内已驯服宠物。 */
+    private static void koharu(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        player.getFoodData().eat(2, 1.0F);
+        player.heal(2.0F);
+        AABB area = player.getBoundingBox().inflate(8.0D);
+        for (TamableAnimal pet : level.getEntitiesOfClass(TamableAnimal.class, area, TamableAnimal::isTame)) {
+            pet.heal(2.0F);
+        }
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0D, player.getZ(),
+                12, 0.6D, 0.5D, 0.6D, 0.02D);
+        play(player, SoundEvents.ITEM_PICKUP, 1.3F);
+    }
+
+    /** 鞍马玄十郎：气功——把身前 12 格内最近的生物拉向自身并造成 4 点伤害。 */
+    private static void genjuro(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        LivingEntity target = null;
+        double nearest = Double.MAX_VALUE;
+        for (LivingEntity candidate : frontTargets(player, 12.0D, 0.5D)) {
+            double distance = candidate.distanceToSqr(player);
+            if (distance < nearest) {
+                nearest = distance;
+                target = candidate;
+            }
+        }
+        if (target == null) return;
+        target.hurt(player.damageSources().playerAttack(player), 4.0F);
+        Vec3 pull = player.position().subtract(target.position());
+        double horizontal = Math.sqrt(pull.x * pull.x + pull.z * pull.z);
+        if (horizontal > 0.01D) {
+            target.setDeltaMovement(pull.x / horizontal * 1.15D, 0.42D, pull.z / horizontal * 1.15D);
+            target.hurtMarked = true;
+        }
+        for (int i = 1; i <= 8; i++) {
+            double t = i / 8.0D;
+            double x = target.getX() + (player.getX() - target.getX()) * t;
+            double y = target.getY() + 0.9D + (player.getY() + 1.2D - target.getY() - 0.9D) * t;
+            double z = target.getZ() + (player.getZ() - target.getZ()) * t;
+            level.sendParticles(ParticleTypes.CLOUD, x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+        play(player, SoundEvents.SHULKER_SHOOT, 0.6F);
+    }
+
+    /** 茶园那优花：音乐模式——16 格内敌对生物陷入困惑 5 秒。 */
+    private static void nayuka(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        double radiusSqr = 16.0D * 16.0D;
+        AABB area = player.getBoundingBox().inflate(16.0D);
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, area,
+                e -> e instanceof Enemy && e.isAlive() && e.distanceToSqr(player) <= radiusSqr)) {
+            mob.addEffect(new MobEffectInstance(ModEffects.CONFUSION, 100, 0, false, true), player);
+        }
+        level.sendParticles(ParticleTypes.NOTE, player.getX(), player.getY() + 1.0D, player.getZ(),
+                16, 1.0D, 0.6D, 1.0D, 0.02D);
+        play(player, ModSounds.CHAZONO_NAYUKA_AMBIENT.get(), 1.0F);
     }
 
     // ===== 通用工具 =====

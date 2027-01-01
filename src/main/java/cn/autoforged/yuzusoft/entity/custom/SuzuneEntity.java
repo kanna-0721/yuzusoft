@@ -425,7 +425,8 @@ public class SuzuneEntity extends Monster {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !this.level().isClientSide && this.isAlive() && this.isHidden()) {
             this.emergeFromBlock();
-            if (source.getEntity() instanceof LivingEntity attacker) {
+            if (source.getEntity() instanceof LivingEntity attacker
+                    && !(attacker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
                 this.setTarget(attacker);
             }
         }

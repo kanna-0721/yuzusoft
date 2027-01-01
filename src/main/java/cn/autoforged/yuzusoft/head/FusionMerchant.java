@@ -1,12 +1,17 @@
 package cn.autoforged.yuzusoft.head;
 
+import cn.autoforged.yuzusoft.entity.ModEntities;
 import cn.autoforged.yuzusoft.entity.custom.GuardianTraderEntity;
+import cn.autoforged.yuzusoft.entity.custom.ManiwaRokaEntity;
 import cn.autoforged.yuzusoft.sound.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.Merchant;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
 
@@ -17,18 +22,30 @@ import javax.annotation.Nullable;
  * <p>
  * 身体（僵尸、骷髅……）本身不是 {@code Merchant}，无法在运行时给它加接口，
  * 故用这个包装类把 {@link Merchant} 的默认 {@code openTradingScreen} 借给融合体：
- * 报价直接复用芳乃原生物 {@link GuardianTraderEntity#createOffers()} 的那一套。
+ * 报价直接复用原生物自己的报价表：芳乃头用 {@link GuardianTraderEntity#createOffers()}，
+ * 芦花头用 {@link ManiwaRokaEntity#createOffers()}。
  * 每个融合体持有一份（见 {@link cn.autoforged.yuzusoft.component.ModAttachments#FUSION_MERCHANT}），
  * 交易次数在多次开关界面之间保持。
  */
 public final class FusionMerchant implements Merchant {
     private final Entity owner;
-    private final MerchantOffers offers = GuardianTraderEntity.createOffers();
+    /** 芦花头：用芦花自己的报价表与音效；否则沿用芳乃头的一套。 */
+    private final boolean rokaHead;
+    private final MerchantOffers offers;
     @Nullable
     private Player tradingPlayer;
 
     public FusionMerchant(Entity owner) {
         this.owner = owner;
+        ItemStack headStack = owner instanceof LivingEntity living
+                ? living.getItemBySlot(EquipmentSlot.HEAD) : ItemStack.EMPTY;
+        this.rokaHead = MobHeadRegistry.entityFor(headStack.getItem()) == ModEntities.MANIWA_ROKA.get();
+        this.offers = this.rokaHead ? ManiwaRokaEntity.createOffers() : GuardianTraderEntity.createOffers();
+    }
+
+    /** 交易音效：芦花头用芦花的，其余用芳乃的。 */
+    private SoundEvent tradeSound() {
+        return this.rokaHead ? ModSounds.MANIWA_ROKA_TRADE.get() : ModSounds.GUARDIANS_TRADE.get();
     }
 
     @Override
@@ -55,14 +72,15 @@ public final class FusionMerchant implements Merchant {
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
         this.owner.level().playSound(null, this.owner.getX(), this.owner.getY(), this.owner.getZ(),
-                ModSounds.GUARDIANS_TRADE.get(), this.owner.getSoundSource(), 1.0F, 1.0F);
+                this.tradeSound(), this.owner.getSoundSource(), 1.0F, 1.0F);
     }
 
     @Override
     public void notifyTradeUpdated(ItemStack stack) {
         if (!this.owner.level().isClientSide) {
             this.owner.level().playSound(null, this.owner.getX(), this.owner.getY(), this.owner.getZ(),
-                    ModSounds.GUARDIANS_IDLE.get(), this.owner.getSoundSource(), 1.0F, 1.0F);
+                    this.rokaHead ? ModSounds.MANIWA_ROKA_AMBIENT.get() : ModSounds.GUARDIANS_IDLE.get(),
+                    this.owner.getSoundSource(), 1.0F, 1.0F);
         }
     }
 
@@ -82,7 +100,7 @@ public final class FusionMerchant implements Merchant {
 
     @Override
     public SoundEvent getNotifyTradeSound() {
-        return ModSounds.GUARDIANS_TRADE.get();
+        return this.tradeSound();
     }
 
     @Override

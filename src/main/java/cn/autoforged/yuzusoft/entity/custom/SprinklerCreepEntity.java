@@ -195,7 +195,7 @@ public class SprinklerCreepEntity extends Raider implements RangedAttackMob {
         super.readAdditionalSaveData(compound);
         if (compound.contains("MinerForm")) {
             this.minerForm = compound.getBoolean("MinerForm");
-            // 纯 NBT 直接生成（如 0721 试炼刷怪笼只写入 MinerForm 标志）时，
+            // 纯 NBT 直接生成（只写入 MinerForm 标志、没有 Equipment）时，
             // 构造器随机出的主手物品可能与矿工形态不一致，这里补齐下界合金镐；
             // 正常存档/读取（带 Equipment）路径不受影响。
             if (this.minerForm && !compound.contains("Equipment")) {

@@ -95,6 +95,16 @@ public class KuramaGenjuroEntity extends Monster {
         }
     }
 
+    /** 创造模式 / 旁观玩家不能被锁定（原版索敌本来也会跳过他们，这里拦住 beginChallenge 的直接指定）。 */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target instanceof Player player && (player.isCreative() || player.isSpectator())) {
+            super.setTarget(null);
+            return;
+        }
+        super.setTarget(target);
+    }
+
     @Nullable
     public UUID getChallengeKoharu() {
         return this.challengeKoharu;

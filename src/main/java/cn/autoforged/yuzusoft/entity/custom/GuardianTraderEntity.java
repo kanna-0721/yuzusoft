@@ -104,7 +104,9 @@ public class GuardianTraderEntity extends PathfinderMob implements Npc, Merchant
     /** 永远不把幼年和人、丛雨当作目标：即使被误伤或被外部逻辑指定。 */
     @Override
     public void setTarget(@Nullable LivingEntity target) {
-        if (target instanceof TomotakeKazutoEntity || target instanceof GuardianEntity) {
+        if (target instanceof TomotakeKazutoEntity || target instanceof GuardianEntity
+                || cn.autoforged.yuzusoft.entity.community.GuardianAllianceHelper.areAllied(this, target)
+                || (target instanceof Player player && (player.isCreative() || player.isSpectator()))) {
             super.setTarget(null);
             return;
         }
@@ -181,6 +183,11 @@ public class GuardianTraderEntity extends PathfinderMob implements Npc, Merchant
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !this.level().isClientSide && source.getEntity() instanceof LivingEntity attacker) {
+            // 创造模式 / 旁观玩家不能被当成目标（原版索敌本来也会跳过他们）。
+            // 否则身体是芳乃的融合体会直接锁创造玩家打（见下）。
+            if (attacker instanceof Player player && (player.isCreative() || player.isSpectator())) {
+                return hurt;
+            }
             this.setAngry(true);
             this.angerTimer = ANGER_DURATION;
             if (this.getTarget() == null) {
@@ -328,6 +335,13 @@ public class GuardianTraderEntity extends PathfinderMob implements Npc, Merchant
     @Override
     public Component getDisplayName() {
         return Component.translatable("entity.yuzusoft.guardian_trader_trade");
+    }
+
+    /** 守卫系（芳乃 / 丛雨 / 乃爱 / 那优花）与「顶着守卫系头颅的融合体」都是自己人，不互殴。 */
+    @Override
+    public boolean isAlliedTo(net.minecraft.world.entity.Entity entity) {
+        return cn.autoforged.yuzusoft.entity.community.GuardianAllianceHelper.areAllied(this, entity)
+                || super.isAlliedTo(entity);
     }
 }
 

@@ -3,7 +3,6 @@ package cn.autoforged.yuzusoft.transformation;
 import cn.autoforged.yuzusoft.CycloneSwordMod;
 import cn.autoforged.yuzusoft.entity.ai.GroupSupportTargetGoal;
 import cn.autoforged.yuzusoft.entity.community.Group0721Helper;
-import cn.autoforged.yuzusoft.item.ModItems;
 import cn.autoforged.yuzusoft.network.payload.SyncTransformationPayload;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.ListTag;
@@ -21,6 +20,9 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -31,6 +33,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -57,6 +60,7 @@ public final class TransformationEvents {
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         LivingEntity killed = event.getEntity();
         ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(killed.getType());
+        if (!TransformationSystem.isTransformable(id.toString())) return;
         ListTag list = player.getPersistentData().getList(UNLOCKED, Tag.TAG_STRING);
         boolean found = false;
         for (int i = 0; i < list.size(); i++) {
@@ -79,9 +83,24 @@ public final class TransformationEvents {
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            // 已移除变身逻辑的 BOSS 形态（凋宁 / 凋绫 / 茉影龙）：旧存档若正处于该形态，先变回玩家
+            String current = TransformationSystem.current(player);
+            if (!current.isEmpty() && !TransformationSystem.isTransformable(current)) {
+                TransformationSystem.revert(player);
+            }
+            // 形态属性是临时修饰符，不随存档保存；按持久化的形态把属性重新套回去
+            TransformationSystem.reapply(player);
             TransformationSystem.sync(player);
             // 原版物品冷却不随存档保存，重新登录后按持久化的技能冷却把法杖冷却条补回来
             SkillSystem.refreshCooldownDisplay(player);
+        }
+    }
+
+    /** 下线前记下当前血量，供重登时重套形态属性后恢复。 */
+    @SubscribeEvent
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            TransformationSystem.rememberHealth(player);
         }
     }
 
@@ -222,7 +241,11 @@ public final class TransformationEvents {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         SkillSystem.tick(player);
         EntityType<?> type = TransformationSystem.currentType(player);
-        if (type == null) return;
+        if (type == null) {
+            // 未变身时定期清掉遗留的专武（变身发的标记武器只该存在于变身期间）
+            if (player.tickCount % 20 == 0) TransformationCombat.reclaimWeapon(player);
+            return;
+        }
         if (TransformationTraits.isWaterSensitive(type) && player.isInWaterRainOrBubble()) {
             player.hurt(player.damageSources().drown(), 1.0F);
         }
@@ -244,15 +267,40 @@ public final class TransformationEvents {
         player.getPersistentData().putInt(LAND_AIR, air);
     }
 
-    /** 法杖不可丢弃：拦截 GUI 拖出等丢弃路径（官方文档：取消后物品已被移出背包，需自行回填）。 */
+    /**
+     * 变身发的专武不可丢弃：拦截 Q 键与 GUI 拖出等丢弃路径（法杖本身是普通物品，可以正常丢弃）。
+     */
     @SubscribeEvent
     public static void onItemToss(ItemTossEvent event) {
-        if (!event.getEntity().getItem().is(ModItems.TRANSFORMATION_WAND.get())) return;
+        ItemStack stack = event.getEntity().getItem();
+        if (!TransformationCombat.isMarkedWeapon(stack)) return;
         event.setCanceled(true);
         Player player = event.getPlayer();
         if (!player.level().isClientSide()) {
-            player.getInventory().add(event.getEntity().getItem().copy());
+            // 取消后物品已被移出背包，这里放回；背包满就掉在脚下，不能凭空消失
+            ItemStack copy = stack.copy();
+            if (!player.getInventory().add(copy)) {
+                player.drop(copy, false);
+            }
         }
+    }
+
+    /**
+     * 专武只能待在玩家背包里：关闭容器时把被塞进容器（箱子/熔炉等）的标记武器清掉，
+     * 避免“变身拿专武 → 存箱子 → 变回再变身”反复囤积刷取。
+     */
+    @SubscribeEvent
+    public static void onContainerClose(PlayerContainerEvent.Close event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        AbstractContainerMenu menu = event.getContainer();
+        boolean changed = false;
+        for (Slot slot : menu.slots) {
+            if (slot.container != player.getInventory() && TransformationCombat.isMarkedWeapon(slot.getItem())) {
+                slot.setByPlayer(ItemStack.EMPTY);
+                changed = true;
+            }
+        }
+        if (changed) menu.broadcastChanges();
     }
 
     /** 生物加入世界时，追加"躲避对应变身形态"的目标（苦力怕躲猫/豹猫等）与"拟态过滤"目标条件。 */

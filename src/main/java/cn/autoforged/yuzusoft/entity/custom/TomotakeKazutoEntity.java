@@ -106,7 +106,8 @@ public class TomotakeKazutoEntity extends PathfinderMob {
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !this.level().isClientSide && source.getEntity() instanceof LivingEntity attacker
-                && attacker != this) {
+                && attacker != this
+                && !(attacker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             // 半径 36 格内的芳乃与丛雨前来支援：直接把攻击者设为目标
             for (GuardianTraderEntity yoshino : this.level().getEntitiesOfClass(
                     GuardianTraderEntity.class, this.getBoundingBox().inflate(SUPPORT_RADIUS))) {

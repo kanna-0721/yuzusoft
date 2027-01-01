@@ -167,10 +167,10 @@ public class DiamondGuardianEntity extends TamableAnimal {
         return null;
     }
 
-    /** 驯服后不会因为远离玩家被清理。 */
+    /** 与原生被动生物一致：无论是否驯服都不会因为远离玩家被清理。 */
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return !this.isTame();
+        return false;
     }
 
     /** 主世界扫描：钻石/深层钻石矿石。 */

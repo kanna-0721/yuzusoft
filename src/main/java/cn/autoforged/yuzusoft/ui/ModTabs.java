@@ -165,6 +165,7 @@ public class ModTabs {
                         output.accept(ModItems.KARIYA_WAKANA_SPAWN_EGG.get());
                         output.accept(ModItems.KURAMA_KOHARU_SPAWN_EGG.get());
                         output.accept(ModItems.KURAMA_GENJURO_SPAWN_EGG.get());
+                        output.accept(ModItems.CHAZONO_NAYUKA_SPAWN_EGG.get());
                     }).build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MATERIALS_TAB =

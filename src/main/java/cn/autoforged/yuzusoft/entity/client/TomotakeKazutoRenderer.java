@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -21,6 +22,9 @@ public class TomotakeKazutoRenderer
 
     public TomotakeKazutoRenderer(EntityRendererProvider.Context context) {
         super(context, new ChildHumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_SLIM)), 0.3F);
+        // 永远幼年（isBaby()==true）但不走原版幼年缩放：换掉原版 CustomHeadLayer（它会把头颅往下挪到躯干中间）
+        this.layers.removeIf(layer -> layer instanceof CustomHeadLayer);
+        this.addLayer(new ChildHeadLayer<>(this, context.getModelSet(), context.getItemInHandRenderer()));
     }
 
     @Override

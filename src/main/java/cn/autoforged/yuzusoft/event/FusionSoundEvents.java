@@ -3,7 +3,11 @@ package cn.autoforged.yuzusoft.event;
 import cn.autoforged.yuzusoft.CycloneSwordMod;
 import cn.autoforged.yuzusoft.component.ModAttachments;
 import cn.autoforged.yuzusoft.head.FusionSounds;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.AbstractSkullBlock;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -65,6 +69,16 @@ public final class FusionSoundEvents {
     }
 
     private static boolean isFusion(LivingEntity entity) {
-        return Boolean.TRUE.equals(entity.getExistingDataOrNull(ModAttachments.FUSION_BODY));
+        if (Boolean.TRUE.equals(entity.getExistingDataOrNull(ModAttachments.FUSION_BODY))) {
+            return true;
+        }
+        // 兜底：FUSION_BODY 是会话内标记，区块卸载/重载或重进存档后丢失，但静音标记与头顶头颅
+        // 随 NBT 保留。此时仍是「静音的身体 + 头顶头颅」的融合外观，照旧按头部播声音。
+        if (entity instanceof Mob && entity.isSilent()) {
+            ItemStack head = entity.getItemBySlot(EquipmentSlot.HEAD);
+            return head.getItem() instanceof BlockItem blockItem
+                    && blockItem.getBlock() instanceof AbstractSkullBlock;
+        }
+        return false;
     }
 }

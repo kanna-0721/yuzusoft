@@ -99,6 +99,11 @@ public class HumanoidCreatureEntity extends TamableAnimal {
             return true;
         }
 
+        // 创造模式 / 旁观玩家不能被当成目标（原版索敌本来也会跳过他们）
+        if (livingAttacker instanceof Player p && (p.isCreative() || p.isSpectator())) {
+            return true;
+        }
+
         // 搜索半径 20 格内所有同类型 HumanoidCreatureEntity
         Level level = this.level();
         List<HumanoidCreatureEntity> nearbyAllies = level.getEntitiesOfClass(

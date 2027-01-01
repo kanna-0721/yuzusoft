@@ -76,6 +76,7 @@ public class EntityAttributeHandler {
                 net.minecraft.world.entity.boss.enderdragon.EnderDragon.createAttributes().build());
         event.put(ModEntities.KURAMA_KOHARU.get(), KuramaKoharuEntity.createAttributes().build());
         event.put(ModEntities.KURAMA_GENJURO.get(), KuramaGenjuroEntity.createAttributes().build());
+        event.put(ModEntities.CHAZONO_NAYUKA.get(), ChazonoNayukaEntity.createAttributes().build());
     }
     @SubscribeEvent
     public static void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event) {
@@ -232,6 +233,12 @@ public class EntityAttributeHandler {
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Animal::checkAnimalSpawnRules,
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // ---- 高楯欧丽叶：主世界暗处刷怪 ----
+        event.register(ModEntities.TAKADATE_ORIE.get(),
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Monster::checkMonsterSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

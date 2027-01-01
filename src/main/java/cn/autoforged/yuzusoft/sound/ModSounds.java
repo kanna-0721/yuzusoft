@@ -347,6 +347,14 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> KURAMA_GENJURO_DEATH =
             registerSound("entity.kurama_genjuro.death");
 
+    // ---- 茶园那优花（复用 sleepy_spirit 音频，独立事件名）----
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHAZONO_NAYUKA_AMBIENT =
+            registerSound("entity.chazono_nayuka.ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHAZONO_NAYUKA_HURT =
+            registerSound("entity.chazono_nayuka.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CHAZONO_NAYUKA_DEATH =
+            registerSound("entity.chazono_nayuka.death");
+
     private static DeferredHolder<SoundEvent, SoundEvent> register(String name) {
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(
                 ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, name)));

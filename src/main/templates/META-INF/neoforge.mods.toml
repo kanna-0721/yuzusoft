@@ -42,10 +42,12 @@ logoFile = "mod_logo.png"
 #credits="" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-#authors=""
+authors="花洒死神栞那酱"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
+bug反馈:
+https://bugs.yuzusoft-bug-tracker.workers.dev/
 Ciallo～(∠・ω<)⌒☆
 '''
 

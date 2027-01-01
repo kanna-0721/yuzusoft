@@ -478,6 +478,17 @@ public class ModEntities {
                             .ridingOffset(-0.6F)
                             .build("kurama_genjuro"));
 
+    // ---- 茶园那优花：跟随玩家的友好生物（唱片机 / 困惑场）----
+    public static final DeferredHolder<EntityType<?>, EntityType<ChazonoNayukaEntity>> CHAZONO_NAYUKA =
+            ENTITY_TYPES.register("chazono_nayuka",
+                    () -> EntityType.Builder.<ChazonoNayukaEntity>of(ChazonoNayukaEntity::new, MobCategory.CREATURE)
+                            .sized(0.6F, 1.8F)
+                            .eyeHeight(1.62F)
+                            .passengerAttachments(2.0F)
+                            .clientTrackingRange(10)
+                            .ridingOffset(-0.6F)
+                            .build("chazono_nayuka"));
+
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }

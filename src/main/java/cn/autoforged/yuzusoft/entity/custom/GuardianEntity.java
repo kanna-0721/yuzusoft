@@ -89,7 +89,9 @@ public class GuardianEntity extends PathfinderMob {
     /** 永远不把幼年和人、芳乃当作目标：即使被误伤或被外部逻辑指定。 */
     @Override
     public void setTarget(@Nullable LivingEntity target) {
-        if (target instanceof TomotakeKazutoEntity || target instanceof GuardianTraderEntity) {
+        if (target instanceof TomotakeKazutoEntity || target instanceof GuardianTraderEntity
+                || cn.autoforged.yuzusoft.entity.community.GuardianAllianceHelper.areAllied(this, target)
+                || (target instanceof Player player && (player.isCreative() || player.isSpectator()))) {
             super.setTarget(null);
             return;
         }
@@ -120,5 +122,12 @@ public class GuardianEntity extends PathfinderMob {
     @Override
     protected void playAttackSound() {
         this.playSound(ModSounds.GUARDIAN_ATTACK.get(), 1.0f, 1.0f);
+    }
+
+    /** 守卫系（芳乃 / 丛雨 / 乃爱 / 那优花）与「顶着守卫系头颅的融合体」都是自己人，不互殴。 */
+    @Override
+    public boolean isAlliedTo(net.minecraft.world.entity.Entity entity) {
+        return cn.autoforged.yuzusoft.entity.community.GuardianAllianceHelper.areAllied(this, entity)
+                || super.isAlliedTo(entity);
     }
 }

@@ -139,8 +139,16 @@ public class TakadateOrieEntity extends Monster {
 
     /** 弹道瞄准：按目标脚下方块中心估算，并补偿重力。 */
     private void throwPressureCooker(LivingEntity target) {
-        PrimedPressureCookerEntity cooker = new PrimedPressureCookerEntity(this.level(),
-                this.getX(), this.getEyeY() - 0.1, this.getZ(), this);
+        throwCookerAt(this.level(), this, target);
+    }
+
+    /**
+     * 抛高压锅（欧丽叶本体与「欧丽叶头」融合体共用）：
+     * 按目标脚下方块中心估算弹道，并补偿重力。
+     */
+    public static void throwCookerAt(Level level, LivingEntity thrower, LivingEntity target) {
+        PrimedPressureCookerEntity cooker = new PrimedPressureCookerEntity(level,
+                thrower.getX(), thrower.getEyeY() - 0.1, thrower.getZ(), thrower);
         BlockPos targetPos = target.blockPosition().below();
         double aimX = targetPos.getX() + 0.5;
         double aimY = targetPos.getY() + 1.0;
@@ -153,8 +161,10 @@ public class TakadateOrieEntity extends Monster {
         double travel = Math.max(horizontal / THROW_SPEED, 0.6);
         cooker.setDeltaMovement(dx / travel, dy / travel + 0.5 * gravity * travel, dz / travel);
         cooker.setFuse(PrimedPressureCookerEntity.FUSE_TICKS);
-        this.level().addFreshEntity(cooker);
-        this.playSound(SoundEvents.SNOWBALL_THROW, 1.0F, 0.8F);
+        level.addFreshEntity(cooker);
+        // 走 level.playSound：融合体已被 setSilent 静音，thrower.playSound 会被吞掉
+        level.playSound(null, thrower.getX(), thrower.getY(), thrower.getZ(),
+                SoundEvents.SNOWBALL_THROW, thrower.getSoundSource(), 1.0F, 0.8F);
     }
 
     /** 免疫爆炸伤害，避免被自己抛出的高压锅炸死。 */

@@ -38,9 +38,4 @@ public final class TransformationWandItem extends Item {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
-    /** 法杖不可丢弃：Q 键丢弃时直接拦截，物品保留在原槽位。 */
-    @Override
-    public boolean onDroppedByPlayer(ItemStack item, Player player) {
-        return false;
-    }
 }

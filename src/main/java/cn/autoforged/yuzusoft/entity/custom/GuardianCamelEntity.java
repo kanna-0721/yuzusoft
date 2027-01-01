@@ -10,12 +10,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -109,5 +111,25 @@ public class GuardianCamelEntity extends Camel {
             return;
         }
         super.customServerAiStep();
+    }
+
+    /**
+     * 空载时把漫步速度压回「1 倍速」档。
+     * <p>
+     * 原版骆驼的 Brain 漫步用 2.0 倍速修饰符（{@code RandomStroll.stroll(2.0F)} /
+     * {@code SetWalkTargetFromLookTarget.create(2.0F, 3)}），乘上本模组调高的
+     * {@code MOVEMENT_SPEED}（0.26，原版骆驼是 0.09）后是 0.52，相当于玩家步行速度的 5 倍，
+     * 所以空载的骆驼看着像在飞奔。有骑手时骆驼不跑 Brain，改由骑手 goal 自己的
+     * 0.9~1.2 档驱动（见 {@link #customServerAiStep()}），本来就不快，因此只处理空载。
+     */
+    @Override
+    public void travel(Vec3 travelVector) {
+        if (!this.isVehicle()) {
+            float limit = (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+            if (this.getSpeed() > limit) {
+                this.setSpeed(limit);
+            }
+        }
+        super.travel(travelVector);
     }
 }

@@ -3,6 +3,7 @@ package cn.autoforged.yuzusoft.effect;
 import cn.autoforged.yuzusoft.CycloneSwordMod;
 import cn.autoforged.yuzusoft.effect.custom.AlcoholPoisoningEffect;
 import cn.autoforged.yuzusoft.effect.custom.BlastProtectionEffect;
+import cn.autoforged.yuzusoft.effect.custom.ConfusionEffect;
 import cn.autoforged.yuzusoft.effect.custom.DrunkEffect;
 import cn.autoforged.yuzusoft.effect.custom.Effect0721;
 import cn.autoforged.yuzusoft.effect.custom.Effect0721BadOmen;
@@ -62,6 +63,10 @@ public class ModEffects {
     /** "同位转化"：10 秒后把柚子社生物变成转化表中的下一个形态。 */
     public static final DeferredHolder<MobEffect, MobEffect> ISOTOPE_TRANSFORMATION =
             EFFECTS.register("isotope_transformation", IsotopeTransformationEffect::new);
+
+    /** "困惑"：茶园那优花的唱片场，怪物忘掉目标并攻击同类、不反击攻击者（见 ConfusionEffect）。 */
+    public static final DeferredHolder<MobEffect, MobEffect> CONFUSION =
+            EFFECTS.register("confusion", ConfusionEffect::new);
 
     /** "醉酒"：攻速与近战伤害提升；施加时按等级概率附带酒精中毒（见 DrunkEffect）。 */
     public static final DeferredHolder<MobEffect, MobEffect> DRUNK =

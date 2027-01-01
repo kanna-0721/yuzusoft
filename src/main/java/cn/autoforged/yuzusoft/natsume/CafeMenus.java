@@ -12,16 +12,13 @@ public final class CafeMenus {
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(net.minecraft.core.registries.Registries.MENU, CycloneSwordMod.MODID);
 
-    public static final DeferredHolder<MenuType<?>, MenuType<CafeFurnaceMenu>> COFFEE_MACHINE_MENU =
-            MENUS.register("coffee_machine", () -> IMenuTypeExtension.create(
-                    (id, inventory, buffer) -> openClientMenu(true, id, inventory)));
     public static final DeferredHolder<MenuType<?>, MenuType<CafeFurnaceMenu>> CAFE_OVEN_MENU =
             MENUS.register("cafe_oven", () -> IMenuTypeExtension.create(
-                    (id, inventory, buffer) -> openClientMenu(false, id, inventory)));
+                    (id, inventory, buffer) -> openClientMenu(id, inventory)));
 
-    private static CafeFurnaceMenu openClientMenu(boolean coffeeMachine, int id, Inventory inventory) {
-        return new CafeFurnaceMenu(coffeeMachine ? COFFEE_MACHINE_MENU.get() : CAFE_OVEN_MENU.get(),
-                id, inventory, coffeeMachine);
+    /** 经方法间接取自身延迟注册项，避免静态初始化器自引用。 */
+    private static CafeFurnaceMenu openClientMenu(int id, Inventory inventory) {
+        return new CafeFurnaceMenu(CAFE_OVEN_MENU.get(), id, inventory);
     }
 
     public static void register(IEventBus bus) {

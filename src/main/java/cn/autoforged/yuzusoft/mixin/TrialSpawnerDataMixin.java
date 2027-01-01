@@ -31,8 +31,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(TrialSpawnerData.class)
 public abstract class TrialSpawnerDataMixin implements TrialSpawnerDataAccessor {
 
-    private static final String SPRINKLER_CREEP_ID = "yuzusoft:akizuki_kanna";
-
     /** vanilla 实体 id -> 本模组自定义实体 id。以后要替换其它刷怪笼生物，只需在此加一行。 */
     private static final Map<String, String> REPLACEMENTS = Map.of(
             "minecraft:zombie", "yuzusoft:yarai_miu",
@@ -41,8 +39,9 @@ public abstract class TrialSpawnerDataMixin implements TrialSpawnerDataAccessor 
             "minecraft:slime", "yuzusoft:mitsukasa_ayase",
             "minecraft:husk", "yuzusoft:yarai_miu",
             "minecraft:stray", "yuzusoft:shikibe_mayu",
-            "minecraft:cave_spider", "yuzusoft:harumi_ena",
-            "minecraft:silverfish", SPRINKLER_CREEP_ID
+            "minecraft:spider", "yuzusoft:evil_nanami",
+            "minecraft:cave_spider", "yuzusoft:evil_nanami",
+            "minecraft:silverfish", "yuzusoft:shiiba_tsumugi"
     );
 
     /** 是否为 0721 试炼（仅服务端置位；重启/区块卸载后由 TrialSpawnerMixin 重新探测）。 */
@@ -59,19 +58,13 @@ public abstract class TrialSpawnerDataMixin implements TrialSpawnerDataAccessor 
         this.yz0721$trial = trial;
     }
 
-    /**
-     * 替换实体 id；SprinklerCreep 强制矿工形态（0721 试炼只出手持下界合金镐的变种，
-     * 由 SprinklerCreepEntity.readAdditionalSaveData 保证主手物品一致）。
-     */
+    /** 替换实体 id。 */
     @Unique
     private static void yz0721$applyTrialReplacement(CompoundTag entityTag) {
         String vanillaId = entityTag.getString("id");
         String replacement = REPLACEMENTS.get(vanillaId);
         if (replacement != null) {
             entityTag.putString("id", replacement);
-            if (SPRINKLER_CREEP_ID.equals(replacement)) {
-                entityTag.putBoolean("MinerForm", true);
-            }
             // 0721 试炼刷出的生物免疫同位转化
             Group0721Helper.markSpawnTagSpawnedBy0721(entityTag);
         }

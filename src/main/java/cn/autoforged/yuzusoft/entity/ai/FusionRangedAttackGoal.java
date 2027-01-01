@@ -25,8 +25,9 @@ import java.util.EnumSet;
  * 目标被 {@code TargetGoal} 丢弃（超出 {@code FOLLOW_RANGE}）后不立刻站桩：
  * 仍会继续追向目标最后一次可见的位置，抵达后原地环顾搜索约 5 秒再放弃。
  * <p>
- * 两种攻击方式：投射物（其余远程头部），以及春的声波（{@link HeadAbilityTable.Ability#sonicBoom()}，
- * 无投射物，直接射线伤害 + 按击退抗性推开）。
+ * 三种攻击方式：投射物（其余远程头部）、春 / 和奏的声波（{@link HeadAbilityTable.Ability#sonicBoom()}，
+ * 无投射物，直接射线伤害 + 按击退抗性推开），以及 {@link HeadAbilityTable.Ability#customShot()}
+ * （非投射物动作，如欧丽叶的抛高压锅）。
  */
 public class FusionRangedAttackGoal extends Goal {
     /** 进入射程后需要持续「看得见」多久才允许开火。 */
@@ -168,6 +169,11 @@ public class FusionRangedAttackGoal extends Goal {
     private void shoot(LivingEntity target) {
         if (this.ability.sonicBoom()) {
             performSonicBoom(target);
+            return;
+        }
+        HeadAbilityTable.CustomShot customShot = this.ability.customShot();
+        if (customShot != null) {
+            customShot.shoot(this.mob, target);
             return;
         }
         HeadAbilityTable.ProjectileFactory factory = this.ability.projectile();

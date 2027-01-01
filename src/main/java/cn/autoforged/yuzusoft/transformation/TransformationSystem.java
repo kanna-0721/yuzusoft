@@ -19,6 +19,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.Set;
+
 /**
  * 变身系统的服务端核心：应用 / 撤销变身形态，并把形态同步给客户端。
  * <p>
@@ -26,6 +28,16 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 public final class TransformationSystem {
     private static final String CURRENT = "transformation_current";
+    /** 下线时暂存的当前血量（重登后重套属性时恢复）。 */
+    private static final String SAVED_HEALTH = "transformation_saved_health";
+    /**
+     * 不参与变身系统的 BOSS 形态（凋宁 / 凋绫 / 茉影龙）：不会被击杀解锁、
+     * 列表里不展示、服务端拒绝切换，旧存档里已解锁或正处于该形态的玩家也会变回玩家。
+     */
+    private static final Set<String> NOT_TRANSFORMABLE = Set.of(
+            CycloneSwordMod.MODID + ":diaoning",
+            CycloneSwordMod.MODID + ":diaoling",
+            CycloneSwordMod.MODID + ":moli_shadow_dragon");
     private static final ResourceLocation HEALTH = ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "health");
     private static final ResourceLocation SPEED = ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "speed");
     private static final ResourceLocation ARMOR = ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "armor");
@@ -48,11 +60,17 @@ public final class TransformationSystem {
         return id.isEmpty() ? null : EntityType.byString(id).orElse(null);
     }
 
+    /** 该形态 id 是否属于可变身范围（排除已删除变身逻辑的 BOSS）。 */
+    public static boolean isTransformable(String id) {
+        return id != null && !id.isEmpty() && !NOT_TRANSFORMABLE.contains(id);
+    }
+
     public static boolean transform(ServerLevel level, Player player, String id) {
         if (id.equals("minecraft:player")) {
             revert(player);
             return true;
         }
+        if (!isTransformable(id)) return false;
         EntityType.byString(id).ifPresent(type -> apply(level, player, type, id));
         return id.equals(current(player));
     }
@@ -71,22 +89,90 @@ public final class TransformationSystem {
     }
 
     private static void revertInternal(Player player) {
+        // 保留血量比例：从高血量形态（如凋灵 300 血）变回玩家时不能白拿一次回满
+        float healthRatio = healthRatio(player);
         if (player instanceof ServerPlayer serverPlayer) TransformationCombat.reclaimWeapon(serverPlayer);
+        removeFormModifiers(player);
+        player.getPersistentData().remove(CURRENT);
+        player.refreshDimensions();
+        player.setHealth(healthFromRatio(player, healthRatio));
+    }
+
+    /** 当前血量占比（0~1），供切形态 / 变回玩家时按比例换算新血量上限。 */
+    private static float healthRatio(Player player) {
+        float max = player.getMaxHealth();
+        return max > 0.0F ? Math.min(1.0F, Math.max(0.0F, player.getHealth() / max)) : 1.0F;
+    }
+
+    /** 按比例换算血量：至少 1 点（不变死），不超过新上限。 */
+    private static float healthFromRatio(Player player, float ratio) {
+        return Math.max(1.0F, Math.min(player.getMaxHealth(), ratio * player.getMaxHealth()));
+    }
+
+    /**
+     * 下线时记下当前血量：重登后形态属性要重套，但重套前最大血量已被压回 20，
+     * 不记下的话重登会直接变成 20/300。
+     */
+    public static void rememberHealth(Player player) {
+        if (hasTransformation(player)) {
+            player.getPersistentData().putFloat(SAVED_HEALTH, player.getHealth());
+        } else {
+            player.getPersistentData().remove(SAVED_HEALTH);
+        }
+    }
+
+    /** 移除变身形态带来的全部属性修饰符（不含形态标记与背包）。 */
+    private static void removeFormModifiers(Player player) {
         remove(player, Attributes.MAX_HEALTH, HEALTH);
         remove(player, Attributes.MOVEMENT_SPEED, SPEED);
         remove(player, Attributes.ARMOR, ARMOR);
         remove(player, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK);
         remove(player, Attributes.ATTACK_DAMAGE, ATTACK);
         remove(player, Attributes.SCALE, SCALE);
-        player.getPersistentData().remove(CURRENT);
+    }
+
+    /**
+     * 重新套用当前形态的属性。
+     * <p>
+     * 形态属性用的是 transient 修饰符，原版 {@code AttributeInstance.save()} 只保存 permanent 修饰符，
+     * 所以重新登录后修饰符会丢；而形态标记 {@link #CURRENT} 存在持久化数据里还在。
+     * 登录时调用本方法把属性补回去，不改形态、不动背包、不回血。
+     */
+    public static void reapply(Player player) {
+        EntityType<?> type = currentType(player);
+        if (type == null || !(player.level() instanceof ServerLevel level)) return;
+        Entity entity = type.create(level);
+        if (!(entity instanceof LivingEntity target)) return;
+        removeFormModifiers(player);
         player.refreshDimensions();
-        player.setHealth(Math.min(player.getHealth(), player.getMaxHealth()));
+        applyFormAttributes(player, target);
+        player.refreshDimensions();
+        float saved = player.getPersistentData().getFloat(SAVED_HEALTH);
+        player.getPersistentData().remove(SAVED_HEALTH);
+        player.setHealth(saved > 0.0F
+                ? Math.min(saved, player.getMaxHealth())
+                : Math.min(player.getHealth(), player.getMaxHealth()));
     }
 
     private static void apply(ServerLevel level, Player player, EntityType<?> type, String id) {
         Entity entity = type.create(level);
         if (!(entity instanceof LivingEntity target)) return;
+        // 保留当前血量比例：切换形态不再回满血，否则残血时反复切形态等于无限回血
+        float healthRatio = healthRatio(player);
         revertInternal(player);
+        applyFormAttributes(player, target);
+        player.getPersistentData().putString(CURRENT, id);
+        if (player instanceof ServerPlayer serverPlayer) TransformationCombat.grantWeapon(serverPlayer, type);
+        player.refreshDimensions();
+        player.setHealth(healthFromRatio(player, healthRatio));
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT, player.getX(), player.getY() + 1, player.getZ(), 32, .5, 1, .5, .1);
+        player.playSound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 1, 1.2f);
+        sync(player);
+        clearStaleTargets(player, type);
+    }
+
+    /** 把形态的属性差异套到玩家身上（血量 / 移速 / 护甲 / 击退抗性 / 攻击力 / 体型缩放）。 */
+    private static void applyFormAttributes(Player player, LivingEntity target) {
         addDifference(player, target, Attributes.MAX_HEALTH, HEALTH);
         addDifference(player, target, Attributes.MOVEMENT_SPEED, SPEED);
         addArmorDifference(player, target);
@@ -95,20 +181,12 @@ public final class TransformationSystem {
         AttributeInstance sourceScale = player.getAttribute(Attributes.SCALE);
         if (sourceScale != null) {
             // 缩放以「视高比」为准，保证矮小生物（蜘蛛、蝙蝠等）视角真的降低；
-            // revertInternal 已把玩家复位，故此时 getEyeHeight() 是未变身的 1.62。
+            // 调用前玩家属性已复位并 refreshDimensions 过，故 getEyeHeight() 是未变身的 1.62。
             double baseEye = Math.max(0.1D, player.getEyeHeight());
             double targetEye = target.getDimensions(target.getPose()).eyeHeight();
             double scale = Math.max(0.35D, Math.min(3.0D, targetEye / baseEye));
             sourceScale.addOrUpdateTransientModifier(new AttributeModifier(SCALE, scale - 1.0, AttributeModifier.Operation.ADD_VALUE));
         }
-        player.getPersistentData().putString(CURRENT, id);
-        if (player instanceof ServerPlayer serverPlayer) TransformationCombat.grantWeapon(serverPlayer, type);
-        player.setHealth(player.getMaxHealth());
-        player.refreshDimensions();
-        level.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT, player.getX(), player.getY() + 1, player.getZ(), 32, .5, 1, .5, .1);
-        player.playSound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 1, 1.2f);
-        sync(player);
-        clearStaleTargets(player, type);
     }
 
     /** 变身后，清理周围怪物对该玩家已存在的锁定（新形态本不该被它们攻击时）。 */

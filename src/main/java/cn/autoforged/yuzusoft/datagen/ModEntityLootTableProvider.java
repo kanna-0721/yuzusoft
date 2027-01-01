@@ -150,6 +150,8 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
         // 鞍马小春 / 鞍马玄十郎：无掉落，空表占位以满足 EntityLootSubProvider 校验
         add(ModEntities.KURAMA_KOHARU.get(), LootTable.lootTable());
         add(ModEntities.KURAMA_GENJURO.get(), LootTable.lootTable());
+        // 茶园那优花：无固定掉落（手中的唱片机按装备掉落规则处理），空表占位
+        add(ModEntities.CHAZONO_NAYUKA.get(), LootTable.lootTable());
     }
 
     @Override

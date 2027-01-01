@@ -9,11 +9,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-/** 咖啡机 / 咖啡馆烤箱的 GUI：咖啡机用专属背景，烤箱沿用原版烟熏炉背景。 */
+/** 咖啡馆烤箱的 GUI：沿用原版烟熏炉背景与进度条贴图。 */
 @OnlyIn(Dist.CLIENT)
 public class CafeFurnaceScreen extends AbstractFurnaceScreen<CafeFurnaceMenu> {
-    private static final ResourceLocation COFFEE_MACHINE_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(CycloneSwordMod.MODID, "textures/gui/container/coffee_machine.png");
     private static final ResourceLocation SMOKER_TEXTURE =
             ResourceLocation.withDefaultNamespace("textures/gui/container/smoker.png");
     private static final ResourceLocation LIT_PROGRESS_SPRITE =
@@ -23,7 +21,6 @@ public class CafeFurnaceScreen extends AbstractFurnaceScreen<CafeFurnaceMenu> {
 
     public CafeFurnaceScreen(CafeFurnaceMenu menu, Inventory inventory, Component title) {
         super(menu, new SmokingRecipeBookComponent(), inventory, title,
-                menu.isCoffeeMachine() ? COFFEE_MACHINE_TEXTURE : SMOKER_TEXTURE,
-                LIT_PROGRESS_SPRITE, BURN_PROGRESS_SPRITE);
+                SMOKER_TEXTURE, LIT_PROGRESS_SPRITE, BURN_PROGRESS_SPRITE);
     }
 }

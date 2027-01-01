@@ -102,6 +102,7 @@ public class ModPayloads {
             ItemStack wand = player.getMainHandItem().is(ModItems.TRANSFORMATION_WAND.get())
                     ? player.getMainHandItem() : player.getOffhandItem();
             if (unlocked && !payload.entityId().equals(TransformationSystem.current(player))
+                    && TransformationSystem.isTransformable(payload.entityId())
                     && wand.is(ModItems.TRANSFORMATION_WAND.get())) {
                 if (wand.getDamageValue() < wand.getMaxDamage()) {
                     wand.hurtAndBreak(1, level, player, stack -> {});

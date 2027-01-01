@@ -2,10 +2,13 @@ package cn.autoforged.yuzusoft.transformation.client;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -41,6 +44,13 @@ public final class ClientTransformation {
         LAST_TICK.clear();
     }
 
+    /** 只保留给定 UUID（仍在当前世界的玩家）的条目，回收离开视野/退出玩家的状态与模型。 */
+    public static void retain(Set<UUID> alive) {
+        STATES.keySet().retainAll(alive);
+        MODELS.keySet().retainAll(alive);
+        LAST_TICK.keySet().retainAll(alive);
+    }
+
     /** 取得该玩家用于渲染的实体实例，按需创建并缓存。 */
     public static Entity model(UUID playerId, EntityType<?> type, Level level) {
         Entity cached = MODELS.get(playerId);
@@ -50,11 +60,19 @@ public final class ClientTransformation {
             MODELS.remove(playerId);
             return null;
         }
+        // 渲染用假实体：关 AI、静音、无重力、无敌，避免它自己乱动/出声/受伤
+        if (created instanceof Mob mob) {
+            mob.setNoAi(true);
+            mob.setPersistenceRequired();
+        }
+        created.setSilent(true);
+        created.setNoGravity(true);
+        created.setInvulnerable(true);
         MODELS.put(playerId, created);
         return created;
     }
 
-    /** 每游戏刻只返回一次 true，用于按刻驱动模型的行走动画。 */
+    /** 每游戏刻只返回一次 true，用于按刻驱动模型的动画与 tick。 */
     public static boolean beginTick(UUID playerId, int tickCount) {
         Integer last = LAST_TICK.get(playerId);
         if (last != null && last == tickCount) return false;
